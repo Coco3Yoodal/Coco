@@ -15,7 +15,8 @@ const store={get(k,d){try{const v=localStorage.getItem("squishlab2-"+k);return v
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let current="dumpling",down=false,golden=false;
 let total=store.get("total",0),score=store.get("score",0),best=store.get("best",0),bestScore=store.get("bestscore",0);
-let streak=0,last=0,meter=0;
+let streak=0,last=0,meter=0,goldenTimer=0,lastAnnounce=0;
+let charCounts=store.get("charcounts",{});
 const today=new Date().toISOString().slice(0,10);
 let daily=store.get("daily",{date:today,n:0,goalMet:false});
 if(daily.date!==today)daily={date:today,n:0,goalMet:false};
@@ -29,11 +30,15 @@ Object.entries(CHARS).forEach(([key,c])=>{
 });
 function refreshPicker(){
  document.querySelectorAll(".pick").forEach(b=>{
-  const c=CHARS[b.dataset.char],locked=total<c.unlock;
-  b.disabled=locked;b.classList.toggle("active",b.dataset.char===current);
-  b.textContent=locked?`${c.name} · ${c.unlock} squishes`:c.name;
-  b.setAttribute("aria-label",locked?`${c.name} locked, unlocks at ${c.unlock} total squishes`:`Play as ${c.name}`);
+  const key=b.dataset.char,c=CHARS[key],locked=total<c.unlock,n=charCounts[key]||0;
+  b.disabled=locked;b.classList.toggle("active",key===current);b.classList.toggle("locked",locked);
+  b.innerHTML=locked
+   ?`<span class="sil" aria-hidden="true">?</span> ${c.name}<small>${total}/${c.unlock} to unlock</small>`
+   :`${c.name}<small>${n} squish${n===1?"":"es"}</small>`;
+  b.setAttribute("aria-label",locked?`${c.name} locked, ${c.unlock-total} more squishes to unlock`:`Play as ${c.name}, ${n} squishes so far`);
  });
+ const next=Object.values(CHARS).filter(c=>total<c.unlock).sort((a,b)=>a.unlock-b.unlock)[0];
+ $("nextunlock").textContent=next?`Next unlock: ${next.name} in ${next.unlock-total} squish${next.unlock-total===1?"":"es"}`:"All 7 characters unlocked!";
 }
 function setChar(name){
  current=name;const c=CHARS[name];
@@ -54,10 +59,36 @@ function render(){
  $("ranknext").textContent=r.next?`${r.next[0]-total} squishes to ${r.next[1]}`:"Top rank!";
  $("daily").textContent=`${Math.min(daily.n,100)} / 100 squishes`+(daily.goalMet?" — goal smashed!":"");
  $("daystreak").textContent=dayStreak.n>0?`· ${dayStreak.n}-day goal streak`:"";
+ $("daily").parentElement.classList.toggle("goal-done",daily.goalMet);
+}
+function announce(msg){const now=Date.now();if(now-lastAnnounce<4000)return;lastAnnounce=now;$("announcer").textContent=msg}
+function celebrate(msg){
+ const el=$("celebrate");el.textContent=msg;el.hidden=false;announce(msg);
+ clearTimeout(celebrate.t);celebrate.t=setTimeout(()=>{el.hidden=true},4500);
+ confetti();
+}
+function confetti(){
+ if(reduced)return;const box=$("particles"),colors=["#e5484d","#f08c2e","#ffd166","#8fe388","#a0e7ff","#ffb3e2"];
+ for(let i=0;i<40;i++){
+  const p=document.createElement("span");p.className="particle confetti";
+  p.style.background=colors[i%colors.length];p.style.left=(15+Math.random()*70)+"%";p.style.top="8%";box.append(p);
+  p.animate([{transform:"translateY(0) rotate(0)",opacity:1},
+   {transform:`translate(${(Math.random()-.5)*160}px,${180+Math.random()*140}px) rotate(${Math.random()*540-270}deg)`,opacity:0}],
+   {duration:900+Math.random()*600,easing:"cubic-bezier(.2,.8,.4,1)"}).onfinish=()=>p.remove();
+ }
+}
+function popup(x,y,text,gold){
+ if(reduced)return;const el=document.createElement("span");
+ el.className="popup"+(gold?" goldpop":"");el.textContent=text;
+ el.style.left=x+"%";el.style.top=y+"%";$("popups").append(el);
+ el.animate([{transform:"translate(-50%,-50%) scale(.8)",opacity:0},
+  {transform:"translate(-50%,-90%) scale(1.15)",opacity:1,offset:.25},
+  {transform:"translate(-50%,-190%) scale(1)",opacity:0}],
+  {duration:gold?1200:800,easing:"ease-out"}).onfinish=()=>el.remove();
 }
 function multiplier(){return 1+Math.floor(meter/25)}
 setInterval(()=>{if(meter>0){meter=Math.max(0,meter-4);render()}},200);
-function save(){store.set("total",total);store.set("score",score);store.set("best",best);store.set("bestscore",bestScore);store.set("daily",daily);store.set("daystreak",dayStreak)}
+function save(){store.set("charcounts",charCounts);store.set("total",total);store.set("score",score);store.set("best",best);store.set("bestscore",bestScore);store.set("daily",daily);store.set("daystreak",dayStreak)}
 function beep(gold){
  if(!$("sound").checked)return;
  try{const ctx=beep.ctx||(beep.ctx=new(window.AudioContext||window.webkitAudioContext)());
@@ -82,17 +113,29 @@ function press(e){
  if(down)return;down=true;if(e&&e.cancelable)e.preventDefault();
  $("stage").classList.add("squished");
  const now=Date.now();streak=(now-last<1200)?streak+1:1;last=now;best=Math.max(best,streak);
- const before=total;total+=1;meter=Math.min(100,meter+18);
- const gained=multiplier()*(golden?10:1);score+=gained;bestScore=Math.max(bestScore,score);
- if(golden){$("goldmsg").textContent=`Golden squish! +${gained} points`;golden=false;$("stage").classList.remove("golden")}
- else if(total>20&&Math.random()<.04){golden=true;$("stage").classList.add("golden");$("goldmsg").textContent="A golden squish appeared — squish it quick for 10x points!"}
+ const before=total,rankBefore=rankInfo().name;total+=1;meter=Math.min(100,meter+18);
+ charCounts[current]=(charCounts[current]||0)+1;
+ const mult=multiplier(),wasGolden=golden,gained=mult*(wasGolden?10:1);
+ score+=gained;bestScore=Math.max(bestScore,score);
+ const rect=$("stage").getBoundingClientRect();
+ const px=(e&&e.clientX)?Math.min(92,Math.max(8,(e.clientX-rect.left)/rect.width*100)):50;
+ const py=(e&&e.clientY)?Math.min(85,Math.max(12,(e.clientY-rect.top)/rect.height*100)):42;
+ popup(px,py,`+${gained}${mult>1?" x"+mult:""}${wasGolden?" GOLDEN!":""}`,wasGolden);
+ if(navigator.vibrate&&!reduced)try{navigator.vibrate(wasGolden?[25,40,25]:12)}catch(err){}
+ if(wasGolden){$("goldmsg").textContent=`Golden squish caught! +${gained} points`;golden=false;clearTimeout(goldenTimer);$("stage").classList.remove("golden");announce(`Golden squish, plus ${gained} points, score ${score}`)}
+ else if(total>20&&Math.random()<.04){golden=true;$("stage").classList.add("golden");
+  $("goldmsg").textContent="✨ GOLDEN SQUISH! Squish now for 10x points — it fades in 6 seconds!";
+  announce("A golden squish appeared. Squish now for ten times points.");
+  clearTimeout(goldenTimer);goldenTimer=setTimeout(()=>{if(golden){golden=false;$("stage").classList.remove("golden");$("goldmsg").textContent="The golden squish faded away… keep squishing for another!"}},6000)}
  daily.n+=1;
- if(daily.n>=100&&!daily.goalMet){daily.goalMet=true;
+ if(daily.n>=100&&!daily.goalMet){daily.goalMet=true;celebrate("Daily goal smashed — 100 squishes today! 🎉");
   const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
   dayStreak={last:today,n:dayStreak.last===y?dayStreak.n+1:1};}
  Object.entries(CHARS).forEach(([k,c])=>{
-  if(before<c.unlock&&total>=c.unlock)$("unlockmsg").textContent=`Unlocked: ${c.name} squishy! Tap its button above to play.`;
+  if(before<c.unlock&&total>=c.unlock){$("unlockmsg").textContent=`Unlocked: ${c.name} squishy! Tap its button above to play.`;celebrate(`New character unlocked: ${c.name} squishy! 🎉`)}
  });
+ if(rankInfo().name!==rankBefore)celebrate(`Rank up! You are now a ${rankInfo().name}! 🏆`);
+ else if(total%50===0)announce(`${total} squishes, score ${score}`);
  particles(gained>=10);beep(gained>=10);save();render();refreshPicker();
 }
 function release(){down=false;$("stage").classList.remove("squished")}
@@ -150,7 +193,7 @@ function maybeResult(){
  const tally={};answers.forEach(a=>tally[a]=(tally[a]||0)+1);
  quizResult=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0][0];
  $("quizresult").textContent=`You are the ${CHARS[quizResult].name} squishy — ${BLURB[quizResult]}.`;
- $("quizshare").hidden=false;$("quizreset").hidden=false;
+ $("quizshare").hidden=false;$("quizreset").hidden=false;$("quizcta").hidden=false;
 }
 $("quizshare").addEventListener("click",async()=>{
  if(!quizResult)return;
@@ -160,7 +203,7 @@ $("quizshare").addEventListener("click",async()=>{
 });
 $("quizreset").addEventListener("click",()=>{
  answers=new Array(QUIZ.length).fill(null);quizResult=null;
- $("quizresult").textContent="";$("quizshare").hidden=true;$("quizreset").hidden=true;renderQuiz();
+ $("quizresult").textContent="";$("quizshare").hidden=true;$("quizreset").hidden=true;$("quizcta").hidden=true;renderQuiz();
 });
 
 /* Collection tracker */

@@ -24,6 +24,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What is a dumpling squishy?","acceptedAnswer":{"@type":"Answer","text":"A dumpling squishy is a soft, squeezable sensory toy shaped like a dumpling, often sold in a mini steamer basket. Dumpling, butter and cheese were the top trending squishy types in Google's Year in Search 2026."}},
+{"@type":"Question","name":"What is a butter squishy?","acceptedAnswer":{"@type":"Answer","text":"A butter squishy is a soft foam toy shaped like a block or stick of butter. It is usually slow-rising, so it holds a squeeze for a few seconds before puffing back up, which many collectors find extra satisfying."}},
 {"@type":"Question","name":"Butter squishy vs cheese squishy: what is the difference?","acceptedAnswer":{"@type":"Answer","text":"A butter squishy is usually a smooth rectangular block that rises slowly after a squeeze, so the squish feels long and melty. A cheese squishy is usually a wedge with holes, firmer to poke and springier. In our simulator, butter has the slowest rise and cheese is firm with a medium bounce."}},
 {"@type":"Question","name":"What does slow-rise mean for a squishy toy?","acceptedAnswer":{"@type":"Answer","text":"Slow-rise means the foam inside a squishy takes several seconds to return to its original shape after you squeeze it, instead of springing back instantly. Slow-rise squishies feel softer and more satisfying to many collectors, which is why butter squishies are popular."}},
 {"@type":"Question","name":"How do I use the dumpling squishy simulator?","acceptedAnswer":{"@type":"Answer","text":"Pick a character, then tap and hold (or click and hold, or hold the space bar) to squish it. Release to let it spring back. Fast squishes fill your combo meter for a score multiplier, golden squishes give bonus points, and total squishes unlock new characters and ranks."}},
@@ -38,15 +39,15 @@
   <p class="brand">Squish Lab</p>
   <h1>Dumpling Squishy Simulator &amp; Squishy Toy Tier List</h1>
   <p class="lede">Tap and hold to squish. Seven squishy characters to unlock, golden squishes to chase, a tier list to argue with — plus a quiz and collection checklist worth saving.</p>
-  <nav class="jump" aria-label="On this page">
-    <a href="#play">Play</a><a href="#tier-list">Tier list</a><a href="#quiz">Quiz</a><a href="#tracker">Collection</a><a href="#faq">FAQ</a>
-  </nav>
   <div class="rankbar" aria-live="polite">
     <span>Rank <strong id="rank">Squish Rookie</strong></span>
     <span class="track" role="progressbar" aria-label="Progress to next rank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ranktrack"><span id="rankfill"></span></span>
     <span id="ranknext"></span>
   </div>
 </header>
+<nav class="jump stickyjump" aria-label="On this page">
+  <a href="#play">Play</a><a href="#tier-list">Tier list</a><a href="#quiz">Quiz</a><a href="#tracker">Collection</a><a class="jumpcta" href="#tracker-printable">Tracker $5</a><a href="#faq">FAQ</a>
+</nav>
 
 <main>
 <section id="play" class="play">
@@ -54,7 +55,7 @@
   <div class="picker" role="group" aria-label="Choose your squishy character" id="picker"></div>
   <p id="unlockmsg" class="unlockmsg" aria-live="polite"></p>
   <div class="scorebar">
-  <div class="stats" aria-live="polite">
+  <div class="stats">
     <span>Score <strong id="score">0</strong></span>
     <span>Squishes <strong id="count">0</strong></span>
     <span>Combo <strong id="combo">x1</strong></span>
@@ -62,13 +63,17 @@
     <span>Best score <strong id="bestscore">0</strong></span>
   </div>
   <div class="combobar" aria-hidden="true"><span id="combofill"></span></div>
-  <p class="daily" aria-live="polite">Daily goal: <strong id="daily">0 / 100 squishes</strong> <span id="daystreak"></span></p>
+  <p class="daily">Daily goal: <strong id="daily">0 / 100 squishes</strong> <span id="daystreak"></span></p>
+    <p id="nextunlock" class="nextunlock"></p>
   </div>
+  <p id="celebrate" class="celebrate" role="status" hidden></p>
+  <p id="announcer" class="sr-only" aria-live="polite"></p>
   <div id="stage" tabindex="0" role="button" aria-label="Squishy simulator. Press and hold, or hold the space bar, to squish the character.">
     <svg id="squishy" viewBox="0 0 300 300" role="img" aria-label="Original cartoon dumpling squishy character">
       <g id="body"></g>
     </svg>
     <div id="particles" aria-hidden="true"></div>
+    <div id="popups" aria-hidden="true"></div>
     <p id="hint">Press &amp; hold to squish</p>
     <p id="goldmsg" aria-live="polite"></p>
   </div>
@@ -93,6 +98,21 @@
     <li><span class="tier b">B</span><strong>Glitter spider squishy</strong> — novelty star, seasonal, legs are fragile. <button class="vote" type="button" data-vote="spider" aria-label="Vote for spider squishy">♥ <span>0</span></button></li>
   </ol>
   <p id="mypick" aria-live="polite"></p>
+  <h3>Squishy Types Chart: Feel, Rise &amp; Best For</h3>
+  <p>Save this chart before you buy: how each squishy type feels, how fast it rises, and who it suits.</p>
+  <div class="chartwrap"><table class="chart">
+    <caption class="sr-only">Squishy toy types compared by feel, rise speed and best use</caption>
+    <thead><tr><th scope="col">Squishy type</th><th scope="col">Feel</th><th scope="col">Rise</th><th scope="col">Best for</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Dumpling</th><td>Soft, pillowy</td><td>Medium</td><td>Collecting, display</td></tr>
+      <tr><th scope="row">Butter</th><td>Smooth, melty</td><td>Slow-rise</td><td>Long, calming squeezes</td></tr>
+      <tr><th scope="row">Cheese</th><td>Firm, pokey</td><td>Medium bounce</td><td>Fidgeting, desk toy</td></tr>
+      <tr><th scope="row">Noodle</th><td>Stretchy, silly</td><td>Springy pull</td><td>Stretching, stress relief</td></tr>
+      <tr><th scope="row">Frog</th><td>Round, bouncy</td><td>Fast spring</td><td>Quick squishes, kids</td></tr>
+      <tr><th scope="row">Cupcake</th><td>Soft, gentle</td><td>Medium</td><td>Sweet displays, gifts</td></tr>
+      <tr><th scope="row">Glitter spider</th><td>Bouncy, novelty</td><td>Fast spring</td><td>Seasonal fun, Halloween</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <section id="quiz">
@@ -100,8 +120,25 @@
   <p>Four questions, one squishy match. Share your result and compare with friends.</p>
   <div id="quizbox"></div>
   <p id="quizresult" aria-live="polite"></p>
+  <p id="quizcta" class="minicta" hidden>Love your match? Track your real collection with the <a href="https://dsquared2.gumroad.com/l/sanvx" rel="noopener">Squishy Toy Collection Tracker &amp; Tier List Printable — $5</a>.</p>
   <div class="actions"><button id="quizshare" type="button" hidden>Copy my quiz result</button>
   <button id="quizreset" type="button" hidden>Retake quiz</button></div>
+</section>
+
+
+
+<section id="tracker">
+  <h2>Squishy Collection Tracker Checklist</h2>
+  <p>Tick what you own — this list saves in your browser. Screenshot it, pin it, trade with friends.</p>
+  <div id="checklist"></div>
+  <p id="progress" aria-live="polite"></p>
+  <p class="minicta">Want it on paper? The <a href="https://dsquared2.gumroad.com/l/sanvx" rel="noopener">printable tracker &amp; tier list is $5</a> — print, tick and rank your hunt.</p>
+</section>
+
+<section class="cta" id="tracker-printable">
+  <h2>Squishy Toy Collection Tracker &amp; Tier List Printable — $5</h2>
+  <p>Take Squish Lab offline: a printable collection tracker and tier list for your squishy hunt. Tick off dumpling, butter, cheese, noodle, frog, cupcake and spider squishies, rank your favourites, and plan your next find.</p>
+  <a href="https://dsquared2.gumroad.com/l/sanvx" rel="noopener">Get the printable tracker — $5</a>
 </section>
 
 <section id="safety">
@@ -115,17 +152,12 @@
   </ul>
 </section>
 
-<section id="tracker">
-  <h2>Squishy Collection Tracker Checklist</h2>
-  <p>Tick what you own — this list saves in your browser. Screenshot it, pin it, trade with friends.</p>
-  <div id="checklist"></div>
-  <p id="progress" aria-live="polite"></p>
-</section>
-
 <section id="faq">
   <h2>Dumpling Squishy FAQ</h2>
   <h3>What is a dumpling squishy?</h3>
   <p>A dumpling squishy is a soft, squeezable sensory toy shaped like a dumpling, often sold in a mini steamer basket. Dumpling, butter and cheese were the top trending squishy types in Google's Year in Search 2026.</p>
+  <h3>What is a butter squishy?</h3>
+  <p>A butter squishy is a soft foam toy shaped like a block or stick of butter. It is usually slow-rising, so it holds a squeeze for a few seconds before puffing back up, which many collectors find extra satisfying.</p>
   <h3>Butter squishy vs cheese squishy: what is the difference?</h3>
   <p>A butter squishy is usually a smooth rectangular block that rises slowly after a squeeze, so the squish feels long and melty. A cheese squishy is usually a wedge with holes, firmer to poke and springier. In our simulator, butter has the slowest rise and cheese is firm with a medium bounce.</p>
   <h3>What does slow-rise mean for a squishy toy?</h3>
@@ -140,11 +172,6 @@
   <p>It depends on feel: dumpling squishies are the collectible favourite, butter squishies are slow-rising, cheese squishies are firm and fun to poke, noodle squishies are stretchy, frog squishies are bouncy, cupcake squishies are soft and sweet-looking, and glitter spider squishies are a novelty pick. See our tier list on this page and take the quiz to find your match.</p>
 </section>
 
-<section class="cta" id="tracker-printable">
-  <h2>Squishy Toy Collection Tracker &amp; Tier List Printable — $5</h2>
-  <p>Take Squish Lab offline: a printable collection tracker and tier list for your squishy hunt. Tick off dumpling, butter, cheese, noodle, frog, cupcake and spider squishies, rank your favourites, and plan your next find.</p>
-  <a href="https://dsquared2.gumroad.com/l/sanvx" rel="noopener">Get the printable tracker — $5</a>
-</section>
 
 <section class="cta">
   <h2>Like cool, save-worthy things?</h2>
@@ -152,7 +179,12 @@
   <a href="https://dsquared2.gumroad.com" rel="noopener">Visit the CocoYoodal shop</a>
 </section>
 </main>
-<footer><p>Squish Lab — original characters, made for fun. Not affiliated with any toy brand.</p></footer>
+<footer>
+  <nav class="footnav" aria-label="Squish Lab sections">
+    <a href="#play">Play</a> · <a href="#tier-list">Tier list</a> · <a href="#quiz">Quiz</a> · <a href="#tracker">Collection</a> · <a href="#tracker-printable">Tracker $5</a> · <a href="#faq">FAQ</a> · <a href="https://dsquared2.gumroad.com" rel="noopener">CocoYoodal shop</a>
+  </nav>
+  <p>Squish Lab — original characters, made for fun. Not affiliated with any toy brand.</p>
+</footer>
 <script src="app.js"></script>
 </body>
 </html>

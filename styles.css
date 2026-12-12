@@ -68,3 +68,43 @@ footer{text-align:center;padding:20px;color:#8a6a4a}
   .combobar{margin-top:6px}
   #stage{width:min(340px,86vw)}
 }
+
+/* v3 (2026-12-11, website_game_building + seo_website_ranking skills):
+   sticky jump-nav + scorebar same frame, chart, popups, celebrations */
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.stickyjump{position:sticky;top:0;z-index:30;margin:0;padding:8px 10px;background:rgba(255,247,232,.97);border-bottom:2px solid #f2c894;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+.stickyjump::-webkit-scrollbar{display:none}
+.stickyjump a{white-space:nowrap;flex:0 0 auto}
+.stickyjump .jumpcta{background:#d96c2c;border-color:#d96c2c;color:#fff}
+.scorebar{top:52px}
+section{scroll-margin-top:64px}
+.nextunlock{margin:6px 0 0;font-weight:800;color:#2e7d32;font-size:14px}
+.scorebar.goal-done .daily{color:#2e7d32}
+.celebrate{background:linear-gradient(90deg,#ffe9c9,#ffd166);border:2px solid #f08c2e;border-radius:14px;padding:10px 14px;font-weight:900;color:#7a3c08;margin:10px auto;max-width:520px}
+.pick{display:inline-flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
+.pick small{font-size:11px;font-weight:700;opacity:.75}
+.pick.locked{filter:grayscale(.7)}
+.pick .sil{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#cbb79f;color:#fff;font-weight:900;filter:blur(.4px)}
+#popups{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.popup{position:absolute;font-weight:900;font-size:22px;color:#a34a12;text-shadow:0 2px 0 #fff,0 0 10px rgba(255,209,102,.8);pointer-events:none;white-space:nowrap}
+.popup.goldpop{font-size:30px;color:#b8860b}
+.particle.confetti{width:9px;height:14px;border-radius:2px}
+#stage.golden{box-shadow:0 0 0 4px gold,0 0 34px rgba(255,215,0,.75);animation:goldpulse .7s ease-in-out infinite alternate}
+@keyframes goldpulse{from{box-shadow:0 0 0 3px gold,0 0 18px rgba(255,215,0,.55)}to{box-shadow:0 0 0 6px gold,0 0 42px rgba(255,215,0,.95)}}
+.chartwrap{overflow-x:auto}
+.chart{width:100%;border-collapse:collapse;font-size:15px;min-width:480px}
+.chart th,.chart td{border:2px solid #f6ddba;padding:8px 10px;text-align:left}
+.chart thead th{background:#fff7e8;color:#a34a12}
+.chart tbody th{background:#fff7e8;white-space:nowrap}
+.minicta{background:#fff7e8;border:2px dashed #f2c894;border-radius:14px;padding:12px 14px;font-weight:700}
+.minicta a{color:#a34a12}
+.footnav{margin-bottom:8px}.footnav a{color:#a34a12;font-weight:800}
+@media (max-width:640px){
+  .stickyjump{padding:6px 8px;gap:6px}
+  .stickyjump a{padding:4px 10px;font-size:13px}
+  .scorebar{top:46px;padding:7px 5px}
+  section{scroll-margin-top:56px}
+  .popup{font-size:19px}.popup.goldpop{font-size:25px}
+  .chart{font-size:14px;min-width:440px}
+}
+@media (prefers-reduced-motion:reduce){#stage.golden{animation:none}}
