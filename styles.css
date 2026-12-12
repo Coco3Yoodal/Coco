@@ -49,3 +49,22 @@ h2{line-height:1.15;margin-top:0}
 .cta{text-align:center}.cta a{display:inline-block;background:#d96c2c;color:#fff;text-decoration:none;font-weight:900;padding:12px 24px;border-radius:999px}
 footer{text-align:center;padding:20px;color:#8a6a4a}
 @media (prefers-reduced-motion:reduce){#body{transition:none}#rankfill{transition:none}}
+
+/* v3: score + squish in same frame (Coco phone feedback 2026-12-11) */
+.scorebar{position:sticky;top:6px;z-index:20;background:rgba(255,247,232,.96);border:2px solid #f2c894;border-radius:16px;padding:8px 6px;margin:8px auto 4px;max-width:560px;box-shadow:0 4px 14px rgba(163,74,18,.15)}
+.scorebar .daily{margin:6px 0 0}
+#stage{width:min(420px,88vw)}
+@media (max-width:640px){
+  .hero{padding:16px 12px 2px}
+  h1{font-size:30px;margin:6px auto}
+  .lede{font-size:15px;margin-bottom:8px}
+  .jump{margin:6px 0}.jump a{padding:4px 10px;font-size:14px}
+  .rankbar{margin:8px auto;font-size:14px}
+  main{padding:4px 10px 24px}
+  section{padding:14px 12px;margin:12px 0}
+  .play h2{font-size:20px;margin-bottom:6px}
+  .picker{margin:8px 0 2px}.pick{padding:6px 11px;font-size:13px}
+  .stats{gap:6px}.stats span{padding:4px 9px;font-size:13px}
+  .combobar{margin-top:6px}
+  #stage{width:min(340px,86vw)}
+}

@@ -46,6 +46,14 @@
     <span class="track" role="progressbar" aria-label="Progress to next rank" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="ranktrack"><span id="rankfill"></span></span>
     <span id="ranknext"></span>
   </div>
+</header>
+
+<main>
+<section id="play" class="play">
+  <h2>Play the Squishy Simulator: Unlock All 7 Characters</h2>
+  <div class="picker" role="group" aria-label="Choose your squishy character" id="picker"></div>
+  <p id="unlockmsg" class="unlockmsg" aria-live="polite"></p>
+  <div class="scorebar">
   <div class="stats" aria-live="polite">
     <span>Score <strong id="score">0</strong></span>
     <span>Squishes <strong id="count">0</strong></span>
@@ -55,13 +63,7 @@
   </div>
   <div class="combobar" aria-hidden="true"><span id="combofill"></span></div>
   <p class="daily" aria-live="polite">Daily goal: <strong id="daily">0 / 100 squishes</strong> <span id="daystreak"></span></p>
-</header>
-
-<main>
-<section id="play" class="play">
-  <h2>Play the Squishy Simulator: Unlock All 7 Characters</h2>
-  <div class="picker" role="group" aria-label="Choose your squishy character" id="picker"></div>
-  <p id="unlockmsg" class="unlockmsg" aria-live="polite"></p>
+  </div>
   <div id="stage" tabindex="0" role="button" aria-label="Squishy simulator. Press and hold, or hold the space bar, to squish the character.">
     <svg id="squishy" viewBox="0 0 300 300" role="img" aria-label="Original cartoon dumpling squishy character">
       <g id="body"></g>
