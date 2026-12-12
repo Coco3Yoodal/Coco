@@ -7,13 +7,16 @@ const CHARS={
  noodle:{name:"Noodle",unlock:25,sx:.78,sy:1.32,rise:.7,ease:"cubic-bezier(.2,2.6,.3,1)",label:"Original cartoon noodle squishy character, stretchy",svg:`<ellipse cx="150" cy="256" rx="95" ry="14" fill="#d9c7a7"/><path d="M62 238 Q62 200 92 200 L208 200 Q238 200 238 238 Q238 254 220 254 L80 254 Q62 254 62 238Z" fill="#7fb3d5" stroke="#4a7ca5" stroke-width="5"/><path d="M78 202 Q70 150 105 138 Q88 108 128 104 Q150 76 176 102 Q214 100 202 134 Q238 148 222 202" fill="none" stroke="#f7dc6f" stroke-width="17" stroke-linecap="round"/><path d="M105 200 Q100 160 140 152 Q180 160 196 200" fill="none" stroke="#f2c94c" stroke-width="13" stroke-linecap="round"/>${face(126,176,226,240)}`},
  frog:{name:"Frog",unlock:75,sx:1.34,sy:.5,rise:.32,ease:"cubic-bezier(.2,3,.3,1)",label:"Original cartoon frog squishy character, bouncy",svg:`<ellipse cx="150" cy="252" rx="105" ry="15" fill="#a9cfa0"/><circle cx="96" cy="118" r="30" fill="#7ed37e" stroke="#3e9b4f" stroke-width="5"/><circle cx="204" cy="118" r="30" fill="#7ed37e" stroke="#3e9b4f" stroke-width="5"/><circle cx="96" cy="118" r="13" fill="#fff"/><circle cx="204" cy="118" r="13" fill="#fff"/><circle cx="96" cy="120" r="7" fill="#33261a"/><circle cx="204" cy="120" r="7" fill="#33261a"/><ellipse cx="150" cy="198" rx="108" ry="62" fill="#8fe388" stroke="#3e9b4f" stroke-width="5"/><ellipse cx="150" cy="222" rx="62" ry="34" fill="#eaffd6"/>${face(118,182,188,206)}`},
  cupcake:{name:"Cupcake",unlock:150,sx:1.24,sy:.58,rise:.65,ease:"cubic-bezier(.2,2,.4,1)",label:"Original cartoon cupcake squishy character",svg:`<ellipse cx="150" cy="256" rx="95" ry="14" fill="#e8b7c8"/><path d="M78 190 L222 190 L202 254 L98 254Z" fill="#f28bb4" stroke="#c75b8a" stroke-width="5" stroke-linejoin="round"/><path d="M104 196 L112 248 M150 196 L150 248 M196 196 L188 248" stroke="#c75b8a" stroke-width="5"/><path d="M66 192 Q52 148 96 140 Q86 104 128 104 Q140 72 168 94 Q208 84 204 122 Q244 132 234 192Z" fill="#fff0f6" stroke="#e8a2c0" stroke-width="5"/><circle cx="150" cy="82" r="17" fill="#e5484d" stroke="#b02a30" stroke-width="4"/><circle cx="104" cy="142" r="6" fill="#7fb3d5"/><circle cx="196" cy="146" r="6" fill="#f2c94c"/><circle cx="150" cy="128" r="6" fill="#8fe388"/>${face(124,178,218,232)}`},
- spider:{name:"Spider",unlock:300,sx:1.3,sy:.52,rise:.38,ease:"cubic-bezier(.2,2.8,.3,1)",label:"Original cartoon glitter spider squishy character, bouncy",svg:`<ellipse cx="150" cy="254" rx="100" ry="14" fill="#c9b8e8"/><g stroke="#5b4a8a" stroke-width="11" stroke-linecap="round" fill="none"><path d="M78 180 Q34 160 30 118"/><path d="M74 208 Q28 204 18 168"/><path d="M82 232 Q40 244 34 268"/><path d="M222 180 Q266 160 270 118"/><path d="M226 208 Q272 204 282 168"/><path d="M218 232 Q260 244 266 268"/></g><circle cx="150" cy="196" r="72" fill="#8e7cc3" stroke="#5b4a8a" stroke-width="5"/><circle cx="116" cy="158" r="7" fill="#ffe066"/><circle cx="188" cy="146" r="6" fill="#ffb3e2"/><circle cx="206" cy="196" r="7" fill="#a0e7ff"/><circle cx="96" cy="216" r="6" fill="#ffe066"/>${face(122,178,192,212)}`}
+ spider:{name:"Spider",unlock:300,sx:1.3,sy:.52,rise:.38,ease:"cubic-bezier(.2,2.8,.3,1)",label:"Original cartoon glitter spider squishy character, bouncy",svg:`<ellipse cx="150" cy="254" rx="100" ry="14" fill="#c9b8e8"/><g stroke="#5b4a8a" stroke-width="11" stroke-linecap="round" fill="none"><path d="M78 180 Q34 160 30 118"/><path d="M74 208 Q28 204 18 168"/><path d="M82 232 Q40 244 34 268"/><path d="M222 180 Q266 160 270 118"/><path d="M226 208 Q272 204 282 168"/><path d="M218 232 Q260 244 266 268"/></g><circle cx="150" cy="196" r="72" fill="#8e7cc3" stroke="#5b4a8a" stroke-width="5"/><circle cx="116" cy="158" r="7" fill="#ffe066"/><circle cx="188" cy="146" r="6" fill="#ffb3e2"/><circle cx="206" cy="196" r="7" fill="#a0e7ff"/><circle cx="96" cy="216" r="6" fill="#ffe066"/>${face(122,178,192,212)}`},
+ peach:{name:"Peach",unlock:450,sx:1.26,sy:.57,rise:.8,ease:"cubic-bezier(.25,1.6,.35,1)",label:"Original cartoon peach squishy character, soft and velvety",svg:`<ellipse cx="150" cy="254" rx="95" ry="14" fill="#f3c6b3"/><path d="M150 108 Q186 78 224 112 Q262 148 244 204 Q228 254 178 258 Q162 259 150 250 Q138 259 122 258 Q72 254 56 204 Q38 148 76 112 Q114 78 150 108Z" fill="#ffb59e" stroke="#e07856" stroke-width="5"/><path d="M150 112 Q132 160 140 210 Q144 236 150 248" fill="none" stroke="#e07856" stroke-width="5" stroke-linecap="round"/><path d="M152 100 Q176 62 220 66 Q214 104 172 110 Q158 110 152 100Z" fill="#7ed37e" stroke="#3e9b4f" stroke-width="4"/><ellipse cx="104" cy="156" rx="26" ry="38" fill="#ffd3c2" opacity=".8"/>${face(118,184,196,214)}`},
+ panda:{name:"Panda",unlock:650,sx:1.32,sy:.52,rise:.5,ease:"cubic-bezier(.2,2.4,.3,1)",label:"Original cartoon panda squishy character, plush and round",svg:`<ellipse cx="150" cy="254" rx="100" ry="14" fill="#d8d2c8"/><circle cx="78" cy="112" r="34" fill="#33261a"/><circle cx="222" cy="112" r="34" fill="#33261a"/><circle cx="78" cy="112" r="15" fill="#5a4a3a"/><circle cx="222" cy="112" r="15" fill="#5a4a3a"/><ellipse cx="150" cy="190" rx="104" ry="74" fill="#fffaf2" stroke="#33261a" stroke-width="5"/><ellipse cx="108" cy="182" rx="24" ry="30" fill="#33261a" transform="rotate(-18 108 182)"/><ellipse cx="192" cy="182" rx="24" ry="30" fill="#33261a" transform="rotate(18 192 182)"/><circle cx="110" cy="180" r="9" fill="#fff"/><circle cx="190" cy="180" r="9" fill="#fff"/><circle cx="110" cy="182" r="5" fill="#33261a"/><circle cx="190" cy="182" r="5" fill="#33261a"/><ellipse cx="88" cy="222" rx="16" ry="9" fill="#ffb3a0"/><ellipse cx="212" cy="222" rx="16" ry="9" fill="#ffb3a0"/><ellipse cx="150" cy="214" rx="11" ry="8" fill="#33261a"/><path d="M132 234 Q150 248 168 234" fill="none" stroke="#33261a" stroke-width="6" stroke-linecap="round"/>`},
+ star:{name:"Star",unlock:900,sx:1.2,sy:.6,rise:.42,ease:"cubic-bezier(.2,2.9,.3,1)",label:"Original cartoon star squishy character, sparkly and bouncy",svg:`<ellipse cx="150" cy="258" rx="90" ry="13" fill="#e8d28a"/><path d="M150 58 L178 132 L256 136 L194 184 L216 260 L150 216 L84 260 L106 184 L44 136 L122 132Z" fill="#ffd93c" stroke="#e0a81e" stroke-width="5" stroke-linejoin="round"/><circle cx="118" cy="120" r="6" fill="#fff3a6"/><circle cx="196" cy="158" r="5" fill="#fff3a6"/><circle cx="150" cy="96" r="5" fill="#fff3a6"/>${face(126,176,168,186)}`}
 };
-const RANKS=[[0,"Squish Rookie"],[50,"Squish Squeezer"],[150,"Squish Pro"],[350,"Squish Star"],[700,"Squish Champion"],[1200,"Squish Legend"],[2000,"Squish Master"]];
+const RANKS=[[0,"Squish Rookie"],[50,"Squish Squeezer"],[120,"Squish Fan"],[250,"Squish Pro"],[400,"Squish Star"],[600,"Squish Champion"],[900,"Squish Hero"],[1300,"Squish Legend"],[1900,"Squish Master"],[2800,"Squish Grand Master"]];
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem("squishlab2-"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("squishlab2-"+k,JSON.stringify(v))}catch(e){}}};
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-let current="dumpling",down=false,golden=false;
+let current="dumpling",golden=false,activePointer=null,keyHeld=false,lastHaptic=0,lastPickerPaint=0;
 let total=store.get("total",0),score=store.get("score",0),best=store.get("best",0),bestScore=store.get("bestscore",0);
 let streak=0,last=0,meter=0,goldenTimer=0,lastAnnounce=0;
 let charCounts=store.get("charcounts",{});
@@ -33,12 +36,14 @@ function refreshPicker(){
   const key=b.dataset.char,c=CHARS[key],locked=total<c.unlock,n=charCounts[key]||0;
   b.disabled=locked;b.classList.toggle("active",key===current);b.classList.toggle("locked",locked);
   b.innerHTML=locked
-   ?`<span class="sil" aria-hidden="true">?</span> ${c.name}<small>${total}/${c.unlock} to unlock</small>`
+   ?`🔒 ${c.name}<small>unlock at ${c.unlock} · ${total}/${c.unlock}</small>`
    :`${c.name}<small>${n} squish${n===1?"":"es"}</small>`;
   b.setAttribute("aria-label",locked?`${c.name} locked, ${c.unlock-total} more squishes to unlock`:`Play as ${c.name}, ${n} squishes so far`);
  });
  const next=Object.values(CHARS).filter(c=>total<c.unlock).sort((a,b)=>a.unlock-b.unlock)[0];
- $("nextunlock").textContent=next?`Next unlock: ${next.name} in ${next.unlock-total} squish${next.unlock-total===1?"":"es"}`:"All 7 characters unlocked!";
+ $("nextunlock").textContent=next?`🔓 Next unlock: ${next.name} squishy in ${next.unlock-total} squish${next.unlock-total===1?"":"es"} (${total}/${next.unlock})`:"🏆 All 10 characters unlocked!";
+ const prevUnlock=Math.max(0,...Object.values(CHARS).map(c=>c.unlock).filter(u=>u<=total));
+ $("unlockfill").style.width=(next?Math.round((total-prevUnlock)/(next.unlock-prevUnlock)*100):100)+"%";
 }
 function setChar(name){
  current=name;const c=CHARS[name];
@@ -67,8 +72,9 @@ function celebrate(msg){
  clearTimeout(celebrate.t);celebrate.t=setTimeout(()=>{el.hidden=true},4500);
  confetti();
 }
+function capBox(box,max){while(box.children.length>=max)box.firstElementChild.remove()}
 function confetti(){
- if(reduced)return;const box=$("particles"),colors=["#e5484d","#f08c2e","#ffd166","#8fe388","#a0e7ff","#ffb3e2"];
+ if(reduced)return;const box=$("particles");capBox(box,70);const colors=["#e5484d","#f08c2e","#ffd166","#8fe388","#a0e7ff","#ffb3e2"];
  for(let i=0;i<40;i++){
   const p=document.createElement("span");p.className="particle confetti";
   p.style.background=colors[i%colors.length];p.style.left=(15+Math.random()*70)+"%";p.style.top="8%";box.append(p);
@@ -78,7 +84,7 @@ function confetti(){
  }
 }
 function popup(x,y,text,gold){
- if(reduced)return;const el=document.createElement("span");
+ if(reduced)return;capBox($("popups"),8);const el=document.createElement("span");
  el.className="popup"+(gold?" goldpop":"");el.textContent=text;
  el.style.left=x+"%";el.style.top=y+"%";$("popups").append(el);
  el.animate([{transform:"translate(-50%,-50%) scale(.8)",opacity:0},
@@ -99,7 +105,7 @@ function beep(gold){
  o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.22)}catch(e){}
 }
 function particles(gold){
- if(reduced)return;const box=$("particles"),colors=gold?["#ffd700","#fff3a6","#f2c94c"]:["#ffb3a0","#ffd166","#8fe388","#a0e7ff","#ffb3e2"];
+ if(reduced)return;const box=$("particles");capBox(box,60);const colors=gold?["#ffd700","#fff3a6","#f2c94c"]:["#ffb3a0","#ffd166","#8fe388","#a0e7ff","#ffb3e2"];
  for(let i=0;i<(gold?26:12);i++){
   const p=document.createElement("span");p.className="particle";
   p.style.background=colors[i%colors.length];p.style.left="50%";p.style.top="55%";box.append(p);
@@ -109,19 +115,61 @@ function particles(gold){
    {duration:550+Math.random()*350,easing:"cubic-bezier(.2,.8,.4,1)"}).onfinish=()=>p.remove();
  }
 }
+/* v4 haptics: fired first in press(), same frame as the squish starts.
+   Normal taps coalesce under 45ms so rapid tapping never queues a buzz
+   backlog; golden/unlock/rank override instantly (cancel, then pulse). */
+function haptic(kind){
+ if(reduced||!navigator.vibrate)return;
+ const now=performance.now();
+ if(kind==="tap"&&now-lastHaptic<45)return;
+ lastHaptic=now;
+ try{navigator.vibrate(0);
+  navigator.vibrate(kind==="unlock"?[25,40,25,40,60]:kind==="golden"?[20,30,35]:14);
+ }catch(err){}
+}
+/* v4 animation: Web Animations API only — no CSS transition on #body, so
+   nothing fights. Every press/release cancels in-flight animations and
+   starts from the CURRENT computed transform, so 10 taps/sec restarts
+   cleanly, never sticks squished, never snaps. */
+function bodyTransform(){const t=getComputedStyle($("body")).transform;return t==="none"?"scale(1,1)":t}
+function animateSquish(){
+ if(reduced)return;const c=CHARS[current],el=$("body"),from=bodyTransform();
+ el.getAnimations().forEach(a=>a.cancel());
+ el.animate([{transform:from},{transform:`scale(${c.sx},${c.sy})`}],
+  {duration:90,easing:"ease-out",fill:"forwards"});
+}
+function animateRelease(){
+ const el=$("body");if(reduced){el.getAnimations().forEach(a=>a.cancel());return}
+ const c=CHARS[current],from=bodyTransform();
+ el.getAnimations().forEach(a=>a.cancel());
+ const anim=el.animate([{transform:from},{transform:"scale(1,1)"}],
+  {duration:Math.round(c.rise*1000),easing:c.ease,fill:"forwards"});
+ anim.onfinish=()=>anim.cancel(); /* clear fill: back to natural state */
+}
 function press(e){
- if(down)return;down=true;if(e&&e.cancelable)e.preventDefault();
- $("stage").classList.add("squished");
+ /* Exactly-once counting: one active pointer (second finger ignored)
+    or one held key. Repeat keydowns and extra pointers return early. */
+ if(e&&e.pointerId!==undefined){
+  if(activePointer!==null||keyHeld)return;
+  activePointer=e.pointerId;
+  try{stage.setPointerCapture(e.pointerId)}catch(err){}
+ }else{
+  if(keyHeld||activePointer!==null)return;
+  keyHeld=true;
+ }
+ if(e&&e.cancelable)e.preventDefault();
+ const wasGolden=golden;
+ haptic(wasGolden?"golden":"tap");   /* same frame, before DOM work */
+ animateSquish();
  const now=Date.now();streak=(now-last<1200)?streak+1:1;last=now;best=Math.max(best,streak);
  const before=total,rankBefore=rankInfo().name;total+=1;meter=Math.min(100,meter+18);
  charCounts[current]=(charCounts[current]||0)+1;
- const mult=multiplier(),wasGolden=golden,gained=mult*(wasGolden?10:1);
+ const mult=multiplier(),gained=mult*(wasGolden?10:1);
  score+=gained;bestScore=Math.max(bestScore,score);
  const rect=$("stage").getBoundingClientRect();
  const px=(e&&e.clientX)?Math.min(92,Math.max(8,(e.clientX-rect.left)/rect.width*100)):50;
  const py=(e&&e.clientY)?Math.min(85,Math.max(12,(e.clientY-rect.top)/rect.height*100)):42;
  popup(px,py,`+${gained}${mult>1?" x"+mult:""}${wasGolden?" GOLDEN!":""}`,wasGolden);
- if(navigator.vibrate&&!reduced)try{navigator.vibrate(wasGolden?[25,40,25]:12)}catch(err){}
  if(wasGolden){$("goldmsg").textContent=`Golden squish caught! +${gained} points`;golden=false;clearTimeout(goldenTimer);$("stage").classList.remove("golden");announce(`Golden squish, plus ${gained} points, score ${score}`)}
  else if(total>20&&Math.random()<.04){golden=true;$("stage").classList.add("golden");
   $("goldmsg").textContent="✨ GOLDEN SQUISH! Squish now for 10x points — it fades in 6 seconds!";
@@ -131,23 +179,41 @@ function press(e){
  if(daily.n>=100&&!daily.goalMet){daily.goalMet=true;celebrate("Daily goal smashed — 100 squishes today! 🎉");
   const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
   dayStreak={last:today,n:dayStreak.last===y?dayStreak.n+1:1};}
+ let unlockedNow=false;
  Object.entries(CHARS).forEach(([k,c])=>{
-  if(before<c.unlock&&total>=c.unlock){$("unlockmsg").textContent=`Unlocked: ${c.name} squishy! Tap its button above to play.`;celebrate(`New character unlocked: ${c.name} squishy! 🎉`)}
+  if(before<c.unlock&&total>=c.unlock){unlockedNow=true;$("unlockmsg").textContent=`Unlocked: ${c.name} squishy! Tap its button above to play.`;celebrate(`New character unlocked: ${c.name} squishy! 🎉`)}
  });
- if(rankInfo().name!==rankBefore)celebrate(`Rank up! You are now a ${rankInfo().name}! 🏆`);
+ if(unlockedNow)haptic("unlock");
+ if(rankInfo().name!==rankBefore){celebrate(`Rank up! You are now a ${rankInfo().name}! 🏆`);if(!unlockedNow)haptic("golden")}
  else if(total%50===0)announce(`${total} squishes, score ${score}`);
- particles(gained>=10);beep(gained>=10);save();render();refreshPicker();
+ particles(gained>=10);beep(gained>=10);save();render();
+ /* Picker repaint is the heaviest DOM work per tap: throttle it during
+    rapid tapping, but always repaint instantly on an unlock. */
+ if(unlockedNow||now-lastPickerPaint>400){lastPickerPaint=now;refreshPicker()}
 }
-function release(){down=false;$("stage").classList.remove("squished")}
+function release(e){
+ if(e&&e.pointerId!==undefined){
+  if(e.pointerId!==activePointer)return;   /* second finger lifting: ignore */
+  activePointer=null;
+ }else{
+  if(!keyHeld)return;
+  keyHeld=false;
+ }
+ animateRelease();
+}
 const stage=$("stage");
 stage.addEventListener("pointerdown",press);
+stage.addEventListener("pointerup",release);
+stage.addEventListener("pointercancel",release);
+stage.addEventListener("lostpointercapture",release);
 addEventListener("pointerup",release);addEventListener("pointercancel",release);
 stage.addEventListener("contextmenu",e=>e.preventDefault());
 stage.addEventListener("keydown",e=>{if((e.code==="Space"||e.code==="Enter")&&!e.repeat)press(e)});
-stage.addEventListener("keyup",e=>{if(e.code==="Space"||e.code==="Enter")release()});
+stage.addEventListener("keyup",e=>{if(e.code==="Space"||e.code==="Enter")release(e)});
+addEventListener("blur",()=>{activePointer=null;keyHeld=false;animateRelease()});
 
 $("share").addEventListener("click",async()=>{
- const text=`I'm a ${rankInfo().name} at Squish Lab: ${score} points, ${total} squishes, best streak ${best}. Dumpling vs butter vs cheese vs frog — which squishy wins? https://squish-lab-pearl.vercel.app/`;
+ const text=`I'm a ${rankInfo().name} at Squish Lab: ${score} points, ${total} squishes, best streak ${best}. 10 characters to unlock, dumpling to panda — which squishy wins? https://squish-lab-pearl.vercel.app/`;
  try{await navigator.clipboard.writeText(text);$("shared").textContent="Copied! Paste it anywhere."}
  catch(e){$("shared").textContent=text}
 });
@@ -171,11 +237,18 @@ const QUIZ=[
  {q:"Pick a snack texture:",opts:[["Soft and pillowy","dumpling"],["Smooth and melty","butter"],["Firm with a poke","cheese"],["Bouncy and springy","frog"]]},
  {q:"Your ideal afternoon:",opts:[["Collecting cute things","dumpling"],["Slow, cosy, no rush","butter"],["Baking something sweet","cupcake"],["Outside by a pond","frog"]]},
  {q:"Pick a superpower:",opts:[["Stretch like noodles","noodle"],["Glow in the dark","spider"],["Always land on your feet","frog"],["Turn anything cosy","butter"]]},
- {q:"Your friends describe you as:",opts:[["The collectible favourite","dumpling"],["Sweet and cheerful","cupcake"],["A little bit spooky","spider"],["Full of holes in your plans, still great","cheese"]]}
+ {q:"Your friends describe you as:",opts:[["The collectible favourite","dumpling"],["Sweet and cheerful","cupcake"],["A little bit spooky","spider"],["Full of holes in your plans, still great","cheese"]]},
+ {q:"Pick a colour palette:",opts:[["Peachy pink and cream","peach"],["Black, white and cosy","panda"],["Golden yellow sparkle","star"],["Mint green and fresh","frog"]]},
+ {q:"Your perfect weekend plan:",opts:[["Farmers market fruit hunt","peach"],["A long nap, no regrets","panda"],["Stargazing with snacks","star"],["Baking cupcakes for friends","cupcake"]]},
+ {q:"Pick a texture:",opts:[["Velvety and soft","peach"],["Plush and huggable","panda"],["Sparkly and smooth","star"],["Stretchy and silly","noodle"]]},
+ {q:"Your energy is mostly:",opts:[["Calm and unhurried","panda"],["Sunny and upbeat","star"],["Sweet and gentle","peach"],["Spooky-cute and mysterious","spider"]]}
 ];
-const BLURB={dumpling:"the collectible icon — soft, classic, everyone's favourite",butter:"slow-rising and cosy — you take your time and it pays off",cheese:"firm, funny and full of character",noodle:"stretchy, silly and impossible to pin down",frog:"bouncy, cheerful and quick to spring back",cupcake:"sweet, soft and a little bit fancy",spider:"glittery, spooky-cute and one of a kind"};
+const BLURB={dumpling:"the collectible icon — soft, classic, everyone's favourite",butter:"slow-rising and cosy — you take your time and it pays off",cheese:"firm, funny and full of character",noodle:"stretchy, silly and impossible to pin down",frog:"bouncy, cheerful and quick to spring back",cupcake:"sweet, soft and a little bit fancy",spider:"glittery, spooky-cute and one of a kind",peach:"soft, velvety and sweet — a slow, sunny squeeze",panda:"plush, calm and round — professional napper energy",star:"sparkly and sunny — you light up the shelf"};
 let answers=new Array(QUIZ.length).fill(null),quizResult=null;
 function renderQuiz(){
+ const done=answers.filter(a=>a!==null).length;
+ $("quizprogress").textContent=done===QUIZ.length?`All ${QUIZ.length} answered — your match is below!`:`Question ${Math.min(done+1,QUIZ.length)} of ${QUIZ.length} · ${done} answered`;
+ $("quizfill").style.width=Math.round(done/QUIZ.length*100)+"%";
  const box=$("quizbox");box.innerHTML="";
  QUIZ.forEach((item,qi)=>{
   const p=document.createElement("p");p.className="q";p.textContent=`${qi+1}. ${item.q}`;box.append(p);
@@ -209,7 +282,8 @@ $("quizreset").addEventListener("click",()=>{
 /* Collection tracker */
 const ITEMS=["Dumpling squishy (classic)","Dumpling squishy (glitter)","Butter squishy","Cheese squishy",
  "Noodle squishy","Frog squishy","Cupcake squishy","Glitter spider squishy","Mini squishy multipack",
- "Steamer basket set","Slow-rising squishy","Crunchy squishy","Scented squishy","Giant squishy"];
+ "Steamer basket set","Slow-rising squishy","Crunchy squishy","Scented squishy","Giant squishy",
+ "Peach squishy","Panda squishy","Star squishy"];
 const list=$("checklist"),saved=store.get("collection",[]);
 function progress(){
  const n=list.querySelectorAll("input:checked").length;
