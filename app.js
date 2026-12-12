@@ -26,7 +26,7 @@ if(daily.date!==today)daily={date:today,n:0,goalMet:false};
 let dayStreak=store.get("daystreak",{last:"",n:0});
 
 const picker=$("picker");
-Object.entries(CHARS).forEach(([key,c])=>{
+if(picker)Object.entries(CHARS).forEach(([key,c])=>{
  const b=document.createElement("button");b.type="button";b.className="pick";b.dataset.char=key;
  b.addEventListener("click",()=>{if(total>=c.unlock)setChar(key)});
  picker.append(b);
@@ -40,12 +40,14 @@ function refreshPicker(){
    :`${c.name}<small>${n} squish${n===1?"":"es"}</small>`;
   b.setAttribute("aria-label",locked?`${c.name} locked, ${c.unlock-total} more squishes to unlock`:`Play as ${c.name}, ${n} squishes so far`);
  });
+ if(!$("nextunlock"))return;
  const next=Object.values(CHARS).filter(c=>total<c.unlock).sort((a,b)=>a.unlock-b.unlock)[0];
  $("nextunlock").textContent=next?`🔓 Next unlock: ${next.name} squishy in ${next.unlock-total} squish${next.unlock-total===1?"":"es"} (${total}/${next.unlock})`:"🏆 All 10 characters unlocked!";
  const prevUnlock=Math.max(0,...Object.values(CHARS).map(c=>c.unlock).filter(u=>u<=total));
  $("unlockfill").style.width=(next?Math.round((total-prevUnlock)/(next.unlock-prevUnlock)*100):100)+"%";
 }
 function setChar(name){
+ if(!$("body"))return;
  current=name;const c=CHARS[name];
  $("body").innerHTML=c.svg;$("squishy").setAttribute("aria-label",c.label);
  const st=$("stage").style;st.setProperty("--sx",c.sx);st.setProperty("--sy",c.sy);
@@ -56,6 +58,7 @@ function rankInfo(){
  const next=RANKS[i+1];return{name:RANKS[i][1],next,pct:next?Math.round((total-RANKS[i][0])/(next[0]-RANKS[i][0])*100):100};
 }
 function render(){
+ if(!$("score"))return;
  $("score").textContent=score;$("count").textContent=total;
  $("combo").textContent="x"+multiplier();$("best").textContent=best;$("bestscore").textContent=bestScore;
  $("combofill").style.width=meter+"%";
@@ -66,15 +69,15 @@ function render(){
  $("daystreak").textContent=dayStreak.n>0?`· ${dayStreak.n}-day goal streak`:"";
  $("daily").parentElement.classList.toggle("goal-done",daily.goalMet);
 }
-function announce(msg){const now=Date.now();if(now-lastAnnounce<4000)return;lastAnnounce=now;$("announcer").textContent=msg}
+function announce(msg){if(!$("announcer"))return;const now=Date.now();if(now-lastAnnounce<4000)return;lastAnnounce=now;$("announcer").textContent=msg}
 function celebrate(msg){
- const el=$("celebrate");el.textContent=msg;el.hidden=false;announce(msg);
+ const el=$("celebrate");if(!el)return;el.textContent=msg;el.hidden=false;announce(msg);
  clearTimeout(celebrate.t);celebrate.t=setTimeout(()=>{el.hidden=true},4500);
  confetti();
 }
 function capBox(box,max){while(box.children.length>=max)box.firstElementChild.remove()}
 function confetti(){
- if(reduced)return;const box=$("particles");capBox(box,70);const colors=["#e5484d","#f08c2e","#ffd166","#8fe388","#a0e7ff","#ffb3e2"];
+ if(reduced||!$("particles"))return;const box=$("particles");capBox(box,70);const colors=["#e5484d","#f08c2e","#ffd166","#8fe388","#a0e7ff","#ffb3e2"];
  for(let i=0;i<40;i++){
   const p=document.createElement("span");p.className="particle confetti";
   p.style.background=colors[i%colors.length];p.style.left=(15+Math.random()*70)+"%";p.style.top="8%";box.append(p);
@@ -84,7 +87,7 @@ function confetti(){
  }
 }
 function popup(x,y,text,gold){
- if(reduced)return;capBox($("popups"),8);const el=document.createElement("span");
+ if(reduced||!$("popups"))return;capBox($("popups"),8);const el=document.createElement("span");
  el.className="popup"+(gold?" goldpop":"");el.textContent=text;
  el.style.left=x+"%";el.style.top=y+"%";$("popups").append(el);
  el.animate([{transform:"translate(-50%,-50%) scale(.8)",opacity:0},
@@ -96,7 +99,7 @@ function multiplier(){return 1+Math.floor(meter/25)}
 setInterval(()=>{if(meter>0){meter=Math.max(0,meter-4);render()}},200);
 function save(){store.set("charcounts",charCounts);store.set("total",total);store.set("score",score);store.set("best",best);store.set("bestscore",bestScore);store.set("daily",daily);store.set("daystreak",dayStreak)}
 function beep(gold){
- if(!$("sound").checked)return;
+ if(!$("sound")||!$("sound").checked)return;
  try{const ctx=beep.ctx||(beep.ctx=new(window.AudioContext||window.webkitAudioContext)());
  const o=ctx.createOscillator(),g=ctx.createGain();
  o.frequency.setValueAtTime(gold?880:420,ctx.currentTime);
@@ -105,7 +108,7 @@ function beep(gold){
  o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.22)}catch(e){}
 }
 function particles(gold){
- if(reduced)return;const box=$("particles");capBox(box,60);const colors=gold?["#ffd700","#fff3a6","#f2c94c"]:["#ffb3a0","#ffd166","#8fe388","#a0e7ff","#ffb3e2"];
+ if(reduced||!$("particles"))return;const box=$("particles");capBox(box,60);const colors=gold?["#ffd700","#fff3a6","#f2c94c"]:["#ffb3a0","#ffd166","#8fe388","#a0e7ff","#ffb3e2"];
  for(let i=0;i<(gold?26:12);i++){
   const p=document.createElement("span");p.className="particle";
   p.style.background=colors[i%colors.length];p.style.left="50%";p.style.top="55%";box.append(p);
@@ -131,15 +134,15 @@ function haptic(kind){
    nothing fights. Every press/release cancels in-flight animations and
    starts from the CURRENT computed transform, so 10 taps/sec restarts
    cleanly, never sticks squished, never snaps. */
-function bodyTransform(){const t=getComputedStyle($("body")).transform;return t==="none"?"scale(1,1)":t}
+function bodyTransform(){if(!$("body"))return"scale(1,1)";const t=getComputedStyle($("body")).transform;return t==="none"?"scale(1,1)":t}
 function animateSquish(){
- if(reduced)return;const c=CHARS[current],el=$("body"),from=bodyTransform();
+ if(reduced||!$("body"))return;const c=CHARS[current],el=$("body"),from=bodyTransform();
  el.getAnimations().forEach(a=>a.cancel());
  el.animate([{transform:from},{transform:`scale(${c.sx},${c.sy})`}],
   {duration:90,easing:"ease-out",fill:"forwards"});
 }
 function animateRelease(){
- const el=$("body");if(reduced){el.getAnimations().forEach(a=>a.cancel());return}
+ const el=$("body");if(!el)return;if(reduced){el.getAnimations().forEach(a=>a.cancel());return}
  const c=CHARS[current],from=bodyTransform();
  el.getAnimations().forEach(a=>a.cancel());
  const anim=el.animate([{transform:from},{transform:"scale(1,1)"}],
@@ -202,7 +205,7 @@ function release(e){
  animateRelease();
 }
 const stage=$("stage");
-stage.addEventListener("pointerdown",press);
+if(stage){stage.addEventListener("pointerdown",press);
 stage.addEventListener("pointerup",release);
 stage.addEventListener("pointercancel",release);
 stage.addEventListener("lostpointercapture",release);
@@ -210,9 +213,9 @@ addEventListener("pointerup",release);addEventListener("pointercancel",release);
 stage.addEventListener("contextmenu",e=>e.preventDefault());
 stage.addEventListener("keydown",e=>{if((e.code==="Space"||e.code==="Enter")&&!e.repeat)press(e)});
 stage.addEventListener("keyup",e=>{if(e.code==="Space"||e.code==="Enter")release(e)});
-addEventListener("blur",()=>{activePointer=null;keyHeld=false;animateRelease()});
+addEventListener("blur",()=>{activePointer=null;keyHeld=false;animateRelease()});}
 
-$("share").addEventListener("click",async()=>{
+if($("share"))$("share").addEventListener("click",async()=>{
  const text=`I'm a ${rankInfo().name} at Squish Lab: ${score} points, ${total} squishes, best streak ${best}. 10 characters to unlock, dumpling to panda — which squishy wins? https://squish-lab-pearl.vercel.app/`;
  try{await navigator.clipboard.writeText(text);$("shared").textContent="Copied! Paste it anywhere."}
  catch(e){$("shared").textContent=text}
@@ -226,7 +229,7 @@ function renderVotes(){
   const n=votes[b.dataset.vote]||0;b.querySelector("span").textContent=n;
   b.classList.toggle("voted",n>0);if(n>0&&(!top||n>votes[top]))top=b.dataset.vote;
  });
- $("mypick").textContent=top?`Your top pick on this device: ${CHARS[top].name} squishy (${votes[top]} vote${votes[top]>1?"s":""}).`:"";
+ if($("mypick"))$("mypick").textContent=top?`Your top pick on this device: ${CHARS[top].name} squishy (${votes[top]} vote${votes[top]>1?"s":""}).`:"";
 }
 document.querySelectorAll(".vote").forEach(b=>b.addEventListener("click",()=>{
  votes[b.dataset.vote]=(votes[b.dataset.vote]||0)+1;store.set("votes",votes);renderVotes();
@@ -246,6 +249,7 @@ const QUIZ=[
 const BLURB={dumpling:"the collectible icon — soft, classic, everyone's favourite",butter:"slow-rising and cosy — you take your time and it pays off",cheese:"firm, funny and full of character",noodle:"stretchy, silly and impossible to pin down",frog:"bouncy, cheerful and quick to spring back",cupcake:"sweet, soft and a little bit fancy",spider:"glittery, spooky-cute and one of a kind",peach:"soft, velvety and sweet — a slow, sunny squeeze",panda:"plush, calm and round — professional napper energy",star:"sparkly and sunny — you light up the shelf"};
 let answers=new Array(QUIZ.length).fill(null),quizResult=null;
 function renderQuiz(){
+ if(!$("quizbox"))return;
  const done=answers.filter(a=>a!==null).length;
  $("quizprogress").textContent=done===QUIZ.length?`All ${QUIZ.length} answered — your match is below!`:`Question ${Math.min(done+1,QUIZ.length)} of ${QUIZ.length} · ${done} answered`;
  $("quizfill").style.width=Math.round(done/QUIZ.length*100)+"%";
@@ -262,19 +266,19 @@ function renderQuiz(){
  });
 }
 function maybeResult(){
- if(answers.includes(null))return;
+ if(!$("quizresult")||answers.includes(null))return;
  const tally={};answers.forEach(a=>tally[a]=(tally[a]||0)+1);
  quizResult=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0][0];
  $("quizresult").textContent=`You are the ${CHARS[quizResult].name} squishy — ${BLURB[quizResult]}.`;
  $("quizshare").hidden=false;$("quizreset").hidden=false;$("quizcta").hidden=false;
 }
-$("quizshare").addEventListener("click",async()=>{
+if($("quizshare"))$("quizshare").addEventListener("click",async()=>{
  if(!quizResult)return;
  const text=`I got ${CHARS[quizResult].name} squishy in the Squish Lab quiz — ${BLURB[quizResult]}. Which squishy are you? https://squish-lab-pearl.vercel.app/#quiz`;
  try{await navigator.clipboard.writeText(text);$("quizresult").textContent+=" Copied — paste it anywhere!"}
  catch(e){$("quizresult").textContent=text}
 });
-$("quizreset").addEventListener("click",()=>{
+if($("quizreset"))$("quizreset").addEventListener("click",()=>{
  answers=new Array(QUIZ.length).fill(null);quizResult=null;
  $("quizresult").textContent="";$("quizshare").hidden=true;$("quizreset").hidden=true;$("quizcta").hidden=true;renderQuiz();
 });
@@ -286,10 +290,11 @@ const ITEMS=["Dumpling squishy (classic)","Dumpling squishy (glitter)","Butter s
  "Peach squishy","Panda squishy","Star squishy"];
 const list=$("checklist"),saved=store.get("collection",[]);
 function progress(){
+ if(!list)return;
  const n=list.querySelectorAll("input:checked").length;
  $("progress").textContent=`${n} of ${ITEMS.length} collected`+(n===ITEMS.length?" — full set!":"");
 }
-ITEMS.forEach((item,i)=>{
+if(list)ITEMS.forEach((item,i)=>{
  const label=document.createElement("label"),box=document.createElement("input");
  box.type="checkbox";box.checked=saved.includes(i);
  box.addEventListener("change",()=>{
@@ -298,4 +303,4 @@ ITEMS.forEach((item,i)=>{
  });
  label.append(box," "+item);list.append(label);
 });
-progress();renderVotes();renderQuiz();setChar("dumpling");render();
+progress();renderVotes();renderQuiz();if($("stage")){setChar("dumpling");render();}
