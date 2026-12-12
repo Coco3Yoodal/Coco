@@ -149,3 +149,27 @@ main section a{color:#a34a12;font-weight:800}
 .lbtable tbody tr:nth-child(1){background:#fff3c4;font-weight:800}
 .lbtable tbody tr:nth-child(2){background:#f2f2f2}
 .lbtable tbody tr:nth-child(3){background:#ffe8d6}
+
+/* v11 traps: follow banner, peak CTAs, share card, dual CTA, nearby rank */
+.followbar{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;align-items:center;text-align:center;background:#33261a;color:#fff7e8;padding:9px 14px;font-size:14px}
+.followbar a{color:#ffd166;font-weight:900}
+.peakcta{background:linear-gradient(180deg,#fff3d6,#ffe9c9);border:2px solid #f08c2e;border-radius:18px;padding:16px;margin:16px auto;max-width:560px;text-align:center}
+.peakcopy{font-weight:800;color:#7a3c08;margin:8px 0}
+.parentpath{font-weight:700;margin:10px 0 2px}
+.parentpath a{color:#a34a12}
+#sharecard{width:min(300px,80vw);height:auto;border-radius:16px;box-shadow:0 8px 24px rgba(163,74,18,.25);background:#fff7e8}
+.dualcta{text-align:center}
+.dualbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.btn-direct{display:inline-block;background:#e5484d;color:#fff!important;text-decoration:none;font-weight:900;padding:13px 26px;border-radius:999px;font-size:17px}
+.btn-trans{display:inline-block;background:#fff;color:#a34a12!important;text-decoration:none;font-weight:900;padding:11px 22px;border-radius:999px;border:2px solid #d96c2c;font-size:16px}
+.freeprint{text-align:center}
+.freeprint .minicta{text-align:left}
+.lbtable tr.myrow{background:#ffe3e3!important;font-weight:900}
+.nearrow{margin:4px 0;font-weight:700}
+.nearrow.myrow{background:#ffe3e3;border-radius:10px;padding:4px 8px}
+@media (max-width:640px){
+  .followbar{font-size:13px;padding:8px 10px}
+  .peakcta{padding:12px 10px}
+  .dualbtns a{width:100%;max-width:340px}
+}
+@media (prefers-reduced-motion:reduce){.followbar,.peakcta{transition:none}}

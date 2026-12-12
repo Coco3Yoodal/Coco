@@ -55,6 +55,11 @@
 <nav class="jump stickyjump sitenav" aria-label="Squish Lab pages and sections">
   <a href="#play">Play</a><a href="/leaderboard/">Leaderboard</a><a href="/squishy-tier-list/">Tier list</a><a href="/best-squishy-toys/">Best squishies</a><a href="/slow-rising-squishy-toys/">Slow-rising</a><a href="/safe-squishy-toys/">Safe squishies</a><a href="#quiz">Quiz</a><a href="#tracker">Collection</a><a class="jumpcta" href="#tracker-printable">Tracker $5</a><a href="#faq">FAQ</a>
 </nav>
+<aside class="followbar" aria-label="Daily squish challenge">
+  <span>🥟 <strong>Daily squish challenge:</strong> beat your best score today — a new squishy every day.</span>
+  <span class="followlinks">Follow <a href="https://www.youtube.com/@SquishLabCoco" rel="noopener">@SquishLabCoco on YouTube</a> · <a href="https://www.tiktok.com/@squishlabcoco" rel="noopener">@squishlabcoco on TikTok</a></span>
+</aside>
+
 
 <main>
 <section id="play" class="play">
@@ -97,6 +102,15 @@
     <button type="submit">Add my score</button>
   </form>
   <p id="lbmsg" class="shared" aria-live="polite"></p>
+  <div id="lbpeak" class="peakcta" hidden>
+    <p id="lbnearby" class="peakcopy" aria-live="polite"></p>
+    <div class="actions">
+      <button id="lbshare" type="button">Challenge a friend to beat me</button>
+      <a class="btn-trans" href="/leaderboard/">See the leaderboard</a>
+    </div>
+    <p id="lbsharemsg" class="shared" aria-live="polite"></p>
+    <p class="parentpath">Parents &amp; collectors: <a href="https://dsquared2.gumroad.com/l/rkhoh" rel="noopener">download the free printable tier list &amp; checklist</a> for the real collection.</p>
+  </div>
   <p class="how">This free squishy game saves your score, unlocks and rank in your browser. Each character squishes differently: noodle stretches, spider bounces, cheese rises slowly, frog hops back fast, peach is velvety, panda is plush and star sparkles. Golden squishes appear at random — catch one for a big bonus.</p>
 </section>
 
@@ -150,9 +164,18 @@
   <div class="quizbar" aria-hidden="true"><span id="quizfill"></span></div>
   <div id="quizbox"></div>
   <p id="quizresult" aria-live="polite"></p>
-  <p id="quizcta" class="minicta" hidden>Love your match? Track your real collection with the <a href="https://dsquared2.gumroad.com/l/sanvx" rel="noopener">Squishy Toy Collection Tracker &amp; Tier List Printable — $5</a>.</p>
-  <div class="actions"><button id="quizshare" type="button" hidden>Copy my quiz result</button>
-  <button id="quizreset" type="button" hidden>Retake quiz</button></div>
+  <div id="quizpeak" class="peakcta" hidden>
+    <canvas id="sharecard" width="1080" height="1350" role="img" aria-label="Your shareable Squish Lab quiz result card"></canvas>
+    <p class="peakcopy"><strong>Challenge a friend:</strong> send your card to someone who'd get the opposite squishy.</p>
+    <div class="actions">
+      <button id="cardshare" type="button">Share my result card</button>
+      <button id="carddownload" type="button">Download PNG</button>
+      <button id="quizshare" type="button">Copy result text</button>
+      <button id="quizreset" type="button">Retake quiz</button>
+    </div>
+    <p id="cardmsg" class="shared" aria-live="polite"></p>
+    <p class="parentpath">Parents &amp; collectors: <a href="https://dsquared2.gumroad.com/l/rkhoh" rel="noopener">download the free printable tier list &amp; checklist</a> — no sign-up to start.</p>
+  </div>
 </section>
 
 
@@ -163,6 +186,14 @@
   <div id="checklist"></div>
   <p id="progress" aria-live="polite"></p>
   <p class="minicta">Want it on paper? The <a href="https://dsquared2.gumroad.com/l/sanvx" rel="noopener">printable tracker &amp; tier list is $5</a> — print, tick and rank your hunt.</p>
+</section>
+
+<!-- Freebie: https://dsquared2.gumroad.com/l/rkhoh (draft at v11 build, publish pending browser upload). Tracker $5 is the secondary offer. -->
+<section id="free-printable" class="freeprint">
+  <h2>Free Printable Squishy Tier List &amp; Collection Checklist</h2>
+  <p>For parents and collectors: rank the 10 squishy types, tick off what you own, and plan the next find. Download the free printable, then use it on your next squishy hunt so you don't buy duplicates.</p>
+  <div class="dualbtns"><a class="btn-direct" href="https://dsquared2.gumroad.com/l/rkhoh" rel="noopener">Download free printable</a><a class="btn-trans" href="#tracker">Use the free checklist</a></div>
+  <p class="minicta">Want it as a tidy 4-page PDF (tracker, tier list, wishlist &amp; care checklists)? The <a href="https://dsquared2.gumroad.com/l/sanvx" rel="noopener">printable tracker is $5</a>.</p>
 </section>
 
 <section class="cta" id="tracker-printable">
@@ -204,6 +235,11 @@
   <h2>Like cool, save-worthy things?</h2>
   <p>Squish Lab is a traffic experiment by CocoYoodal. Our printable charts and patterns live in the shop.</p>
   <a href="https://dsquared2.gumroad.com" rel="noopener">Visit the CocoYoodal shop</a>
+</section>
+<section class="dualcta" aria-label="Play free or get the free printable">
+  <h2>Your next squish</h2>
+  <p>Players: jump straight in. Parents &amp; collectors: start with the free printable tier list and checklist.</p>
+  <div class="dualbtns"><a class="btn-direct" href="#play">▶ Play free</a><a class="btn-trans" href="https://dsquared2.gumroad.com/l/rkhoh" rel="noopener">Download free printable tier list</a></div>
 </section>
 </main>
 <footer>

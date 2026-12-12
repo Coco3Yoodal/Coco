@@ -33,11 +33,17 @@
 <nav class="jump stickyjump sitenav" aria-label="Squish Lab pages">
   <a href="/">Play the game</a><a href="/leaderboard/" aria-current="page">Leaderboard</a><a href="/squishy-tier-list/">Tier list</a><a href="/best-squishy-toys/">Best squishies</a><a href="/slow-rising-squishy-toys/">Slow-rising</a><a href="/safe-squishy-toys/">Safe squishies</a><a href="/#quiz">Quiz</a><a class="jumpcta" href="https://dsquared2.gumroad.com/l/sanvx" rel="noopener">Tracker $5</a>
 </nav>
+<aside class="followbar" aria-label="Daily squish challenge">
+  <span>🥟 <strong>Daily squish challenge:</strong> beat your best score today — a new squishy every day.</span>
+  <span class="followlinks">Follow <a href="https://www.youtube.com/@SquishLabCoco" rel="noopener">@SquishLabCoco on YouTube</a> · <a href="https://www.tiktok.com/@squishlabcoco" rel="noopener">@squishlabcoco on TikTok</a></span>
+</aside>
+
 <main>
 <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Squish Lab home</a> <span aria-hidden="true">›</span> <span aria-current="page">Squishy Game Leaderboard</span></nav>
 <section id="leaderboard">
   <h2>Top 50 Squish Scores</h2>
   <p id="lbstatus" aria-live="polite">Loading the leaderboard…</p>
+  <div id="lbpersonal" class="peakcta" hidden><p id="lbpersonaltext" class="peakcopy" aria-live="polite"></p><div id="lbnearbylist"></div></div>
   <div class="chartwrap"><table class="chart lbtable">
     <caption class="sr-only">Squish Lab leaderboard: top players ranked by score</caption>
     <thead><tr><th scope="col">Place</th><th scope="col">Player</th><th scope="col">Score</th><th scope="col">Squishes</th><th scope="col">Rank title</th></tr></thead>
@@ -52,6 +58,11 @@
   <p>Keep the combo meter full by squishing steadily, catch every golden squish the moment it sparkles, and unlock all 10 characters — see which ones feel best in our <a href="/squishy-tier-list/">squishy toy tier list</a>, compare real toys in the <a href="/best-squishy-toys/">best squishy toys guide</a>, and take the <a href="/#quiz">which squishy are you quiz</a> between runs.</p>
 </section>
 <section class="related"><h2>Keep exploring Squish Lab</h2><ul><li><a href="/">Play the dumpling squishy simulator</a> — Squish 10 characters, chase golden squishes and unlock them all.</li><li><a href="/squishy-tier-list/">See the squishy toy tier list</a> — All 10 types ranked S to B.</li><li><a href="/best-squishy-toys/">Compare the best squishy toys</a> — Feel, rise speed and best use, side by side.</li><li><a href="/slow-rising-squishy-toys/">Learn about slow rising squishy toys</a> — What slow-rise foam means and which types rise slowest.</li><li><a href="/safe-squishy-toys/">Read the safe squishy toys guide</a> — Buying-smart checks before you spend.</li></ul><p>Collecting for real? Rank your finds with the <a href="https://dsquared2.gumroad.com/l/sanvx" rel="noopener">printable collection tracker &amp; tier list — $5</a>.</p></section>
+<section class="dualcta" aria-label="Play free or get the free printable">
+  <h2>Your next squish</h2>
+  <p>Players: jump straight in. Parents &amp; collectors: start with the free printable tier list and checklist.</p>
+  <div class="dualbtns"><a class="btn-direct" href="/#play">▶ Play free</a><a class="btn-trans" href="https://dsquared2.gumroad.com/l/rkhoh" rel="noopener">Download free printable tier list</a></div>
+</section>
 </main>
 <footer>
   <nav class="footnav" aria-label="Squish Lab pages">
@@ -61,19 +72,34 @@
 </footer>
 <script>
 "use strict";
-const medals=["🥇","🥈","🥉"];
+const medals=["\u{1F947}","\u{1F948}","\u{1F949}"];
+let myName="";try{myName=(localStorage.getItem("squishlab2-username")||"").trim()}catch(e){}
+let myBest=0;try{myBest=JSON.parse(localStorage.getItem("squishlab2-bestscore")||"0")||0}catch(e){}
 fetch("/api/leaderboard").then(r=>r.json()).then(d=>{
   const body=document.getElementById("lbbody"),status=document.getElementById("lbstatus");
-  if(!d.entries||!d.entries.length){status.textContent="No scores yet — be the first name on the board! Play the game, then add your username.";return;}
+  if(!d.entries||!d.entries.length){status.textContent="No scores yet \u2014 be the first name on the board! Play the game, then add your username.";return;}
   status.textContent=d.total+" player"+(d.total===1?"":"s")+" on the board. Think you can beat #1?";
-  d.entries.forEach(e=>{
-    const tr=document.createElement("tr");
-    [ (medals[e.place-1]||"")+" "+e.place, e.name, e.score.toLocaleString(), e.squishes.toLocaleString(), e.rank ].forEach((v,i)=>{
-      const td=document.createElement(i===1?"th":"td"); if(i===1)td.scope="row"; td.textContent=v; tr.append(td);
+  const mine=myName?d.entries.findIndex(e=>e.name.toLowerCase()===myName.toLowerCase()):-1;
+  d.entries.forEach((e,i)=>{
+    const tr=document.createElement("tr"); if(i===mine)tr.className="myrow";
+    [ (medals[e.place-1]||"")+" "+e.place, e.name+(i===mine?" (you)":""), e.score.toLocaleString(), e.squishes.toLocaleString(), e.rank ].forEach((v,j)=>{
+      const td=document.createElement(j===1?"th":"td"); if(j===1)td.scope="row"; td.textContent=v; tr.append(td);
     });
     body.append(tr);
   });
-}).catch(()=>{document.getElementById("lbstatus").textContent="Leaderboard couldn't load — refresh in a minute.";});
+  const box=document.getElementById("lbpersonal"),txt=document.getElementById("lbpersonaltext"),near=document.getElementById("lbnearbylist");
+  if(myBest>0||mine>=0){
+    box.hidden=false;
+    if(mine>=0){
+      const me=d.entries[mine],above=d.entries[mine-1];
+      txt.textContent="Your personal best: "+Math.max(myBest,me.score).toLocaleString()+" points \u00b7 You're #"+me.place+" of "+d.total+(above?" \u2014 "+(above.score-me.score+1).toLocaleString()+" more points to pass "+above.name+"!":" \u2014 top of the board, defend it!");
+      const rows=d.entries.slice(Math.max(0,mine-2),mine+3);
+      near.innerHTML="<p class=\"peakcopy\"><strong>Near you:</strong></p>"+rows.map(e=>"<p class=\"nearrow"+(e===me?" myrow":"")+"\">#"+e.place+" "+e.name.replace(/[<>&]/g,"")+" \u2014 "+e.score.toLocaleString()+" pts</p>").join("");
+    }else{
+      txt.textContent="Your personal best on this device: "+myBest.toLocaleString()+" points. Play and add your username to claim your place near the top.";
+    }
+  }
+}).catch(()=>{document.getElementById("lbstatus").textContent="Leaderboard couldn't load \u2014 refresh in a minute.";});
 </script>
 </body>
 </html>

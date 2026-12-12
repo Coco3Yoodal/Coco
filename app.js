@@ -270,17 +270,72 @@ function maybeResult(){
  const tally={};answers.forEach(a=>tally[a]=(tally[a]||0)+1);
  quizResult=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0][0];
  $("quizresult").textContent=`You are the ${CHARS[quizResult].name} squishy — ${BLURB[quizResult]}.`;
- $("quizshare").hidden=false;$("quizreset").hidden=false;$("quizcta").hidden=false;
+ if($("quizpeak"))$("quizpeak").hidden=false;drawShareCard();
 }
 if($("quizshare"))$("quizshare").addEventListener("click",async()=>{
  if(!quizResult)return;
- const text=`I got ${CHARS[quizResult].name} squishy in the Squish Lab quiz — ${BLURB[quizResult]}. Which squishy are you? https://squish-lab-pearl.vercel.app/#quiz`;
+ const text=quizText();
  try{await navigator.clipboard.writeText(text);$("quizresult").textContent+=" Copied — paste it anywhere!"}
  catch(e){$("quizresult").textContent=text}
 });
+
+/* v11: quiz share card — canvas PNG, URL burned in, Web Share + download */
+function wrapText(ctx,text,x,y,maxW,lineH){const words=text.split(" ");let line="",yy=y;
+ for(const w of words){const t=line?line+" "+w:w;if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lineH}else line=t}
+ if(line)ctx.fillText(line,x,yy);return yy}
+async function drawShareCard(){
+ const cv=$("sharecard");if(!cv||!quizResult)return;const ctx=cv.getContext("2d");
+ const W=cv.width,H=cv.height,c=CHARS[quizResult];
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,"#ffe9c9");g.addColorStop(1,"#fff7e8");
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle="#f08c2e";ctx.lineWidth=18;ctx.strokeRect(24,24,W-48,H-48);
+ ctx.textAlign="center";ctx.fillStyle="#d96c2c";
+ ctx.font="900 54px system-ui,sans-serif";ctx.fillText("S Q U I S H   L A B",W/2,130);
+ ctx.fillStyle="#33261a";ctx.font="800 58px system-ui,sans-serif";
+ ctx.fillText("Which squishy are you?",W/2,215);
+ try{
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">${c.svg}</svg>`;
+  const img=new Image();
+  await new Promise((res,rej)=>{img.onload=res;img.onerror=rej;img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)});
+  ctx.drawImage(img,W/2-300,250,600,600);
+ }catch(e){}
+ ctx.fillStyle="#33261a";ctx.font="900 92px system-ui,sans-serif";
+ wrapText(ctx,"I'm the "+c.name+" squishy!",W/2,960,W-160,100);
+ ctx.font="700 48px system-ui,sans-serif";ctx.fillStyle="#7a3c08";
+ wrapText(ctx,BLURB[quizResult]+".",W/2,1065,W-180,58);
+ ctx.fillStyle="#e5484d";ctx.font="900 50px system-ui,sans-serif";
+ wrapText(ctx,"Send this to someone who'd get the opposite!",W/2,1195,W-160,58);
+ ctx.fillStyle="#33261a";ctx.font="900 46px system-ui,sans-serif";
+ ctx.fillText("squish-lab-pearl.vercel.app",W/2,1300);
+}
+function cardBlob(){return new Promise(res=>{const cv=$("sharecard");cv?cv.toBlob(res,"image/png"):res(null)})}
+function quizText(){return `I got ${CHARS[quizResult].name} squishy in the Squish Lab quiz — ${BLURB[quizResult]}. Which squishy are you? Send this to someone who'd get the opposite! https://squish-lab-pearl.vercel.app/#quiz`}
+if($("carddownload"))$("carddownload").addEventListener("click",async()=>{
+ if(!quizResult)return;await drawShareCard();const blob=await cardBlob();if(!blob)return;
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+ a.download="squish-lab-"+quizResult+"-quiz-card.png";a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+ $("cardmsg").textContent="Saved! Post it anywhere — the link is on the card.";
+});
+if($("cardshare"))$("cardshare").addEventListener("click",async()=>{
+ if(!quizResult)return;await drawShareCard();const blob=await cardBlob();
+ const file=blob?new File([blob],"squish-lab-"+quizResult+"-quiz-card.png",{type:"image/png"}):null;
+ try{
+  if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+   await navigator.share({files:[file],title:"Squish Lab quiz",text:quizText()});
+   $("cardmsg").textContent="Shared — challenge sent!";return;
+  }
+  if(navigator.share){await navigator.share({title:"Squish Lab quiz",text:quizText(),url:"https://squish-lab-pearl.vercel.app/#quiz"});return;}
+  throw new Error("no-share");
+ }catch(e){
+  if(e&&e.name==="AbortError")return;
+  try{await navigator.clipboard.writeText(quizText());$("cardmsg").textContent="Sharing isn't available here — result copied, or tap Download PNG."}
+  catch(_){$("cardmsg").textContent=quizText()}
+ }
+});
 if($("quizreset"))$("quizreset").addEventListener("click",()=>{
  answers=new Array(QUIZ.length).fill(null);quizResult=null;
- $("quizresult").textContent="";$("quizshare").hidden=true;$("quizreset").hidden=true;$("quizcta").hidden=true;renderQuiz();
+ $("quizresult").textContent="";if($("quizpeak"))$("quizpeak").hidden=true;renderQuiz();
 });
 
 /* Collection tracker */
@@ -321,9 +376,40 @@ progress();renderVotes();renderQuiz();if($("stage")){setChar("dumpling");render(
    const d=await r.json();
    if(!r.ok){msg.textContent=d.error||"Couldn't add your score — try again.";return;}
    try{localStorage.setItem("squishlab2-username",name);}catch(e){}
+   const submitted=bestScore||score,prevBest=store.get("submittedbest",0),isPB=submitted>prevBest;
+   if(isPB)store.set("submittedbest",submitted);
    msg.innerHTML=d.place
      ?`🏆 You're #${d.place} on the <a href="/leaderboard/">leaderboard</a>${d.improved?"":" — squish more to climb"}!`
      :`Score saved! See the <a href="/leaderboard/">leaderboard</a>.`;
+   const peak=$("lbpeak");
+   if(peak){
+     peak.hidden=false;peak.dataset.place=d.place||"";peak.dataset.score=submitted;peak.dataset.name=name;
+     const near=$("lbnearby");
+     near.textContent=(isPB?"🎉 New personal best: ":"Personal best: ")+Math.max(submitted,prevBest).toLocaleString()+" points"+(d.place?` · #${d.place} on the board`:"")+". Checking who's near you…";
+     try{
+       const lr=await fetch("/api/leaderboard");const ld=await lr.json();
+       const i=(ld.entries||[]).findIndex(e=>e.name.toLowerCase()===name.toLowerCase());
+       if(i>=0){
+         const me=ld.entries[i],above=ld.entries[i-1],below=ld.entries[i+1];
+         near.textContent=(isPB?"🎉 New personal best: ":"Personal best: ")+Math.max(submitted,prevBest,me.score).toLocaleString()+" points · You're #"+me.place+" of "+ld.total
+           +(above?` — ${(above.score-me.score+1).toLocaleString()} more points to pass ${above.name}!`:" — top of the board, defend it!")
+           +(below?` ${below.name} is right behind you at ${below.score.toLocaleString()}.`:"");
+       }
+     }catch(e){}
+   }
   }catch(e){msg.textContent="Leaderboard is taking a breather — try again in a minute.";}
  });
 })();
+
+if($("lbshare"))$("lbshare").addEventListener("click",async()=>{
+ const peak=$("lbpeak"),place=peak?peak.dataset.place:"",sc=peak?peak.dataset.score:"";
+ const text=`I'm #${place||"?"} on the Squish Lab leaderboard with ${Number(sc||0).toLocaleString()} points! Can you beat me? Squish the dumpling, catch golden squishes, claim your spot: https://squish-lab-pearl.vercel.app/leaderboard/`;
+ try{
+  if(navigator.share){await navigator.share({title:"Squish Lab leaderboard",text,url:"https://squish-lab-pearl.vercel.app/leaderboard/"});return;}
+  throw new Error("no-share");
+ }catch(e){
+  if(e&&e.name==="AbortError")return;
+  try{await navigator.clipboard.writeText(text);$("lbsharemsg").textContent="Challenge copied — paste it anywhere!"}
+  catch(_){$("lbsharemsg").textContent=text}
+ }
+});
