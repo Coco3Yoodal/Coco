@@ -53,7 +53,7 @@
   </div>
 </header>
 <nav class="jump stickyjump sitenav" aria-label="Squish Lab pages and sections">
-  <a href="#play">Play</a><a href="/squishy-tier-list/">Tier list</a><a href="/best-squishy-toys/">Best squishies</a><a href="/slow-rising-squishy-toys/">Slow-rising</a><a href="/safe-squishy-toys/">Safe squishies</a><a href="#quiz">Quiz</a><a href="#tracker">Collection</a><a class="jumpcta" href="#tracker-printable">Tracker $5</a><a href="#faq">FAQ</a>
+  <a href="#play">Play</a><a href="/leaderboard/">Leaderboard</a><a href="/squishy-tier-list/">Tier list</a><a href="/best-squishy-toys/">Best squishies</a><a href="/slow-rising-squishy-toys/">Slow-rising</a><a href="/safe-squishy-toys/">Safe squishies</a><a href="#quiz">Quiz</a><a href="#tracker">Collection</a><a class="jumpcta" href="#tracker-printable">Tracker $5</a><a href="#faq">FAQ</a>
 </nav>
 
 <main>
@@ -90,6 +90,13 @@
     <label class="sound"><input type="checkbox" id="sound"> Sound</label>
   </div>
   <p id="shared" class="shared" aria-live="polite"></p>
+  <form id="lbform" class="lbform">
+    <label for="lbname">🏆 Join the <a href="/leaderboard/">leaderboard</a> — username (no account):</label>
+    <input id="lbname" name="username" type="text" maxlength="16" minlength="3" autocomplete="nickname" placeholder="e.g. DumplingFan" required>
+    <input id="lbwebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <button type="submit">Add my score</button>
+  </form>
+  <p id="lbmsg" class="shared" aria-live="polite"></p>
   <p class="how">This free squishy game saves your score, unlocks and rank in your browser. Each character squishes differently: noodle stretches, spider bounces, cheese rises slowly, frog hops back fast, peach is velvety, panda is plush and star sparkles. Golden squishes appear at random — catch one for a big bonus.</p>
 </section>
 
@@ -201,7 +208,7 @@
 </main>
 <footer>
   <nav class="footnav" aria-label="Squish Lab pages">
-    <a href="/">Dumpling squishy simulator game</a> · <a href="/squishy-tier-list/">Squishy toy tier list</a> · <a href="/best-squishy-toys/">Best squishy toys compared</a> · <a href="/slow-rising-squishy-toys/">Slow rising squishy toys</a> · <a href="/safe-squishy-toys/">Safe squishy toys guide</a> · <a href="/#quiz">Which squishy are you quiz</a> · <a href="/#tracker">Collection tracker checklist</a> · <a href="https://dsquared2.gumroad.com" rel="noopener">CocoYoodal shop</a>
+    <a href="/">Dumpling squishy simulator game</a> · <a href="/leaderboard/">Squishy game leaderboard</a> · <a href="/squishy-tier-list/">Squishy toy tier list</a> · <a href="/best-squishy-toys/">Best squishy toys compared</a> · <a href="/slow-rising-squishy-toys/">Slow rising squishy toys</a> · <a href="/safe-squishy-toys/">Safe squishy toys guide</a> · <a href="/#quiz">Which squishy are you quiz</a> · <a href="/#tracker">Collection tracker checklist</a> · <a href="https://dsquared2.gumroad.com" rel="noopener">CocoYoodal shop</a>
   </nav>
   <p>Squish Lab — original characters, made for fun. Not affiliated with any toy brand.</p>
 </footer>

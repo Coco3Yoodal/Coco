@@ -304,3 +304,26 @@ if(list)ITEMS.forEach((item,i)=>{
  label.append(box," "+item);list.append(label);
 });
 progress();renderVotes();renderQuiz();if($("stage")){setChar("dumpling");render();}
+
+/* Leaderboard submit: username only, no account. Server keeps best score per name. */
+(function(){
+ const form=$("lbform"); if(!form)return;
+ const nameInput=$("lbname"),msg=$("lbmsg");
+ try{const saved=localStorage.getItem("squishlab2-username"); if(saved)nameInput.value=saved;}catch(e){}
+ form.addEventListener("submit",async(ev)=>{
+  ev.preventDefault();
+  const name=nameInput.value.trim();
+  if(total<1){msg.textContent="Squish at least once first, then add your score! 🥟";return;}
+  msg.textContent="Adding your score…";
+  try{
+   const r=await fetch("/api/leaderboard",{method:"POST",headers:{"Content-Type":"application/json"},
+     body:JSON.stringify({name,score:bestScore||score,squishes:total,website:$("lbwebsite").value})});
+   const d=await r.json();
+   if(!r.ok){msg.textContent=d.error||"Couldn't add your score — try again.";return;}
+   try{localStorage.setItem("squishlab2-username",name);}catch(e){}
+   msg.innerHTML=d.place
+     ?`🏆 You're #${d.place} on the <a href="/leaderboard/">leaderboard</a>${d.improved?"":" — squish more to climb"}!`
+     :`Score saved! See the <a href="/leaderboard/">leaderboard</a>.`;
+  }catch(e){msg.textContent="Leaderboard is taking a breather — try again in a minute.";}
+ });
+})();
