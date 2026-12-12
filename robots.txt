@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://squish-lab-coco3yoodal-5221.vercel.app/sitemap.xml
+Sitemap: https://squish-lab-pearl.vercel.app/sitemap.xml
