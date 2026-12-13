@@ -76,6 +76,7 @@
     <span>Best streak <strong id="best">0</strong></span>
     <span>Best score <strong id="bestscore">0</strong></span>
     <span class="hudrank">🏆 <strong id="rankhud">Rookie</strong></span>
+    <button id="hudjoin" class="hudjoin" type="button">🏆 Claim your spot</button>
   </div>
   <div class="combobar" aria-hidden="true"><span id="combofill"></span></div>
   <p class="daily">Daily goal: <strong id="daily">0 / 100 squishes</strong> <span id="daystreak"></span></p>
@@ -97,6 +98,19 @@
   </div>
   <div class="bgwrap"><p class="bglabel">🎨 Backgrounds — beat enemies to unlock more:</p><div id="bgpicker" class="bgpicker" role="group" aria-label="Choose your background"></div></div>
   <button id="pickertoggle" class="pickertoggle" type="button" aria-expanded="false">🎨 Characters &amp; backgrounds</button>
+  <div id="lbsheet" class="lbsheet" role="dialog" aria-labelledby="lbsheettitle" hidden>
+    <button id="lbsheetclose" class="lbsheetclose" type="button" aria-label="Dismiss — keep squishing">✕</button>
+    <p id="lbsheettitle" class="lbsheettitle">🏆 Claim your spot!</p>
+    <p id="lbsheetsub" class="lbsheetsub">Pick a nickname — no account, no password. Your score then saves itself as you climb.</p>
+    <form id="lbsheetform" class="lbsheetform">
+      <label class="sr-only" for="lbsheetname">Nickname, 3 to 16 characters</label>
+      <input id="lbsheetname" name="username" type="text" maxlength="16" minlength="3" autocomplete="nickname" autocapitalize="off" spellcheck="false" placeholder="Nickname (3–16 chars)" required>
+      <input id="lbsheetwebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <button type="submit">Claim my spot</button>
+    </form>
+    <p id="lbsheetmsg" class="lbsheetmsg" aria-live="polite"></p>
+    <button id="lbsheetlater" class="lbsheetlater" type="button">Keep squishing — ask me later</button>
+  </div>
   </div><!-- /gamewrap -->
   <div class="actions">
     <button id="share" type="button">Copy my squish score</button>
@@ -108,6 +122,7 @@
     <input id="lbname" name="username" type="text" maxlength="16" minlength="3" autocomplete="nickname" placeholder="e.g. DumplingFan" required>
     <input id="lbwebsite" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
     <button type="submit">Add my score</button>
+    <span class="lbautosave">After this, your score saves itself as you climb — no re-submitting.</span>
   </form>
   <p id="lbmsg" class="shared" aria-live="polite"></p>
   <div id="lbpeak" class="peakcta" hidden>
@@ -123,7 +138,7 @@
     <h3>🏆 Live Scoreboard — Top 5</h3>
     <ol id="scoreboardlist" class="scoreboardlist"><li class="sbempty">Loading the live scoreboard…</li></ol>
     <p id="scoreboardnote" class="shared" aria-live="polite"></p>
-    <div class="dualbtns"><a class="btn-direct" href="#lbform">Claim your spot — add my score</a><a class="btn-trans" href="/leaderboard/">Full leaderboard</a></div>
+    <div class="dualbtns"><button id="claimbtn" class="btn-direct claimbtn" type="button">Claim your spot — add my score</button><a class="btn-trans" href="/leaderboard/">Full leaderboard</a></div>
   </div>
   <div class="peakcta salespeak">
     <p class="peakcopy">Parents &amp; collectors: start free, then take the hunt offline.</p>

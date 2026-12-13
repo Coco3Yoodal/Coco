@@ -123,25 +123,159 @@ function renderBackgrounds(){
   box.append(btn);
  });
 }
-/* Live top-5 scoreboard on the homepage: auto-refresh, honest states */
+/* ===== v12.2 leaderboard funnel (2026-12-13) =====
+   Diagnosis: the only join form sat below the game (invisible in
+   fullscreen), nothing ever prompted, and scores never auto-saved.
+   Fix: peak-moment bottom sheet + HUD claim chip + open spots on the
+   scoreboard + auto-save after first submit (API limit: 1 update/min
+   per username, so we send at most once per 65s and only on a new best). */
+let boardCache=null; /* {entries,total} from last GET */
+let lbSessionShows=0,lbSubmitting=false,lbAutoBusy=false;
+const lbName=()=>{try{return (localStorage.getItem("squishlab2-username")||"").trim()}catch(e){return ""}};
+const lbPlaceFor=(sc)=>boardCache?boardCache.entries.filter(e=>Number(e.score)>sc).length+1:null;
+function paintLbCtas(){
+ const me=lbName(),hud=$("hudjoin"),claim=$("claimbtn");
+ const mine=me&&boardCache?boardCache.entries.find(e=>e.name.toLowerCase()===me.toLowerCase()):null;
+ if(hud)hud.textContent=me?(mine?`🏆 #${mine.place} ✓`:"🏆 Saved ✓"):(boardCache&&boardCache.total<5?`🏆 Spot #${boardCache.total+1} open`:"🏆 Claim spot");
+ if(claim)claim.textContent=me?(mine?`You're #${mine.place} — keep climbing!`:"You're on the board — keep climbing!"):(boardCache&&boardCache.total<5?`Claim spot #${boardCache.total+1} — it's open!`:"Claim your spot — add my score");
+}
 async function loadScoreboard(){
  const list=$("scoreboardlist"),note=$("scoreboardnote");if(!list)return;
  try{
   const r=await fetch("/api/leaderboard",{headers:{"Accept":"application/json"}});
   if(!r.ok)throw new Error("bad");
-  const d=await r.json(),entries=(d.entries||[]).slice(0,5);
-  const me=(localStorage.getItem("squishlab2-username")||"").toLowerCase();
-  if(!entries.length){list.innerHTML=`<li class="sbempty">No scores yet — the #1 spot is wide open. Squish, then add your username under the game!</li>`}
-  else list.innerHTML=entries.map(e=>`<li class="${me&&e.name.toLowerCase()===me?"sbme":""}"><span class="sbplace">${["🥇","🥈","🥉","4.","5."][e.place-1]||e.place+"."}</span><span class="sbname"></span><span class="sbscore">${Number(e.score).toLocaleString()} pts</span><span class="sbrank">${e.rank||""}</span></li>`).join(""),
-   list.querySelectorAll(".sbname").forEach((el,i)=>{el.textContent=entries[i].name+(me&&entries[i].name.toLowerCase()===me?" (you)":"")});
-  const open=entries.length<5?` Spot #${entries.length+1} is open — claim it!`:"";
-  if(note)note.textContent=`Live from the leaderboard · updates automatically.${open}`;
+  const d=await r.json();boardCache={entries:d.entries||[],total:d.total??(d.entries||[]).length};
+  const entries=boardCache.entries.slice(0,5),me=lbName().toLowerCase();
+  list.innerHTML="";
+  entries.forEach(e=>{
+   const li=document.createElement("li");if(me&&e.name.toLowerCase()===me)li.className="sbme";
+   li.innerHTML=`<span class="sbplace">${["🥇","🥈","🥉","4.","5."][e.place-1]||e.place+"."}</span><span class="sbname"></span><span class="sbscore">${Number(e.score).toLocaleString()} pts</span><span class="sbrank">${e.rank||""}</span>`;
+   li.querySelector(".sbname").textContent=e.name+(me&&e.name.toLowerCase()===me?" (you)":"");
+   list.append(li);
+  });
+  for(let p=entries.length+1;p<=5;p++){ /* open spots are the invitation */
+   const li=document.createElement("li");li.className="sbopen";
+   const b=document.createElement("button");b.type="button";b.className="sbopenbtn";
+   b.textContent=`${p}.  ✨ Open spot — this could be you. Claim #${p} →`;
+   b.addEventListener("click",()=>openLbSheet("",true));
+   li.append(b);list.append(li);
+  }
+  const mine=me?boardCache.entries.find(e=>e.name.toLowerCase()===me):null;
+  if(mine&&mine.place>5){
+   const li=document.createElement("li");li.className="sbme";
+   li.innerHTML=`<span class="sbplace">${mine.place}.</span><span class="sbname"></span><span class="sbscore">${Number(mine.score).toLocaleString()} pts</span><span class="sbrank">${mine.rank||""}</span>`;
+   li.querySelector(".sbname").textContent=mine.name+" (you)";list.append(li);
+  }
+  if(note)note.textContent=me?"Live from the leaderboard · your score saves itself as you climb."
+   :boardCache.total<5?`Live from the leaderboard · spot #${boardCache.total+1} is open — any score claims it!`
+   :"Live from the leaderboard · updates automatically.";
+  paintLbCtas();
  }catch(err){
   if(note)note.textContent="Scoreboard is taking a breather — squish on, it will refresh itself.";
  }
 }
 if($("scoreboardlist")){loadScoreboard();setInterval(loadScoreboard,30000);
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadScoreboard()});}
+
+/* One submit path for sheet + inline form + auto-save. */
+async function submitScore(name,website){
+ const submitted=bestScore||score;
+ const r=await fetch("/api/leaderboard",{method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({name,score:submitted,squishes:total,website:website||""})});
+ const d=await r.json().catch(()=>({}));
+ store.set("lbsubmitat",Date.now());
+ if(!r.ok)throw Object.assign(new Error(d.error||"Couldn't add your score — try again."),{status:r.status});
+ try{localStorage.setItem("squishlab2-username",name)}catch(e){}
+ const prevBest=store.get("submittedbest",0),isPB=submitted>prevBest;
+ if(isPB)store.set("submittedbest",submitted);
+ if(d.entries)boardCache={entries:d.entries,total:Math.max(boardCache?boardCache.total:0,d.entries.length)};
+ loadScoreboard();paintLbCtas();
+ return{d,submitted,prevBest,isPB};
+}
+function showLbPeak(name,res){
+ const peak=$("lbpeak"),msg=$("lbmsg");
+ if(msg)msg.innerHTML=res.d.place
+  ?`🏆 You're #${res.d.place} on the <a href="/leaderboard/">leaderboard</a>${res.d.improved?"":" — squish more to climb"}! Your score now saves itself.`
+  :`Score saved! See the <a href="/leaderboard/">leaderboard</a>.`;
+ if(!peak)return;
+ peak.hidden=false;peak.dataset.place=res.d.place||"";peak.dataset.score=res.submitted;peak.dataset.name=name;
+ const near=$("lbnearby");
+ near.textContent=(res.isPB?"🎉 New personal best: ":"Personal best: ")+Math.max(res.submitted,res.prevBest).toLocaleString()+" points"+(res.d.place?` · #${res.d.place} on the board`:"")+". Checking who's near you…";
+ fetch("/api/leaderboard").then(r=>r.json()).then(ld=>{
+  boardCache={entries:ld.entries||[],total:ld.total??(ld.entries||[]).length};paintLbCtas();
+  const i=boardCache.entries.findIndex(e=>e.name.toLowerCase()===name.toLowerCase());
+  if(i<0)return;
+  const me=boardCache.entries[i],above=boardCache.entries[i-1],below=boardCache.entries[i+1];
+  near.textContent=(res.isPB?"🎉 New personal best: ":"Personal best: ")+Math.max(res.submitted,res.prevBest,me.score).toLocaleString()+" points · You're #"+me.place+" of "+boardCache.total
+   +(above?` — ${(above.score-me.score+1).toLocaleString()} more points to pass ${above.name}!`:" — top of the board, defend it!")
+   +(below?` ${below.name} is right behind you at ${below.score.toLocaleString()}.`:"");
+ }).catch(()=>{});
+}
+/* Auto-save: only on a new best, at most once per 65s (API: 1/min). */
+async function maybeAutoSave(force){
+ const name=lbName();if(!name||lbAutoBusy||lbSubmitting)return;
+ const submitted=bestScore||score;
+ if(total<1||submitted<=store.get("submittedbest",0))return;
+ if(!force&&Date.now()-store.get("lbsubmitat",0)<65000)return;
+ lbAutoBusy=true;
+ try{const res=await submitScore(name,"");showLbPeak(name,res)}
+ catch(e){/* 429/offline: lbsubmitat already stamped, retry after 65s */}
+ finally{lbAutoBusy=false}
+}
+setInterval(()=>maybeAutoSave(false),20000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)maybeAutoSave(false)});
+addEventListener("pagehide",()=>{ /* last chance, still rate-limited */
+ const name=lbName(),submitted=bestScore||score;
+ if(!name||total<1||submitted<=store.get("submittedbest",0))return;
+ if(Date.now()-store.get("lbsubmitat",0)<65000)return;
+ store.set("lbsubmitat",Date.now());
+ try{fetch("/api/leaderboard",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({name,score:submitted,squishes:total,website:""})})}catch(e){}
+});
+
+/* Peak-moment bottom sheet: non-blocking, dismissible, snoozed. */
+function openLbSheet(reason,manual){
+ const sheet=$("lbsheet");if(!sheet||lbName())return;
+ const sc=bestScore||score,place=lbPlaceFor(sc);
+ const open=boardCache&&boardCache.total<5?boardCache.total+1:null;
+ $("lbsheettitle").textContent=place?`🏆 Claim your spot #${place}!`:"🏆 Claim your spot!";
+ $("lbsheetsub").textContent=
+  `${reason?reason+" ":""}You have ${sc.toLocaleString()} points${open?` and spot #${open} is wide open — any score claims it`:""}. Pick a nickname (3–16 characters) — no account, no password. After this your score saves itself as you climb.`;
+ const input=$("lbsheetname");if(input&&!input.value)input.value=lbName();
+ $("lbsheetmsg").textContent="";
+ sheet.hidden=false;
+ requestAnimationFrame(()=>sheet.classList.add("show"));
+ if(manual&&input)setTimeout(()=>{try{input.focus({preventScroll:true})}catch(e){}},80);
+}
+function closeLbSheet(snooze){
+ const sheet=$("lbsheet");if(!sheet)return;
+ sheet.classList.remove("show");sheet.hidden=true;
+ if(snooze){ /* don't nag: next auto-prompt after 200 more squishes */
+  const st=store.get("lbprompt",{});
+  store.set("lbprompt",{...st,dismissedAt:Date.now(),snoozeUntilTotal:total+200});
+ }
+}
+function maybeLbPrompt(before,scoreBefore,unlockedNow,defeatedNow){
+ if(lbName()||total<25)return; /* already joined -> auto-save instead */
+ if(lbSessionShows>=1)return; /* at most one auto-prompt per session */
+ const st=store.get("lbprompt",{});
+ if(st.snoozeUntilTotal&&total<st.snoozeUntilTotal)return;
+ const crossed=(arr,a,b)=>arr.some(m=>a<m&&b>=m);
+ let reason=null;
+ if(defeatedNow)reason="Enemy defeated — new character unlocked! 🎉";
+ else if(unlockedNow)reason="New character unlocked! 🎉";
+ else if(crossed([25,100,250,500,1000,2500,5000,10000],before,total))reason=`${total.toLocaleString()} squishes! 🎉`;
+ else if(crossed([500,1000,2500,5000,10000,25000,50000],scoreBefore,score))reason=`${score.toLocaleString()} points! 🎉`;
+ else{ /* first-enemy damage milestones: 25% / 50% / 75% of current enemy */
+  const e=currentEnemy();
+  if(e){const frac=enemyState.damage/e.hp,prev=(enemyState.damage-(score-scoreBefore))/e.hp;
+   if([.25,.5,.75].some(m=>prev<m&&frac>=m))reason=`${e.name} is ${Math.round(frac*100)}% beaten! ⚔️`;}
+ }
+ if(!reason)return;
+ lbSessionShows++;
+ store.set("lbprompt",{...st,lastShownAt:Date.now(),lastShownTotal:total});
+ setTimeout(()=>openLbSheet(reason,false),unlockedNow?1400:650); /* let celebration land first */
+}
 
 
 const picker=$("picker");
@@ -284,7 +418,7 @@ function press(e){
  haptic(wasGolden?"golden":"tap");   /* same frame, before DOM work */
  animateSquish();
  const now=Date.now();streak=(now-last<1200)?streak+1:1;last=now;best=Math.max(best,streak);
- const before=total,rankBefore=rankInfo().name;total+=1;meter=Math.min(100,meter+18);
+ const before=total,scoreBefore=score,rankBefore=rankInfo().name;total+=1;meter=Math.min(100,meter+18);
  charCounts[current]=(charCounts[current]||0)+1;
  const mult=multiplier(),gained=mult*(wasGolden?10:1);
  score+=gained;bestScore=Math.max(bestScore,score);
@@ -301,7 +435,7 @@ function press(e){
  if(daily.n>=100&&!daily.goalMet){daily.goalMet=true;celebrate("Daily goal smashed — 100 squishes today! 🎉");
   const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
   dayStreak={last:today,n:dayStreak.last===y?dayStreak.n+1:1};}
- let unlockedNow=hitEnemy(gained,wasGolden);
+ const defeatedNow=hitEnemy(gained,wasGolden);let unlockedNow=defeatedNow;
  Object.entries(CHARS).forEach(([k,c])=>{
   if(before<c.unlock&&total>=c.unlock&&!enemyUnlocked.has(k)){unlockedNow=true;$("unlockmsg").textContent=`Unlocked: ${c.name} squishy! Tap its button above to play.`;celebrate(`New character unlocked: ${c.name} squishy! 🎉`)}
  });
@@ -312,6 +446,8 @@ function press(e){
  /* Picker repaint is the heaviest DOM work per tap: throttle it during
     rapid tapping, but always repaint instantly on an unlock. */
  if(unlockedNow||now-lastPickerPaint>400){lastPickerPaint=now;refreshPicker()}
+ maybeLbPrompt(before,scoreBefore,unlockedNow,defeatedNow);
+ maybeAutoSave(false);
 }
 function release(e){
  if(e&&e.pointerId!==undefined){
@@ -479,45 +615,51 @@ if(list)ITEMS.forEach((item,i)=>{
 });
 progress();renderVotes();renderQuiz();if($("stage")){setChar("dumpling");render();applyBackground();renderEnemy();renderBackgrounds();}
 
-/* Leaderboard submit: username only, no account. Server keeps best score per name. */
+/* Leaderboard wiring: sheet + inline form + HUD/scoreboard claim buttons.
+   Username only, no account. Server keeps best score per name. */
 (function(){
- const form=$("lbform"); if(!form)return;
- const nameInput=$("lbname"),msg=$("lbmsg");
- try{const saved=localStorage.getItem("squishlab2-username"); if(saved)nameInput.value=saved;}catch(e){}
- form.addEventListener("submit",async(ev)=>{
-  ev.preventDefault();
-  const name=nameInput.value.trim();
-  if(total<1){msg.textContent="Squish at least once first, then add your score! 🥟";return;}
-  msg.textContent="Adding your score…";
+ const sheetForm=$("lbsheetform"),form=$("lbform");
+ async function handle(name,website,msgEl,onOk){
+  name=(name||"").trim();
+  if(total<1){msgEl.textContent="Squish at least once first, then claim your spot! 🥟";return;}
+  if(name.length<3||name.length>16){msgEl.textContent="Nickname must be 3–16 characters — letters, numbers, spaces, _ . or -.";return;}
+  if(lbSubmitting)return;lbSubmitting=true;
+  msgEl.textContent="Claiming your spot…";
   try{
-   const r=await fetch("/api/leaderboard",{method:"POST",headers:{"Content-Type":"application/json"},
-     body:JSON.stringify({name,score:bestScore||score,squishes:total,website:$("lbwebsite").value})});
-   const d=await r.json();
-   if(!r.ok){msg.textContent=d.error||"Couldn't add your score — try again.";return;}
-   try{localStorage.setItem("squishlab2-username",name);}catch(e){}
-   const submitted=bestScore||score,prevBest=store.get("submittedbest",0),isPB=submitted>prevBest;
-   if(isPB)store.set("submittedbest",submitted);
-   loadScoreboard();msg.innerHTML=d.place
-     ?`🏆 You're #${d.place} on the <a href="/leaderboard/">leaderboard</a>${d.improved?"":" — squish more to climb"}!`
-     :`Score saved! See the <a href="/leaderboard/">leaderboard</a>.`;
-   const peak=$("lbpeak");
-   if(peak){
-     peak.hidden=false;peak.dataset.place=d.place||"";peak.dataset.score=submitted;peak.dataset.name=name;
-     const near=$("lbnearby");
-     near.textContent=(isPB?"🎉 New personal best: ":"Personal best: ")+Math.max(submitted,prevBest).toLocaleString()+" points"+(d.place?` · #${d.place} on the board`:"")+". Checking who's near you…";
-     try{
-       const lr=await fetch("/api/leaderboard");const ld=await lr.json();
-       const i=(ld.entries||[]).findIndex(e=>e.name.toLowerCase()===name.toLowerCase());
-       if(i>=0){
-         const me=ld.entries[i],above=ld.entries[i-1],below=ld.entries[i+1];
-         near.textContent=(isPB?"🎉 New personal best: ":"Personal best: ")+Math.max(submitted,prevBest,me.score).toLocaleString()+" points · You're #"+me.place+" of "+ld.total
-           +(above?` — ${(above.score-me.score+1).toLocaleString()} more points to pass ${above.name}!`:" — top of the board, defend it!")
-           +(below?` ${below.name} is right behind you at ${below.score.toLocaleString()}.`:"");
-       }
-     }catch(e){}
-   }
-  }catch(e){msg.textContent="Leaderboard is taking a breather — try again in a minute.";}
+   const res=await submitScore(name,website);
+   msgEl.textContent=res.d.place?`🏆 You're #${res.d.place} on the leaderboard! Your score now saves itself as you climb.`:"🏆 Score saved! It now saves itself as you climb.";
+   showLbPeak(name,res);celebrate(res.d.place?`🏆 You're #${res.d.place} on the leaderboard, ${name}!`:"🏆 You're on the leaderboard!");
+   if(onOk)onOk(res);
+  }catch(e){msgEl.textContent=e.message||"Leaderboard is taking a breather — try again in a minute.";}
+  finally{lbSubmitting=false}
+ }
+ if(sheetForm)sheetForm.addEventListener("submit",ev=>{
+  ev.preventDefault();
+  handle($("lbsheetname").value,$("lbsheetwebsite").value,$("lbsheetmsg"),
+   ()=>setTimeout(()=>closeLbSheet(false),1800));
  });
+ if(form){
+  const nameInput=$("lbname");
+  try{const saved=lbName();if(saved)nameInput.value=saved;}catch(e){}
+  form.addEventListener("submit",ev=>{
+   ev.preventDefault();
+   handle(nameInput.value,$("lbwebsite").value,$("lbmsg"),null);
+  });
+ }
+ const manual=()=>{ if(lbName()){$("scoreboard").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});loadScoreboard();}
+                   else openLbSheet(total<1?"Squish a few times, then claim your spot!":"",true); };
+ if($("hudjoin"))$("hudjoin").addEventListener("click",manual);
+ if($("claimbtn"))$("claimbtn").addEventListener("click",manual);
+ if($("lbsheetclose"))$("lbsheetclose").addEventListener("click",()=>closeLbSheet(true));
+ if($("lbsheetlater"))$("lbsheetlater").addEventListener("click",()=>closeLbSheet(true));
+ /* Sheet taps must never squish the stage behind it. */
+ const sheet=$("lbsheet");
+ if(sheet)["pointerdown","pointerup","touchstart","mousedown","click"].forEach(ev=>
+  sheet.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+ addEventListener("keydown",e=>{if(e.key==="Escape"&&sheet&&!sheet.hidden)closeLbSheet(true)});
+ paintLbCtas();
+ /* Returning player with an unsaved best: save it now (rate-limited). */
+ setTimeout(()=>maybeAutoSave(false),2500);
 })();
 
 if($("lbshare"))$("lbshare").addEventListener("click",async()=>{

@@ -289,3 +289,32 @@ html.fs-lock,body.fs-lock{overflow:hidden!important;height:100%}
   #gamewrap.fs-on #stage{width:min(94vw,calc(100dvh - 132px),620px);margin-top:78px}
   #gamewrap.fs-on .scorebar .enemyart{display:none}
 }
+
+/* ===== v12.2 leaderboard funnel: HUD chip, open spots, bottom sheet ===== */
+.hudjoin{flex:0 0 auto;border:2px solid #e5484d;background:#e5484d;color:#fff;border-radius:999px;padding:3px 12px;font-weight:900;font-size:13px;cursor:pointer;white-space:nowrap;touch-action:manipulation}
+.hudjoin:active{background:#c0392b}
+.claimbtn{border:0;cursor:pointer;font-family:inherit}
+.lbautosave{font-weight:700;color:#2e7d32;font-size:14px}
+.scoreboardlist li.sbopen{background:#fff7e8;border-style:dashed;border-color:#f0b429;padding:0}
+.sbopenbtn{flex:1;background:none;border:0;font:inherit;font-weight:900;color:#a34a12;text-align:left;padding:11px 12px;cursor:pointer;border-radius:12px;touch-action:manipulation}
+.sbopenbtn:active{background:#ffe9c9}
+.lbsheet{position:fixed;left:50%;transform:translate(-50%,24px);bottom:calc(18px + env(safe-area-inset-bottom));z-index:90;width:min(520px,calc(100vw - 20px));background:#fff;border:3px solid #f0b429;border-radius:20px;box-shadow:0 14px 44px rgba(51,38,26,.35);padding:16px 18px 12px;text-align:center;opacity:0;transition:transform .28s ease,opacity .28s ease}
+.lbsheet[hidden]{display:none}
+.lbsheet.show{transform:translate(-50%,0);opacity:1}
+.lbsheettitle{margin:0 28px 4px;font-size:22px;font-weight:900;color:#a34a12}
+.lbsheetsub{margin:0 0 12px;font-weight:700;color:#7a3c08;font-size:15px}
+.lbsheetform{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;position:relative}
+.lbsheetform input[type=text]{flex:1 1 180px;max-width:260px;padding:12px 16px;border:2px solid #e0a81e;border-radius:999px;font-size:17px;font-family:inherit}
+.lbsheetform button{padding:12px 22px;border:0;border-radius:999px;background:#e5484d;color:#fff;font-weight:900;font-size:16px;cursor:pointer;font-family:inherit;touch-action:manipulation}
+.lbsheetmsg{min-height:22px;margin:8px 0 2px;font-weight:800;color:#2e7d32}
+.lbsheetlater{background:none;border:0;color:#8a6a4a;font-weight:800;font-size:14px;cursor:pointer;padding:6px 10px;font-family:inherit;text-decoration:underline}
+.lbsheetclose{position:absolute;top:8px;right:10px;background:#fff7e8;border:2px solid #f2c894;color:#a34a12;border-radius:50%;width:34px;height:34px;font-weight:900;cursor:pointer}
+#gamewrap.fs-on .lbsheet{bottom:calc(12px + env(safe-area-inset-bottom))}
+@media (max-width:640px){
+  .lbsheet{bottom:calc(78px + env(safe-area-inset-bottom));padding:14px 14px 10px}
+  #gamewrap.fs-on .lbsheet{bottom:calc(10px + env(safe-area-inset-bottom))}
+  .lbsheettitle{font-size:20px}.lbsheetsub{font-size:14px}
+  .lbsheetform input[type=text]{max-width:none}
+  .hudjoin{font-size:12px;padding:2px 9px}
+}
+@media (prefers-reduced-motion:reduce){.lbsheet{transition:none}}
