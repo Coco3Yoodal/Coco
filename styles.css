@@ -173,3 +173,47 @@ main section a{color:#a34a12;font-weight:800}
   .dualbtns a{width:100%;max-width:340px}
 }
 @media (prefers-reduced-motion:reduce){.followbar,.peakcta{transition:none}}
+
+/* ===== v12: enemies, backgrounds, live scoreboard, bottom nav ===== */
+#stage{overflow:hidden;background:linear-gradient(180deg,#fff3d6,#ffe9c9);border:2px solid #f2c894}
+#stage[data-bg="meadow"]{background:linear-gradient(180deg,#bfe8ff 0 55%,#a8e063 55% 100%)}
+#stage[data-bg="sunset"]{background:linear-gradient(180deg,#ff9a8b,#ffd3a5 60%,#ffe9c9)}
+#stage[data-bg="candy"]{background:repeating-linear-gradient(45deg,#ffe3f1 0 34px,#fff7e8 34px 68px)}
+#stage[data-bg="ocean"]{background:linear-gradient(180deg,#a0e7ff,#4a90d9)}
+#stage[data-bg="snow"]{background:radial-gradient(circle at 20% 20%,#fff 0 6px,transparent 7px),radial-gradient(circle at 80% 30%,#fff 0 5px,transparent 6px),radial-gradient(circle at 55% 12%,#fff 0 4px,transparent 5px),linear-gradient(180deg,#dff2ff,#fff)}
+#stage[data-bg="night"]{background:radial-gradient(circle at 18% 22%,#fff8c9 0 3px,transparent 4px),radial-gradient(circle at 82% 16%,#fff 0 3px,transparent 4px),radial-gradient(circle at 62% 34%,#fff8c9 0 2px,transparent 3px),linear-gradient(180deg,#26334d,#5b4a8a)}
+#stage[data-bg="rainbow"]{background:linear-gradient(180deg,#ffb3ba,#ffdfba 25%,#ffffba 45%,#baffc9 65%,#bae1ff)}
+#stage[data-bg="galaxy"]{background:radial-gradient(circle at 24% 30%,#ffb3e2 0 4px,transparent 5px),radial-gradient(circle at 76% 20%,#a0e7ff 0 4px,transparent 5px),radial-gradient(circle at 55% 55%,#fff 0 3px,transparent 4px),linear-gradient(180deg,#1a1033,#4a2a6e)}
+.enemybox{display:flex;gap:12px;align-items:center;text-align:left;margin:10px auto 2px;max-width:520px;background:rgba(255,255,255,.85);border:2px solid #e8b07d;border-radius:16px;padding:8px 12px}
+.enemyart{flex:0 0 74px}.enemyart svg{width:74px;height:auto;display:block}
+.enemyinfo{flex:1;min-width:0}
+.enemyname{margin:0;font-weight:900;color:#8a3c12}.enemyname span{font-weight:700;color:#a34a12;font-size:13px}
+.hpbar{height:14px;background:#fff;border:2px solid #c0392b;border-radius:999px;overflow:hidden;margin:5px 0}
+.hpbar span{display:block;height:100%;background:linear-gradient(90deg,#e5484d,#f08c2e);transition:width .25s}
+.enemyhp{margin:0;font-size:13px;font-weight:700;color:#7a3c08}
+.enemywin{margin:4px auto;font-weight:900;color:#2e7d32;text-align:center}
+.bgwrap{margin:14px auto 2px}.bglabel{font-weight:900;color:#a34a12;margin:0 0 8px}
+.bgpicker{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.bgpick{border:2px solid #d96c2c;background:#fff;color:#a34a12;border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;font-size:14px;display:inline-flex;flex-direction:column;align-items:center;line-height:1.15}
+.bgpick small{font-size:11px;opacity:.75}
+.bgpick.active{background:#d96c2c;color:#fff}
+.bgpick.locked{opacity:.6;border-style:dashed;cursor:not-allowed;background:#fff7e8}
+.scoreboard{background:linear-gradient(180deg,#fff3d6,#fff7e8);border:2px solid #f0b429;border-radius:18px;padding:16px;margin:16px auto;max-width:560px}
+.scoreboard h3{margin:0 0 10px}
+.scoreboardlist{list-style:none;margin:0;padding:0;text-align:left}
+.scoreboardlist li{display:flex;gap:10px;align-items:center;background:#fff;border:2px solid #f6ddba;border-radius:12px;padding:9px 12px;margin:7px 0;font-weight:800}
+.scoreboardlist li.sbme{background:#ffe3e3;border-color:#e5484d}
+.sbplace{flex:0 0 34px;text-align:center}.sbname{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbscore{color:#a34a12}.sbrank{font-size:12px;color:#8a6a4a;font-weight:700}
+.sbempty{justify-content:center;text-align:center}
+.salespeak{margin-top:10px}
+.bottomnav{display:none}
+@media (max-width:640px){
+  body{padding-bottom:64px}
+  .bottomnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(51,38,26,.97);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
+  .bottomnav a{flex:1;text-align:center;color:#fff7e8;text-decoration:none;font-weight:900;background:#5a4632;border-radius:999px;padding:11px 4px;font-size:14px}
+  .bottomnav a:first-child{background:#e5484d;color:#fff}
+  .enemybox{gap:8px;padding:7px 9px}.enemyart{flex-basis:58px}.enemyart svg{width:58px}
+  .enemyhp{font-size:12px}.sbrank{display:none}
+}
+@media (prefers-reduced-motion:reduce){.hpbar span{transition:none}}

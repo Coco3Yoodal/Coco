@@ -11,8 +11,18 @@ const CHARS={
  peach:{name:"Peach",unlock:450,sx:1.26,sy:.57,rise:.8,ease:"cubic-bezier(.25,1.6,.35,1)",label:"Original cartoon peach squishy character, soft and velvety",svg:`<ellipse cx="150" cy="254" rx="95" ry="14" fill="#f3c6b3"/><path d="M150 108 Q186 78 224 112 Q262 148 244 204 Q228 254 178 258 Q162 259 150 250 Q138 259 122 258 Q72 254 56 204 Q38 148 76 112 Q114 78 150 108Z" fill="#ffb59e" stroke="#e07856" stroke-width="5"/><path d="M150 112 Q132 160 140 210 Q144 236 150 248" fill="none" stroke="#e07856" stroke-width="5" stroke-linecap="round"/><path d="M152 100 Q176 62 220 66 Q214 104 172 110 Q158 110 152 100Z" fill="#7ed37e" stroke="#3e9b4f" stroke-width="4"/><ellipse cx="104" cy="156" rx="26" ry="38" fill="#ffd3c2" opacity=".8"/>${face(118,184,196,214)}`},
  panda:{name:"Panda",unlock:650,sx:1.32,sy:.52,rise:.5,ease:"cubic-bezier(.2,2.4,.3,1)",label:"Original cartoon panda squishy character, plush and round",svg:`<ellipse cx="150" cy="254" rx="100" ry="14" fill="#d8d2c8"/><circle cx="78" cy="112" r="34" fill="#33261a"/><circle cx="222" cy="112" r="34" fill="#33261a"/><circle cx="78" cy="112" r="15" fill="#5a4a3a"/><circle cx="222" cy="112" r="15" fill="#5a4a3a"/><ellipse cx="150" cy="190" rx="104" ry="74" fill="#fffaf2" stroke="#33261a" stroke-width="5"/><ellipse cx="108" cy="182" rx="24" ry="30" fill="#33261a" transform="rotate(-18 108 182)"/><ellipse cx="192" cy="182" rx="24" ry="30" fill="#33261a" transform="rotate(18 192 182)"/><circle cx="110" cy="180" r="9" fill="#fff"/><circle cx="190" cy="180" r="9" fill="#fff"/><circle cx="110" cy="182" r="5" fill="#33261a"/><circle cx="190" cy="182" r="5" fill="#33261a"/><ellipse cx="88" cy="222" rx="16" ry="9" fill="#ffb3a0"/><ellipse cx="212" cy="222" rx="16" ry="9" fill="#ffb3a0"/><ellipse cx="150" cy="214" rx="11" ry="8" fill="#33261a"/><path d="M132 234 Q150 248 168 234" fill="none" stroke="#33261a" stroke-width="6" stroke-linecap="round"/>`},
  star:{name:"Star",unlock:900,sx:1.2,sy:.6,rise:.42,ease:"cubic-bezier(.2,2.9,.3,1)",label:"Original cartoon star squishy character, sparkly and bouncy",svg:`<ellipse cx="150" cy="258" rx="90" ry="13" fill="#e8d28a"/><path d="M150 58 L178 132 L256 136 L194 184 L216 260 L150 216 L84 260 L106 184 L44 136 L122 132Z" fill="#ffd93c" stroke="#e0a81e" stroke-width="5" stroke-linejoin="round"/><circle cx="118" cy="120" r="6" fill="#fff3a6"/><circle cx="196" cy="158" r="5" fill="#fff3a6"/><circle cx="150" cy="96" r="5" fill="#fff3a6"/>${face(126,176,168,186)}`}
+,
+ bunny:{name:"Bunny",unlock:2000,sx:1.3,sy:.52,rise:.36,ease:"cubic-bezier(.2,3,.3,1)",label:"Original cartoon bunny squishy character, springy",svg:`<ellipse cx="150" cy="254" rx="95" ry="14" fill="#f3d9e8"/><ellipse cx="112" cy="82" rx="24" ry="62" fill="#fff" stroke="#e8a2c0" stroke-width="5" transform="rotate(-10 112 82)"/><ellipse cx="188" cy="82" rx="24" ry="62" fill="#fff" stroke="#e8a2c0" stroke-width="5" transform="rotate(10 188 82)"/><ellipse cx="112" cy="88" rx="11" ry="42" fill="#ffb3d9" transform="rotate(-10 112 88)"/><ellipse cx="188" cy="88" rx="11" ry="42" fill="#ffb3d9" transform="rotate(10 188 88)"/><ellipse cx="150" cy="198" rx="102" ry="64" fill="#fff" stroke="#e8a2c0" stroke-width="5"/>${face(118,182,192,212)}<path d="M140 228 h20 v16 h-20z" fill="#fff" stroke="#e8a2c0" stroke-width="3"/>`},
+ cat:{name:"Cat",unlock:3000,sx:1.32,sy:.5,rise:.4,ease:"cubic-bezier(.2,2.8,.3,1)",label:"Original cartoon cat squishy character",svg:`<ellipse cx="150" cy="254" rx="98" ry="14" fill="#f3d9b8"/><path d="M74 142 L64 78 L122 108Z" fill="#ffb26b" stroke="#d97c2c" stroke-width="5" stroke-linejoin="round"/><path d="M226 142 L236 78 L178 108Z" fill="#ffb26b" stroke="#d97c2c" stroke-width="5" stroke-linejoin="round"/><path d="M82 128 L76 96 L108 112Z" fill="#ffb3d9"/><path d="M218 128 L224 96 L192 112Z" fill="#ffb3d9"/><ellipse cx="150" cy="192" rx="106" ry="68" fill="#ffc98a" stroke="#d97c2c" stroke-width="5"/><path d="M126 132 v22 M150 128 v24 M174 132 v22" stroke="#d97c2c" stroke-width="7" stroke-linecap="round"/>${face(116,184,190,210)}<path d="M56 204 h44 M60 224 l40-6 M244 204 h-44 M240 224 l-40-6" stroke="#d97c2c" stroke-width="4" stroke-linecap="round"/>`},
+ avocado:{name:"Avocado",unlock:4500,sx:1.24,sy:.58,rise:.95,ease:"cubic-bezier(.25,1.2,.35,1)",label:"Original cartoon avocado squishy character, slow and creamy",svg:`<ellipse cx="150" cy="256" rx="90" ry="13" fill="#cfe8b8"/><path d="M150 62 Q206 62 222 138 Q238 216 196 248 Q150 272 104 248 Q62 216 78 138 Q94 62 150 62Z" fill="#4e9b47" stroke="#2e7d32" stroke-width="5"/><path d="M150 84 Q192 84 204 142 Q216 206 184 232 Q150 250 116 232 Q84 206 96 142 Q108 84 150 84Z" fill="#cdeea6"/><circle cx="150" cy="212" r="30" fill="#a06a35" stroke="#7a4a1e" stroke-width="4"/>${face(120,180,156,172)}`},
+ donut:{name:"Donut",unlock:6500,sx:1.28,sy:.54,rise:.6,ease:"cubic-bezier(.2,2.1,.4,1)",label:"Original cartoon donut squishy character",svg:`<ellipse cx="150" cy="254" rx="102" ry="14" fill="#f3d9b8"/><circle cx="150" cy="182" r="92" fill="#f2c184" stroke="#d99a55" stroke-width="5"/><path d="M66 160 Q60 96 128 88 Q150 70 184 88 Q244 96 236 164 Q246 202 214 216 Q196 240 168 224 Q140 244 112 222 Q72 228 72 192 Q56 178 66 160Z" fill="#ff8fc7"/><circle cx="150" cy="182" r="34" fill="#fff7e8" stroke="#d99a55" stroke-width="5"/><g stroke-width="7" stroke-linecap="round"><path d="M96 130 l14 8" stroke="#7fb3d5"/><path d="M196 118 l14 8" stroke="#ffd93c"/><path d="M210 196 l14-6" stroke="#8fe388"/><path d="M88 206 l14-6" stroke="#e5484d"/></g>${face(124,176,150,166)}`},
+ penguin:{name:"Penguin",unlock:9000,sx:1.26,sy:.56,rise:.48,ease:"cubic-bezier(.2,2.5,.3,1)",label:"Original cartoon penguin squishy character",svg:`<ellipse cx="150" cy="256" rx="95" ry="13" fill="#cfe4f3"/><ellipse cx="58" cy="196" rx="24" ry="52" fill="#33415c" transform="rotate(18 58 196)"/><ellipse cx="242" cy="196" rx="24" ry="52" fill="#33415c" transform="rotate(-18 242 196)"/><ellipse cx="150" cy="182" rx="92" ry="88" fill="#3d4e6e" stroke="#26334d" stroke-width="5"/><ellipse cx="150" cy="204" rx="58" ry="58" fill="#fff"/><circle cx="120" cy="150" r="9" fill="#fff"/><circle cx="180" cy="150" r="9" fill="#fff"/><circle cx="120" cy="152" r="5" fill="#26334d"/><circle cx="180" cy="152" r="5" fill="#26334d"/><path d="M134 170 Q150 162 166 170 Q158 188 150 188 Q142 188 134 170Z" fill="#f5a623"/><ellipse cx="96" cy="182" rx="15" ry="9" fill="#ffb3a0"/><ellipse cx="204" cy="182" rx="15" ry="9" fill="#ffb3a0"/><ellipse cx="116" cy="262" rx="24" ry="10" fill="#f5a623"/><ellipse cx="184" cy="262" rx="24" ry="10" fill="#f5a623"/>`},
+ octopus:{name:"Octopus",unlock:12000,sx:1.34,sy:.5,rise:.55,ease:"cubic-bezier(.2,2.6,.3,1)",label:"Original cartoon octopus squishy character, wobbly",svg:`<ellipse cx="150" cy="260" rx="105" ry="13" fill="#d9c8f3"/><path d="M62 236 q-6 26 16 24 q20-2 14-24 M104 244 q-4 24 16 22 q18-2 14-22 M146 246 q-2 22 16 20 q16-2 14-20 M188 244 q0 22 18 18 q16-4 10-24" fill="#b388e8" stroke="#7a4fb5" stroke-width="5"/><path d="M56 226 Q48 116 150 104 Q252 116 244 226 Q244 246 220 246 L80 246 Q56 246 56 226Z" fill="#c49bf0" stroke="#7a4fb5" stroke-width="5"/><circle cx="98" cy="148" r="12" fill="#e2ccff"/><circle cx="206" cy="138" r="9" fill="#e2ccff"/><circle cx="150" cy="126" r="8" fill="#e2ccff"/>${face(116,184,192,212)}`},
+ unicorn:{name:"Unicorn",unlock:16000,sx:1.28,sy:.54,rise:.44,ease:"cubic-bezier(.2,2.7,.3,1)",label:"Original cartoon unicorn squishy character, sparkly",svg:`<ellipse cx="150" cy="254" rx="98" ry="14" fill="#f3d9f3"/><path d="M76 150 Q40 190 62 244 Q84 214 92 176Z" fill="#ff8fc7"/><path d="M224 150 Q260 190 238 244 Q216 214 208 176Z" fill="#8fd0ff"/><path d="M150 40 L168 104 L132 104Z" fill="#ffd93c" stroke="#e0a81e" stroke-width="4" stroke-linejoin="round"/><path d="M138 74 h24 M134 90 h32" stroke="#e0a81e" stroke-width="4"/><path d="M92 128 L84 84 L128 108Z" fill="#fff" stroke="#e8a2c0" stroke-width="4" stroke-linejoin="round"/><path d="M208 128 L216 84 L172 108Z" fill="#fff" stroke="#e8a2c0" stroke-width="4" stroke-linejoin="round"/><ellipse cx="150" cy="190" rx="104" ry="70" fill="#fff" stroke="#e8a2c0" stroke-width="5"/><path d="M104 128 Q150 104 196 128 Q188 104 150 100 Q112 104 104 128Z" fill="#ffb3e2"/>${face(116,184,192,212)}<circle cx="150" cy="150" r="6" fill="#ffd93c"/>`},
+ dragon:{name:"Dragon",unlock:22000,sx:1.3,sy:.52,rise:.5,ease:"cubic-bezier(.2,2.9,.3,1)",label:"Original cartoon dragon squishy character, legendary",svg:`<ellipse cx="150" cy="256" rx="102" ry="14" fill="#c8e8d9"/><path d="M70 168 Q18 138 26 84 Q66 96 88 132Z" fill="#7fd8c9" stroke="#2e8b7a" stroke-width="5" stroke-linejoin="round"/><path d="M230 168 Q282 138 274 84 Q234 96 212 132Z" fill="#7fd8c9" stroke="#2e8b7a" stroke-width="5" stroke-linejoin="round"/><path d="M104 116 L92 72 L132 98Z" fill="#ffd93c" stroke="#e0a81e" stroke-width="4" stroke-linejoin="round"/><path d="M196 116 L208 72 L168 98Z" fill="#ffd93c" stroke="#e0a81e" stroke-width="4" stroke-linejoin="round"/><ellipse cx="150" cy="192" rx="104" ry="68" fill="#8fe3b0" stroke="#2e8b7a" stroke-width="5"/><ellipse cx="150" cy="226" rx="52" ry="32" fill="#eaffd6"/><path d="M118 226 q32 14 64 0 M122 242 q28 12 56 0" fill="none" stroke="#7fc98f" stroke-width="4"/>${face(116,184,186,204)}<circle cx="138" cy="168" r="4" fill="#2e8b7a"/><circle cx="162" cy="168" r="4" fill="#2e8b7a"/>`}
+
 };
-const RANKS=[[0,"Squish Rookie"],[50,"Squish Squeezer"],[120,"Squish Fan"],[250,"Squish Pro"],[400,"Squish Star"],[600,"Squish Champion"],[900,"Squish Hero"],[1300,"Squish Legend"],[1900,"Squish Master"],[2800,"Squish Grand Master"]];
+const RANKS=[[0,"Squish Rookie"],[50,"Squish Squeezer"],[120,"Squish Fan"],[250,"Squish Pro"],[400,"Squish Star"],[600,"Squish Champion"],[900,"Squish Hero"],[1300,"Squish Legend"],[1900,"Squish Master"],[2800,"Squish Grand Master"],[3600,"Squish Titan"],[4600,"Squish Wizard"],[5800,"Squish Royalty"],[7200,"Squish Monarch"],[9000,"Squish Mythic"],[11500,"Squish Celestial"],[15000,"Squish Cosmic"],[20000,"Squish Eternal"]];
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem("squishlab2-"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("squishlab2-"+k,JSON.stringify(v))}catch(e){}}};
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -24,26 +34,135 @@ const today=new Date().toISOString().slice(0,10);
 let daily=store.get("daily",{date:today,n:0,goalMet:false});
 if(daily.date!==today)daily={date:today,n:0,goalMet:false};
 let dayStreak=store.get("daystreak",{last:"",n:0});
+/* ===== v12: enemies, backgrounds, live scoreboard =====
+   Every squish deals its points as damage to the current enemy.
+   Defeat an enemy -> unlock its character AND its background.
+   New characters also unlock at their total-squish threshold, so
+   returning players keep everything (squishlab2- keys unchanged). */
+const ENEMIES=[
+ {name:"Grumblet",hp:750,char:"bunny",bg:"meadow",color:"#8a9a5b",dark:"#5c6b3c",horn:"#e8d28a"},
+ {name:"Sourpuss",hp:1800,char:"cat",bg:"sunset",color:"#c97b4a",dark:"#8a4a24",horn:"#ffe0b8"},
+ {name:"Bitter Bean",hp:3500,char:"avocado",bg:"candy",color:"#7a5c3e",dark:"#4e3822",horn:"#cdeea6"},
+ {name:"Crumb King",hp:6500,char:"donut",bg:"ocean",color:"#b08a5a",dark:"#7a5a34",horn:"#ff8fc7"},
+ {name:"Frostbite",hp:11000,char:"penguin",bg:"snow",color:"#6b8cae",dark:"#3d5a78",horn:"#dff2ff"},
+ {name:"Inkblot",hp:18000,char:"octopus",bg:"night",color:"#5b4a8a",dark:"#382a5c",horn:"#b388e8"},
+ {name:"Gloomhorn",hp:30000,char:"unicorn",bg:"rainbow",color:"#8a5a7a",dark:"#5c3850",horn:"#ffd93c"},
+ {name:"Embermaw",hp:50000,char:"dragon",bg:"galaxy",color:"#a63d2e",dark:"#6e2418",horn:"#ffb26b"}
+];
+const BACKGROUNDS=[
+ {id:"cream",name:"Cream Dream",unlock:null},
+ {id:"meadow",name:"Meadow",unlock:"Grumblet"},
+ {id:"sunset",name:"Sunset",unlock:"Sourpuss"},
+ {id:"candy",name:"Candy Shop",unlock:"Bitter Bean"},
+ {id:"ocean",name:"Ocean",unlock:"Crumb King"},
+ {id:"snow",name:"Snow Day",unlock:"Frostbite"},
+ {id:"night",name:"Starry Night",unlock:"Inkblot"},
+ {id:"rainbow",name:"Rainbow",unlock:"Gloomhorn"},
+ {id:"galaxy",name:"Galaxy",unlock:"Embermaw"}
+];
+let enemyState=store.get("enemy",{defeated:[],damage:0,bg:"cream"});
+if(!Array.isArray(enemyState.defeated))enemyState={defeated:[],damage:0,bg:"cream"};
+const enemyUnlocked=new Set(ENEMIES.filter((e,i)=>enemyState.defeated.includes(i)).map(e=>e.char));
+function isUnlocked(key){return total>=CHARS[key].unlock||enemyUnlocked.has(key)}
+function unlockHint(key){
+ const c=CHARS[key],e=ENEMIES.find(x=>x.char===key);
+ return e?`beat ${e.name} or ${c.unlock} squishes · ${total}/${c.unlock}`:`unlock at ${c.unlock} · ${total}/${c.unlock}`;
+}
+function currentEnemy(){const i=ENEMIES.findIndex((e,j)=>!enemyState.defeated.includes(j));return i<0?null:{...ENEMIES[i],idx:i}}
+function enemySvg(e,hurt){
+ return `<svg viewBox="0 0 200 200" role="img" aria-label="${e.name}, the current enemy">
+ <path d="M52 62 L38 18 L84 44Z" fill="${e.horn}" stroke="${e.dark}" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M148 62 L162 18 L116 44Z" fill="${e.horn}" stroke="${e.dark}" stroke-width="5" stroke-linejoin="round"/>
+ <ellipse cx="100" cy="118" rx="76" ry="64" fill="${e.color}" stroke="${e.dark}" stroke-width="5"/>
+ <circle cx="72" cy="104" r="17" fill="#fff"/><circle cx="128" cy="104" r="17" fill="#fff"/>
+ <circle cx="${hurt?68:76}" cy="108" r="8" fill="#26334d"/><circle cx="${hurt?132:124}" cy="108" r="8" fill="#26334d"/>
+ <path d="M48 78 L88 92 M152 78 L112 92" stroke="${e.dark}" stroke-width="8" stroke-linecap="round"/>
+ <path d="M66 152 Q100 ${hurt?138:166} 134 152" fill="none" stroke="${e.dark}" stroke-width="7" stroke-linecap="round"/>
+ <path d="M78 156 l8 16 8-14 M106 158 l8 14 8-16" fill="#fff" stroke="${e.dark}" stroke-width="3" stroke-linejoin="round"/>
+ </svg>`;
+}
+function renderEnemy(hurt){
+ const box=$("enemybox");if(!box)return;const e=currentEnemy();
+ if(!e){box.innerHTML=`<p class="enemywin">🏆 All 8 enemies defeated! Every character and background is yours, Squish Eternal.</p>`;return}
+ const left=Math.max(0,e.hp-enemyState.damage),pct=Math.round(left/e.hp*100);
+ box.innerHTML=`<div class="enemyart" id="enemyart">${enemySvg(e,hurt)}</div>
+  <div class="enemyinfo"><p class="enemyname">⚔️ ${e.name} <span>Enemy ${e.idx+1} of 8</span></p>
+  <div class="hpbar" role="progressbar" aria-label="${e.name} health" aria-valuemin="0" aria-valuemax="${e.hp}" aria-valuenow="${left}"><span style="width:${pct}%"></span></div>
+  <p class="enemyhp">${left.toLocaleString()} / ${e.hp.toLocaleString()} HP · beat ${e.name} to unlock <strong>${CHARS[e.char].name}</strong> + <strong>${BACKGROUNDS.find(b=>b.id===e.bg).name}</strong> background</p></div>`;
+}
+function hitEnemy(dmg,goldenHit){
+ const e=currentEnemy();if(!e)return false;
+ enemyState.damage+=dmg;
+ const art=$("enemyart");
+ if(art&&!reduced)art.animate([{transform:"translateX(0) rotate(0)"},{transform:"translateX(7px) rotate(3deg)"},{transform:"translateX(-5px) rotate(-2deg)"},{transform:"translateX(0)"}],{duration:220,easing:"ease-out"});
+ popup(82,16,`-${dmg} HP`,goldenHit);
+ if(enemyState.damage>=e.hp){
+  enemyState.defeated.push(e.idx);enemyState.damage=0;enemyUnlocked.add(e.char);
+  enemyState.bg=e.bg;applyBackground();renderBackgrounds();renderEnemy();
+  store.set("enemy",enemyState);
+  const msg=`⚔️ ${e.name} defeated! Unlocked ${CHARS[e.char].name} squishy + ${BACKGROUNDS.find(b=>b.id===e.bg).name} background! 🎉`;
+  if($("unlockmsg"))$("unlockmsg").textContent=msg;
+  celebrate(msg);haptic("unlock");
+  return true;
+ }
+ store.set("enemy",enemyState);renderEnemy(true);
+ return false;
+}
+function applyBackground(){const st=$("stage");if(st)st.dataset.bg=enemyState.bg||"cream"}
+function renderBackgrounds(){
+ const box=$("bgpicker");if(!box)return;box.innerHTML="";
+ BACKGROUNDS.forEach(b=>{
+  const enemy=ENEMIES.find(e=>e.bg===b.id);
+  const unlocked=!enemy||enemyState.defeated.includes(ENEMIES.indexOf(enemy));
+  const btn=document.createElement("button");btn.type="button";
+  btn.className="bgpick bgsw-"+b.id+(enemyState.bg===b.id?" active":"")+(unlocked?"":" locked");
+  btn.disabled=!unlocked;
+  btn.innerHTML=unlocked?b.name:`🔒 ${b.name}<small>beat ${b.unlock}</small>`;
+  btn.setAttribute("aria-label",unlocked?`Use ${b.name} background`:`${b.name} background locked, beat ${b.unlock} to unlock`);
+  btn.addEventListener("click",()=>{enemyState.bg=b.id;store.set("enemy",enemyState);applyBackground();renderBackgrounds()});
+  box.append(btn);
+ });
+}
+/* Live top-5 scoreboard on the homepage: auto-refresh, honest states */
+async function loadScoreboard(){
+ const list=$("scoreboardlist"),note=$("scoreboardnote");if(!list)return;
+ try{
+  const r=await fetch("/api/leaderboard",{headers:{"Accept":"application/json"}});
+  if(!r.ok)throw new Error("bad");
+  const d=await r.json(),entries=(d.entries||[]).slice(0,5);
+  const me=(localStorage.getItem("squishlab2-username")||"").toLowerCase();
+  if(!entries.length){list.innerHTML=`<li class="sbempty">No scores yet — the #1 spot is wide open. Squish, then add your username under the game!</li>`}
+  else list.innerHTML=entries.map(e=>`<li class="${me&&e.name.toLowerCase()===me?"sbme":""}"><span class="sbplace">${["🥇","🥈","🥉","4.","5."][e.place-1]||e.place+"."}</span><span class="sbname"></span><span class="sbscore">${Number(e.score).toLocaleString()} pts</span><span class="sbrank">${e.rank||""}</span></li>`).join(""),
+   list.querySelectorAll(".sbname").forEach((el,i)=>{el.textContent=entries[i].name+(me&&entries[i].name.toLowerCase()===me?" (you)":"")});
+  const open=entries.length<5?` Spot #${entries.length+1} is open — claim it!`:"";
+  if(note)note.textContent=`Live from the leaderboard · updates automatically.${open}`;
+ }catch(err){
+  if(note)note.textContent="Scoreboard is taking a breather — squish on, it will refresh itself.";
+ }
+}
+if($("scoreboardlist")){loadScoreboard();setInterval(loadScoreboard,30000);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)loadScoreboard()});}
+
 
 const picker=$("picker");
 if(picker)Object.entries(CHARS).forEach(([key,c])=>{
  const b=document.createElement("button");b.type="button";b.className="pick";b.dataset.char=key;
- b.addEventListener("click",()=>{if(total>=c.unlock)setChar(key)});
+ b.addEventListener("click",()=>{if(isUnlocked(key))setChar(key)});
  picker.append(b);
 });
 function refreshPicker(){
  document.querySelectorAll(".pick").forEach(b=>{
-  const key=b.dataset.char,c=CHARS[key],locked=total<c.unlock,n=charCounts[key]||0;
+  const key=b.dataset.char,c=CHARS[key],locked=!isUnlocked(key),n=charCounts[key]||0;
   b.disabled=locked;b.classList.toggle("active",key===current);b.classList.toggle("locked",locked);
   b.innerHTML=locked
-   ?`🔒 ${c.name}<small>unlock at ${c.unlock} · ${total}/${c.unlock}</small>`
+   ?`🔒 ${c.name}<small>${unlockHint(key)}</small>`
    :`${c.name}<small>${n} squish${n===1?"":"es"}</small>`;
-  b.setAttribute("aria-label",locked?`${c.name} locked, ${c.unlock-total} more squishes to unlock`:`Play as ${c.name}, ${n} squishes so far`);
+  b.setAttribute("aria-label",locked?`${c.name} locked. ${unlockHint(key)}`:`Play as ${c.name}, ${n} squishes so far`);
  });
  if(!$("nextunlock"))return;
- const next=Object.values(CHARS).filter(c=>total<c.unlock).sort((a,b)=>a.unlock-b.unlock)[0];
- $("nextunlock").textContent=next?`🔓 Next unlock: ${next.name} squishy in ${next.unlock-total} squish${next.unlock-total===1?"":"es"} (${total}/${next.unlock})`:"🏆 All 10 characters unlocked!";
- const prevUnlock=Math.max(0,...Object.values(CHARS).map(c=>c.unlock).filter(u=>u<=total));
+ const next=Object.entries(CHARS).filter(([k])=>!isUnlocked(k)).map(([,c])=>c).sort((a,b)=>a.unlock-b.unlock)[0];
+ $("nextunlock").textContent=next?`🔓 Next unlock: ${next.name} squishy in ${next.unlock-total} squish${next.unlock-total===1?"":"es"} (${total}/${next.unlock})`:"🏆 All 18 characters unlocked!";
+ const prevUnlock=Math.max(0,...Object.entries(CHARS).filter(([k])=>isUnlocked(k)).map(([,c])=>c.unlock));
  $("unlockfill").style.width=(next?Math.round((total-prevUnlock)/(next.unlock-prevUnlock)*100):100)+"%";
 }
 function setChar(name){
@@ -182,9 +301,9 @@ function press(e){
  if(daily.n>=100&&!daily.goalMet){daily.goalMet=true;celebrate("Daily goal smashed — 100 squishes today! 🎉");
   const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
   dayStreak={last:today,n:dayStreak.last===y?dayStreak.n+1:1};}
- let unlockedNow=false;
+ let unlockedNow=hitEnemy(gained,wasGolden);
  Object.entries(CHARS).forEach(([k,c])=>{
-  if(before<c.unlock&&total>=c.unlock){unlockedNow=true;$("unlockmsg").textContent=`Unlocked: ${c.name} squishy! Tap its button above to play.`;celebrate(`New character unlocked: ${c.name} squishy! 🎉`)}
+  if(before<c.unlock&&total>=c.unlock&&!enemyUnlocked.has(k)){unlockedNow=true;$("unlockmsg").textContent=`Unlocked: ${c.name} squishy! Tap its button above to play.`;celebrate(`New character unlocked: ${c.name} squishy! 🎉`)}
  });
  if(unlockedNow)haptic("unlock");
  if(rankInfo().name!==rankBefore){celebrate(`Rank up! You are now a ${rankInfo().name}! 🏆`);if(!unlockedNow)haptic("golden")}
@@ -216,7 +335,7 @@ stage.addEventListener("keyup",e=>{if(e.code==="Space"||e.code==="Enter")release
 addEventListener("blur",()=>{activePointer=null;keyHeld=false;animateRelease()});}
 
 if($("share"))$("share").addEventListener("click",async()=>{
- const text=`I'm a ${rankInfo().name} at Squish Lab: ${score} points, ${total} squishes, best streak ${best}. 10 characters to unlock, dumpling to panda — which squishy wins? https://squish-lab-pearl.vercel.app/`;
+ const text=`I'm a ${rankInfo().name} at Squish Lab: ${score} points, ${total} squishes, best streak ${best}. 18 characters to unlock, dumpling to dragon — which squishy wins? https://squish-lab-pearl.vercel.app/`;
  try{await navigator.clipboard.writeText(text);$("shared").textContent="Copied! Paste it anywhere."}
  catch(e){$("shared").textContent=text}
 });
@@ -246,7 +365,7 @@ const QUIZ=[
  {q:"Pick a texture:",opts:[["Velvety and soft","peach"],["Plush and huggable","panda"],["Sparkly and smooth","star"],["Stretchy and silly","noodle"]]},
  {q:"Your energy is mostly:",opts:[["Calm and unhurried","panda"],["Sunny and upbeat","star"],["Sweet and gentle","peach"],["Spooky-cute and mysterious","spider"]]}
 ];
-const BLURB={dumpling:"the collectible icon — soft, classic, everyone's favourite",butter:"slow-rising and cosy — you take your time and it pays off",cheese:"firm, funny and full of character",noodle:"stretchy, silly and impossible to pin down",frog:"bouncy, cheerful and quick to spring back",cupcake:"sweet, soft and a little bit fancy",spider:"glittery, spooky-cute and one of a kind",peach:"soft, velvety and sweet — a slow, sunny squeeze",panda:"plush, calm and round — professional napper energy",star:"sparkly and sunny — you light up the shelf"};
+const BLURB={dumpling:"the collectible icon — soft, classic, everyone's favourite",butter:"slow-rising and cosy — you take your time and it pays off",cheese:"firm, funny and full of character",noodle:"stretchy, silly and impossible to pin down",frog:"bouncy, cheerful and quick to spring back",cupcake:"sweet, soft and a little bit fancy",spider:"glittery, spooky-cute and one of a kind",peach:"soft, velvety and sweet — a slow, sunny squeeze",panda:"plush, calm and round — professional napper energy",star:"sparkly and sunny — you light up the shelf",bunny:"springy and sweet — always hopping to the next thing",cat:"cosy, curious and quietly in charge",avocado:"creamy, calm and good for you",donut:"sweet, sprinkly and impossible to resist",penguin:"cool, loyal and waddling with confidence",octopus:"wobbly, clever and great at multitasking",unicorn:"sparkly, rare and proudly magical",dragon:"legendary, brave and a little bit fiery"};
 let answers=new Array(QUIZ.length).fill(null),quizResult=null;
 function renderQuiz(){
  if(!$("quizbox"))return;
@@ -342,7 +461,7 @@ if($("quizreset"))$("quizreset").addEventListener("click",()=>{
 const ITEMS=["Dumpling squishy (classic)","Dumpling squishy (glitter)","Butter squishy","Cheese squishy",
  "Noodle squishy","Frog squishy","Cupcake squishy","Glitter spider squishy","Mini squishy multipack",
  "Steamer basket set","Slow-rising squishy","Crunchy squishy","Scented squishy","Giant squishy",
- "Peach squishy","Panda squishy","Star squishy"];
+ "Peach squishy","Panda squishy","Star squishy","Bunny squishy","Cat squishy","Avocado squishy","Donut squishy","Penguin squishy","Octopus squishy","Unicorn squishy","Dragon squishy"];
 const list=$("checklist"),saved=store.get("collection",[]);
 function progress(){
  if(!list)return;
@@ -358,7 +477,7 @@ if(list)ITEMS.forEach((item,i)=>{
  });
  label.append(box," "+item);list.append(label);
 });
-progress();renderVotes();renderQuiz();if($("stage")){setChar("dumpling");render();}
+progress();renderVotes();renderQuiz();if($("stage")){setChar("dumpling");render();applyBackground();renderEnemy();renderBackgrounds();}
 
 /* Leaderboard submit: username only, no account. Server keeps best score per name. */
 (function(){
@@ -378,7 +497,7 @@ progress();renderVotes();renderQuiz();if($("stage")){setChar("dumpling");render(
    try{localStorage.setItem("squishlab2-username",name);}catch(e){}
    const submitted=bestScore||score,prevBest=store.get("submittedbest",0),isPB=submitted>prevBest;
    if(isPB)store.set("submittedbest",submitted);
-   msg.innerHTML=d.place
+   loadScoreboard();msg.innerHTML=d.place
      ?`🏆 You're #${d.place} on the <a href="/leaderboard/">leaderboard</a>${d.improved?"":" — squish more to climb"}!`
      :`Score saved! See the <a href="/leaderboard/">leaderboard</a>.`;
    const peak=$("lbpeak");

@@ -6,7 +6,7 @@ import { put, head } from "@vercel/blob";
    No accounts, no passwords, no personal data: username + score only. */
 
 const PATH = "leaderboard.json";
-const RANKS = [[0,"Squish Rookie"],[50,"Squish Squeezer"],[120,"Squish Fan"],[250,"Squish Pro"],[400,"Squish Star"],[600,"Squish Champion"],[900,"Squish Hero"],[1300,"Squish Legend"],[1900,"Squish Master"],[2800,"Squish Grand Master"]];
+const RANKS = [[0,"Squish Rookie"],[50,"Squish Squeezer"],[120,"Squish Fan"],[250,"Squish Pro"],[400,"Squish Star"],[600,"Squish Champion"],[900,"Squish Hero"],[1300,"Squish Legend"],[1900,"Squish Master"],[2800,"Squish Grand Master"],[3600,"Squish Titan"],[4600,"Squish Wizard"],[5800,"Squish Royalty"],[7200,"Squish Monarch"],[9000,"Squish Mythic"],[11500,"Squish Celestial"],[15000,"Squish Cosmic"],[20000,"Squish Eternal"]];
 const rankName = (squishes) => { let n = RANKS[0][1]; for (const [at, name] of RANKS) if (squishes >= at) n = name; return n; };
 
 /* Basic username filter: length, charset, no links, small profanity list.

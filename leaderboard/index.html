@@ -28,7 +28,7 @@
 <header class="hero pagehero">
   <p class="brand"><a href="/">Squish Lab</a></p>
   <h1>Squishy Game Leaderboard: Top Squish Lab Players</h1>
-  <p class="tagline">The highest scores in the dumpling squishy simulator — combos, golden squishes and all 10 characters. No account, no password: just squish and add your username.</p>
+  <p class="tagline">The highest scores in the dumpling squishy simulator — combos, golden squishes, 8 enemies and all 18 characters. No account, no password: just squish and add your username.</p>
 </header>
 <nav class="jump stickyjump sitenav" aria-label="Squish Lab pages">
   <a href="/">Play the game</a><a href="/leaderboard/" aria-current="page">Leaderboard</a><a href="/squishy-tier-list/">Tier list</a><a href="/best-squishy-toys/">Best squishies</a><a href="/slow-rising-squishy-toys/">Slow-rising</a><a href="/safe-squishy-toys/">Safe squishies</a><a href="/#quiz">Quiz</a><a class="jumpcta" href="https://dsquared2.gumroad.com/l/sanvx" rel="noopener">Tracker $5</a>
@@ -51,13 +51,13 @@
   </table></div>
   <p><a class="bigcta" href="/#play">▶ Play the squishy game and claim your spot</a></p>
   <h2>How the Leaderboard Works</h2>
-  <p>Play the <a href="/#play">dumpling squishy simulator</a>, build your score with combo multipliers (up to x5) and golden squishes (10x points), then type a username under the game and tap <strong>Add my score</strong>. Your best score is kept under that username — squish more, submit again, and climb. Rank titles run from Squish Rookie all the way to Squish Grand Master at 2,800 squishes.</p>
+  <p>Play the <a href="/#play">dumpling squishy simulator</a>, build your score with combo multipliers (up to x5) and golden squishes (10x points), then type a username under the game and tap <strong>Add my score</strong>. Your best score is kept under that username — squish more, submit again, and climb. Rank titles run from Squish Rookie through Grand Master at 2,800 squishes all the way to Squish Eternal at 20,000 — 18 ranks in the game.</p>
   <h3>Do I need an account?</h3>
   <p>No account and no password. Pick any family-friendly username (3–16 characters). We store only your username, score and squish count — no email, no personal data. Please don't use your real full name; a nickname is perfect. Scores that don't look like real play are rejected, and we can remove entries that break the family-friendly rule.</p>
   <h3>How do I score higher?</h3>
-  <p>Keep the combo meter full by squishing steadily, catch every golden squish the moment it sparkles, and unlock all 10 characters — see which ones feel best in our <a href="/squishy-tier-list/">squishy toy tier list</a>, compare real toys in the <a href="/best-squishy-toys/">best squishy toys guide</a>, and take the <a href="/#quiz">which squishy are you quiz</a> between runs.</p>
+  <p>Keep the combo meter full by squishing steadily, catch every golden squish the moment it sparkles, and unlock all 18 characters — see which ones feel best in our <a href="/squishy-tier-list/">squishy toy tier list</a>, compare real toys in the <a href="/best-squishy-toys/">best squishy toys guide</a>, and take the <a href="/#quiz">which squishy are you quiz</a> between runs.</p>
 </section>
-<section class="related"><h2>Keep exploring Squish Lab</h2><ul><li><a href="/">Play the dumpling squishy simulator</a> — Squish 10 characters, chase golden squishes and unlock them all.</li><li><a href="/squishy-tier-list/">See the squishy toy tier list</a> — All 10 types ranked S to B.</li><li><a href="/best-squishy-toys/">Compare the best squishy toys</a> — Feel, rise speed and best use, side by side.</li><li><a href="/slow-rising-squishy-toys/">Learn about slow rising squishy toys</a> — What slow-rise foam means and which types rise slowest.</li><li><a href="/safe-squishy-toys/">Read the safe squishy toys guide</a> — Buying-smart checks before you spend.</li></ul><p>Collecting for real? Rank your finds with the <a href="https://dsquared2.gumroad.com/l/sanvx" rel="noopener">printable collection tracker &amp; tier list — $5</a>.</p></section>
+<section class="related"><h2>Keep exploring Squish Lab</h2><ul><li><a href="/">Play the dumpling squishy simulator</a> — Battle 8 enemies, squish 18 characters and unlock them all.</li><li><a href="/squishy-tier-list/">See the squishy toy tier list</a> — All 10 types ranked S to B.</li><li><a href="/best-squishy-toys/">Compare the best squishy toys</a> — Feel, rise speed and best use, side by side.</li><li><a href="/slow-rising-squishy-toys/">Learn about slow rising squishy toys</a> — What slow-rise foam means and which types rise slowest.</li><li><a href="/safe-squishy-toys/">Read the safe squishy toys guide</a> — Buying-smart checks before you spend.</li></ul><p>Collecting for real? Rank your finds with the <a href="https://dsquared2.gumroad.com/l/sanvx" rel="noopener">printable collection tracker &amp; tier list — $5</a>.</p></section>
 <section class="dualcta" aria-label="Play free or get the free printable">
   <h2>Your next squish</h2>
   <p>Players: jump straight in. Parents &amp; collectors: start with the free printable tier list and checklist.</p>
@@ -101,5 +101,8 @@ fetch("/api/leaderboard").then(r=>r.json()).then(d=>{
   }
 }).catch(()=>{document.getElementById("lbstatus").textContent="Leaderboard couldn't load \u2014 refresh in a minute.";});
 </script>
+<nav class="bottomnav" aria-label="Quick actions">
+  <a href="/#play">▶ Play</a><a href="/leaderboard/">🏆 Leaderboard</a><a href="https://dsquared2.gumroad.com/l/rkhoh" rel="noopener">Free Printable</a>
+</nav>
 </body>
 </html>
