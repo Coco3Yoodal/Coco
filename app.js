@@ -181,7 +181,7 @@ function render(){
  $("score").textContent=score;$("count").textContent=total;
  $("combo").textContent="x"+multiplier();$("best").textContent=best;$("bestscore").textContent=bestScore;
  $("combofill").style.width=meter+"%";
- const r=rankInfo();$("rank").textContent=r.name;$("rankfill").style.width=r.pct+"%";
+ const r=rankInfo();$("rank").textContent=r.name;if($("rankhud"))$("rankhud").textContent=r.name.replace(/^Squish /,"");$("rankfill").style.width=r.pct+"%";
  $("ranktrack").setAttribute("aria-valuenow",r.pct);
  $("ranknext").textContent=r.next?`${r.next[0]-total} squishes to ${r.next[1]}`:"Top rank!";
  $("daily").textContent=`${Math.min(daily.n,100)} / 100 squishes`+(daily.goalMet?" — goal smashed!":"");
@@ -532,3 +532,72 @@ if($("lbshare"))$("lbshare").addEventListener("click",async()=>{
   catch(_){$("lbsharemsg").textContent=text}
  }
 });
+
+/* ===== v12.1: fullscreen play mode (Coco playtest 2026-12-13) =====
+   Desktop/Android: real Fullscreen API on #gamewrap.
+   iOS Safari has no element fullscreen, so fall back to an immersive
+   100dvh fixed overlay with scroll locked. Same compact HUD either way:
+   score/combo/rank/enemy HP in one slim top bar, squishy big + centred,
+   pickers hidden behind a toggle so nothing blocks the squishy. */
+(function(){
+ const wrap=$("gamewrap"),btn=$("fsbtn"),toggle=$("pickertoggle");
+ if(!wrap||!btn)return;
+ const isNative=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
+ const isImmersive=()=>wrap.classList.contains("immersive");
+ const isOn=()=>isNative()||isImmersive();
+ let scrollY=0;
+ function paint(){
+  const on=isOn();
+  wrap.classList.toggle("fs-on",on);
+  btn.textContent=on?"✕ Exit":"⛶ Full screen";
+  btn.setAttribute("aria-label",on?"Exit full screen play mode":"Enter full screen play mode");
+  if(!on){wrap.classList.remove("showpickers");if(toggle)toggle.setAttribute("aria-expanded","false")}
+ }
+ function lockScroll(){
+  scrollY=window.scrollY;
+  document.documentElement.classList.add("fs-lock");
+  document.body.classList.add("fs-lock");
+ }
+ function unlockScroll(){
+  document.documentElement.classList.remove("fs-lock");
+  document.body.classList.remove("fs-lock");
+  window.scrollTo(0,scrollY);
+ }
+ async function enter(){
+  const req=wrap.requestFullscreen||wrap.webkitRequestFullscreen;
+  if(req){
+   try{await req.call(wrap);paint();return}catch(e){/* fall through to immersive */}
+  }
+  lockScroll();wrap.classList.add("immersive");paint();
+ }
+ async function exit(){
+  if(isNative()){
+   try{await (document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}
+  }
+  if(isImmersive()){wrap.classList.remove("immersive");unlockScroll()}
+  paint();
+ }
+ /* Button taps must never squish: stop the press before it reaches #stage. */
+ ["pointerdown","pointerup","touchstart","mousedown"].forEach(ev=>
+  btn.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+ btn.addEventListener("click",e=>{e.stopPropagation();isOn()?exit():enter()});
+ if(toggle){
+  ["pointerdown","pointerup"].forEach(ev=>toggle.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+  toggle.addEventListener("click",e=>{
+   e.stopPropagation();
+   const open=wrap.classList.toggle("showpickers");
+   toggle.setAttribute("aria-expanded",String(open));
+  });
+ }
+ document.addEventListener("fullscreenchange",paint);
+ document.addEventListener("webkitfullscreenchange",paint);
+ addEventListener("keydown",e=>{if(e.key==="Escape"&&isImmersive())exit()});
+ /* Immersive (iOS): block page scroll/zoom gestures while playing,
+    but let the picker panel scroll when it is open. */
+ document.addEventListener("touchmove",e=>{
+  if(!isImmersive())return;
+  if(e.target.closest&&e.target.closest(".picker,.bgwrap"))return;
+  e.preventDefault();
+ },{passive:false});
+ paint();
+})();

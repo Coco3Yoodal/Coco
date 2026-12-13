@@ -217,3 +217,75 @@ main section a{color:#a34a12;font-weight:800}
   .enemyhp{font-size:12px}.sbrank{display:none}
 }
 @media (prefers-reduced-motion:reduce){.hpbar span{transition:none}}
+
+/* ===== v12.1: slim scorebar + fullscreen play mode (Coco 2026-12-13) =====
+   Score stays in the same frame while tapping, but the bar is now slim
+   and translucent so it never covers the squishy. */
+.scorebar{padding:6px 8px;background:rgba(255,247,232,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.scorebar .stats{gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.scorebar .stats::-webkit-scrollbar{display:none}
+.scorebar .stats span{padding:3px 10px;font-size:13px;white-space:nowrap;border-width:1px}
+.scorebar .combobar{height:8px;margin-top:6px;border-width:1px}
+.scorebar .daily{margin:4px 0 0;font-size:13px}
+.scorebar .nextunlock{margin:3px 0 0;font-size:13px}
+.scorebar .unlockbar{height:8px;margin-top:4px;border-width:1px}
+.scorebar .enemybox{margin:6px auto 0;padding:5px 10px;gap:9px}
+.scorebar .enemyart{flex-basis:46px}.scorebar .enemyart svg{width:46px}
+.scorebar .enemyname{font-size:14px}
+.scorebar .hpbar{height:10px;margin:3px 0;border-width:1px}
+.scorebar .enemyhp{font-size:12px}
+#hint{position:absolute;left:0;right:0;bottom:8px;pointer-events:none;text-shadow:0 1px 0 rgba(255,255,255,.8)}
+#goldmsg{position:absolute;left:10px;top:6px;margin:0;pointer-events:none;text-align:left;max-width:62%}
+.fsbtn{position:absolute;top:10px;right:10px;z-index:6;border:2px solid #d96c2c;background:rgba(255,255,255,.92);color:#a34a12;border-radius:999px;padding:8px 14px;font-weight:900;font-size:14px;cursor:pointer;touch-action:manipulation}
+.fsbtn:active{background:#d96c2c;color:#fff}
+.pickertoggle{display:none}
+@media (max-width:640px){
+  .scorebar{padding:5px 6px}
+  .scorebar .stats span{padding:2px 8px;font-size:12px}
+  .scorebar .stats span:nth-child(4),.scorebar .stats span:nth-child(5){display:none}
+  .scorebar .enemyart{flex-basis:38px}.scorebar .enemyart svg{width:38px}
+  .scorebar .enemyhp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fsbtn{padding:7px 12px;font-size:13px}
+}
+/* Fullscreen (native) + immersive fallback (iOS Safari): one layout. */
+html.fs-lock,body.fs-lock{overflow:hidden!important;height:100%}
+#gamewrap{position:relative}
+#gamewrap:fullscreen,#gamewrap:-webkit-full-screen,#gamewrap.immersive{
+  background:linear-gradient(180deg,#ffe9c9,#fff7e8);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(8px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));
+  overflow:hidden;touch-action:none;
+}
+#gamewrap.immersive{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:200}
+#gamewrap.fs-on .picker,#gamewrap.fs-on .bgwrap,#gamewrap.fs-on #unlockmsg{display:none}
+#gamewrap.fs-on .scorebar{
+  position:absolute;top:calc(6px + env(safe-area-inset-top));left:8px;right:8px;z-index:7;
+  max-width:720px;margin:0 auto;padding:5px 8px;background:rgba(255,247,232,.88);
+}
+#gamewrap.fs-on .scorebar .daily,#gamewrap.fs-on .scorebar .nextunlock,
+#gamewrap.fs-on .scorebar .unlockbar,#gamewrap.fs-on .scorebar .combobar{display:none}
+#gamewrap.fs-on .scorebar .stats span:nth-child(4),#gamewrap.fs-on .scorebar .stats span:nth-child(5){display:none}
+#gamewrap.fs-on .scorebar .enemybox{background:rgba(255,255,255,.75)}
+#gamewrap.fs-on #stage{
+  width:min(94vw,calc(100dvh - 168px),620px);
+  margin-top:104px;flex:0 1 auto;
+}
+#gamewrap.fs-on .celebrate{position:absolute;top:calc(118px + env(safe-area-inset-top));left:12px;right:12px;z-index:8;margin:0 auto}
+#gamewrap.fs-on .pickertoggle{
+  display:block;position:absolute;z-index:8;
+  right:calc(10px + env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));
+  border:2px solid #d96c2c;background:rgba(255,255,255,.92);color:#a34a12;
+  border-radius:999px;padding:9px 15px;font-weight:900;font-size:14px;cursor:pointer;touch-action:manipulation;
+}
+#gamewrap.fs-on.showpickers .picker,#gamewrap.fs-on.showpickers .bgwrap{
+  display:flex;position:absolute;z-index:9;left:8px;right:8px;max-width:680px;margin:0 auto;
+  background:rgba(255,247,232,.97);border:2px solid #f2c894;border-radius:16px;padding:10px;
+  max-height:38dvh;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;
+}
+#gamewrap.fs-on.showpickers .picker{bottom:calc(56px + env(safe-area-inset-bottom))}
+#gamewrap.fs-on.showpickers .bgwrap{display:block;bottom:calc(56px + env(safe-area-inset-bottom));transform:translateY(calc(-100% - 8px))}
+#gamewrap.fs-on .bglabel{text-align:center}
+@media (max-height:560px){
+  #gamewrap.fs-on #stage{width:min(94vw,calc(100dvh - 132px),620px);margin-top:78px}
+  #gamewrap.fs-on .scorebar .enemyart{display:none}
+}

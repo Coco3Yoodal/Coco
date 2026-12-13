@@ -64,7 +64,8 @@
 <main>
 <section id="play" class="play">
   <h2>Play the Squishy Simulator: Battle Enemies &amp; Unlock All 18 Characters</h2>
-  <p class="how">Every squish hits the enemy — Grumblet starts at 750 HP and final boss Embermaw has 50,000 HP. Defeat all 8 enemies to unlock new characters and backgrounds — bunny, cat, avocado, donut, penguin, octopus, unicorn and dragon.</p>
+  <p class="how">Every squish hits the enemy — Grumblet starts at 750 HP and final boss Embermaw has 50,000 HP. Defeat all 8 enemies to unlock new characters and backgrounds — bunny, cat, avocado, donut, penguin, octopus, unicorn and dragon. Tap <strong>⛶ Full screen</strong> on the game for big-squishy play mode with score, combo, rank and enemy HP in one slim bar.</p>
+  <div id="gamewrap">
   <div class="picker" role="group" aria-label="Choose your squishy character" id="picker"></div>
   <p id="unlockmsg" class="unlockmsg" aria-live="polite"></p>
   <div class="scorebar">
@@ -74,6 +75,7 @@
     <span>Combo <strong id="combo">x1</strong></span>
     <span>Best streak <strong id="best">0</strong></span>
     <span>Best score <strong id="bestscore">0</strong></span>
+    <span class="hudrank">🏆 <strong id="rankhud">Rookie</strong></span>
   </div>
   <div class="combobar" aria-hidden="true"><span id="combofill"></span></div>
   <p class="daily">Daily goal: <strong id="daily">0 / 100 squishes</strong> <span id="daystreak"></span></p>
@@ -91,8 +93,11 @@
     <div id="popups" aria-hidden="true"></div>
     <p id="hint">Press &amp; hold to squish</p>
     <p id="goldmsg" aria-live="polite"></p>
+    <button id="fsbtn" class="fsbtn" type="button" aria-label="Enter full screen play mode">⛶ Full screen</button>
   </div>
   <div class="bgwrap"><p class="bglabel">🎨 Backgrounds — beat enemies to unlock more:</p><div id="bgpicker" class="bgpicker" role="group" aria-label="Choose your background"></div></div>
+  <button id="pickertoggle" class="pickertoggle" type="button" aria-expanded="false">🎨 Characters &amp; backgrounds</button>
+  </div><!-- /gamewrap -->
   <div class="actions">
     <button id="share" type="button">Copy my squish score</button>
     <label class="sound"><input type="checkbox" id="sound"> Sound</label>
