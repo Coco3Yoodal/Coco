@@ -130,8 +130,9 @@ function writeBackup(){
   if(backupTotal>mainTotal)writeSaveData(mergeSaveData(backup.data));
  }catch(e){}
 })();
-let saveIndicatorTimer=null;
+let saveIndicatorTimer=null,lastMarkSaved=0;
 function markSaved(){
+ const now=Date.now();if(now-lastMarkSaved<1000)return;lastMarkSaved=now;
  const els=document.querySelectorAll(".savestatus");
  if(!els.length)return;
  const t=new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
@@ -143,7 +144,8 @@ let current="dumpling",golden=false,activePointer=null,keyHeld=false,lastHaptic=
 let total=store.get("total",0),score=store.get("score",0),best=store.get("best",0),bestScore=store.get("bestscore",0);
 let streak=0,last=0,meter=0,goldenTimer=0,lastAnnounce=0;
 let charCounts=store.get("charcounts",{});
-const today=new Date().toISOString().slice(0,10);
+const localDay=(d=new Date())=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const today=localDay();
 let daily=store.get("daily",{date:today,n:0,goalMet:false});
 if(daily.date!==today)daily={date:today,n:0,goalMet:false};
 let dayStreak=store.get("daystreak",{last:"",n:0});
@@ -321,7 +323,7 @@ function track(event,data){
 function earnCoins(n,why){
  if(!(n>0))return;coins+=n;saveWallet();
  if(why&&why!=="squish")track("coin_earn",{why,amount:n});
- if($("coins"))$("coins").textContent=coins.toLocaleString();
+ ["coins","setupcoins","shopcoins"].forEach(id=>{if($(id))$(id).textContent=coins.toLocaleString()});
 }
 function spend(currency,amount){
  if(currency==="coins"){if(coins<amount)return false;coins-=amount}
@@ -347,10 +349,10 @@ const SEASON1_IDS=["char:crystal","char:nebula","char:goldendragon",
 const SEASON_ITEMS=SHOP_ITEMS.filter(i=>SEASON1_IDS.includes(i.id));
 function rotationFor(date){
  const d=date||new Date();
- const day=d.toISOString().slice(0,10);
+ const day=localDay(d);
  const daily=seededShuffle(SEASON_ITEMS,"season1-daily-"+day).slice(0,3);
  const featured=daily.map(i=>({...i,rotation:"daily",price:Math.max(1,Math.round(i.price*.8))}));
- const nextMidnight=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+1));
+ const nextMidnight=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);
  return{day,season:1,seasonSize:SEASON_ITEMS.length,featured,nextMidnight:nextMidnight.toISOString()};
 }
 function featuredPrice(item){
@@ -571,7 +573,7 @@ function renderShop(){
  else{const p=document.createElement("p");p.className="shopnone";
   p.textContent="No rotating deal in this tab today — the full shelf is below.";grid.append(p)}
  const all=document.createElement("div");all.className="shoprow";
- SHOP_ITEMS.filter(i=>i.kind===shopTab).forEach(i=>all.append(shopCard(i)));
+ SHOP_ITEMS.filter(i=>i.kind===shopTab&&!rot.featured.some(f=>f.id===i.id)).forEach(i=>all.append(shopCard(i)));
  grid.append(all);
  tickShopCountdown();
 }
@@ -659,6 +661,8 @@ function initShop(){
    const cancel=()=>{clearTimeout(gateHoldTimer);hold.classList.remove("holding")};
    hold.addEventListener("pointerdown",start);
    ["pointerup","pointerleave","pointercancel"].forEach(ev=>hold.addEventListener(ev,cancel));
+   hold.addEventListener("keydown",e=>{if((e.code==="Space"||e.code==="Enter")&&!e.repeat)start(e)});
+   hold.addEventListener("keyup",cancel);
   }
   const form=$("gateform");
   if(form)form.addEventListener("submit",ev=>{
@@ -805,7 +809,7 @@ async function loadScoreboard(){
    const li=document.createElement("li");li.className="sbopen";
    const b=document.createElement("button");b.type="button";b.className="sbopenbtn";
    b.textContent=`${p}.  ✨ Open spot — this could be you. Claim #${p} →`;
-   b.addEventListener("click",()=>openLbSheet("",true));
+   b.addEventListener("click",()=>{if(lbName()){const sb=$("scoreboard");if(sb)sb.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"})}else openLbSheet("",true)});
    li.append(b);list.append(li);
   }
   const mine=me?boardCache.entries.find(e=>e.name.toLowerCase()===me):null;
@@ -836,7 +840,7 @@ async function submitScore(name,website){
  try{localStorage.setItem("squishlab2-username",name)}catch(e){}
  const prevBest=store.get("submittedbest",0),isPB=submitted>prevBest;
  if(isPB)store.set("submittedbest",submitted);
- if(d.entries)boardCache={entries:d.entries,total:Math.max(boardCache?boardCache.total:0,d.entries.length)};
+ if(d.entries)boardCache={entries:d.entries,total:d.total??d.entries.length};
  loadScoreboard();paintLbCtas();
  return{d,submitted,prevBest,isPB};
 }
@@ -1009,7 +1013,7 @@ function popup(x,y,text,gold){
 }
 function multiplier(){return 1+Math.floor(meter/25)}
 setInterval(()=>{if(meter>0){meter=Math.max(0,meter-4);render()}},200);
-function save(){writeBackup();store.set("charcounts",charCounts);store.set("total",total);store.set("score",score);store.set("best",best);store.set("bestscore",bestScore);store.set("daily",daily);store.set("daystreak",dayStreak)}
+let lastBackupAt=0;function save(){if(Date.now()-lastBackupAt>5000){lastBackupAt=Date.now();writeBackup()}store.set("charcounts",charCounts);store.set("total",total);store.set("score",score);store.set("best",best);store.set("bestscore",bestScore);store.set("daily",daily);store.set("daystreak",dayStreak)}
 function beep(gold){
  if(!$("sound")||!$("sound").checked)return;
  try{const ctx=beep.ctx||(beep.ctx=new(window.AudioContext||window.webkitAudioContext)());
@@ -1061,7 +1065,9 @@ function animateRelease(){
   {duration:Math.round(c.rise*1000),easing:c.ease,fill:"forwards"});
  anim.onfinish=()=>anim.cancel(); /* clear fill: back to natural state */
 }
+function anySheetOpen(){return ["setupsheet","shopsheet","parentsheet","lbsheet"].some(id=>{const s=$(id);return s&&!s.hidden})}
 function press(e){
+ if(anySheetOpen())return; /* never squish behind a modal sheet */
  /* Exactly-once counting: one active pointer (second finger ignored)
     or one held key. Repeat keydowns and extra pointers return early. */
  if(e&&e.pointerId!==undefined){
@@ -1093,7 +1099,7 @@ function press(e){
   clearTimeout(goldenTimer);goldenTimer=setTimeout(()=>{if(golden){golden=false;$("stage").classList.remove("golden");$("goldmsg").textContent="The golden squish faded away… keep squishing for another!"}},6000)}
  daily.n+=1;
  if(daily.n>=100&&!daily.goalMet){daily.goalMet=true;earnCoins(2,"daily");celebrate("Daily goal smashed — 100 squishes today! +2 Squish Coins 🪙🎉");
-  const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+  const y=localDay(new Date(Date.now()-864e5));
   dayStreak={last:today,n:dayStreak.last===y?dayStreak.n+1:1};}
  const defeatedNow=hitEnemy(gained,wasGolden);let unlockedNow=defeatedNow;
  if(before<ACT2_SQUISH_GATE&&total>=ACT2_SQUISH_GATE&&!enemyState.defeated.includes(7)){
@@ -1130,12 +1136,12 @@ stage.addEventListener("pointercancel",release);
 stage.addEventListener("lostpointercapture",release);
 addEventListener("pointerup",release);addEventListener("pointercancel",release);
 stage.addEventListener("contextmenu",e=>e.preventDefault());
-stage.addEventListener("keydown",e=>{if((e.code==="Space"||e.code==="Enter")&&!e.repeat)press(e)});
-stage.addEventListener("keyup",e=>{if(e.code==="Space"||e.code==="Enter")release(e)});
+stage.addEventListener("keydown",e=>{if(e.target!==stage)return;if((e.code==="Space"||e.code==="Enter")&&!e.repeat)press(e)});
+stage.addEventListener("keyup",e=>{if(e.target!==stage)return;if(e.code==="Space"||e.code==="Enter")release(e)});
 addEventListener("blur",()=>{activePointer=null;keyHeld=false;animateRelease()});}
 
 if($("share"))$("share").addEventListener("click",async()=>{
- const text=`I'm a ${rankInfo().name} at Squish Lab: ${score} points, ${total} squishes, best streak ${best}. 28 characters, 16 enemies across Act 1 and Act 2 — which squishy wins? https://squish-lab-pearl.vercel.app/`;
+ const text=`I'm a ${rankInfo().name} at Squish Lab: ${score} points, ${total} squishes, best streak ${best}. 28 characters, 16 enemies across Act 1 and Act 2 — which squishy wins? https://squishlab.vercel.app/`;
  try{await navigator.clipboard.writeText(text);$("shared").textContent="Copied! Paste it anywhere."}
  catch(e){$("shared").textContent=text}
 });
@@ -1188,7 +1194,7 @@ function maybeResult(){
  if(!$("quizresult")||answers.includes(null))return;
  const tally={};answers.forEach(a=>tally[a]=(tally[a]||0)+1);
  quizResult=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0][0];
- if(store.get("quizcoin","")!==today){store.set("quizcoin",today);earnCoins(1,"quiz")}
+ if(store.get("quizcoin","")!==today){store.set("quizcoin",today);earnCoins(1,"quiz");render()}
  $("quizresult").textContent=`You are the ${CHARS[quizResult].name} squishy — ${BLURB[quizResult]}.`;
  if($("quizpeak"))$("quizpeak").hidden=false;drawShareCard();
 }
@@ -1226,10 +1232,10 @@ async function drawShareCard(){
  ctx.fillStyle="#e5484d";ctx.font="900 50px system-ui,sans-serif";
  wrapText(ctx,"Send this to someone who'd get the opposite!",W/2,1195,W-160,58);
  ctx.fillStyle="#33261a";ctx.font="900 46px system-ui,sans-serif";
- ctx.fillText("squish-lab-pearl.vercel.app",W/2,1300);
+ ctx.fillText("squishlab.vercel.app",W/2,1300);
 }
 function cardBlob(){return new Promise(res=>{const cv=$("sharecard");cv?cv.toBlob(res,"image/png"):res(null)})}
-function quizText(){return `I got ${CHARS[quizResult].name} squishy in the Squish Lab quiz — ${BLURB[quizResult]}. Which squishy are you? Send this to someone who'd get the opposite! https://squish-lab-pearl.vercel.app/#quiz`}
+function quizText(){return `I got ${CHARS[quizResult].name} squishy in the Squish Lab quiz — ${BLURB[quizResult]}. Which squishy are you? Send this to someone who'd get the opposite! https://squishlab.vercel.app/#quiz`}
 if($("carddownload"))$("carddownload").addEventListener("click",async()=>{
  if(!quizResult)return;await drawShareCard();const blob=await cardBlob();if(!blob)return;
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
@@ -1245,7 +1251,7 @@ if($("cardshare"))$("cardshare").addEventListener("click",async()=>{
    await navigator.share({files:[file],title:"Squish Lab quiz",text:quizText()});
    $("cardmsg").textContent="Shared — challenge sent!";return;
   }
-  if(navigator.share){await navigator.share({title:"Squish Lab quiz",text:quizText(),url:"https://squish-lab-pearl.vercel.app/#quiz"});return;}
+  if(navigator.share){await navigator.share({title:"Squish Lab quiz",text:quizText(),url:"https://squishlab.vercel.app/#quiz"});return;}
   throw new Error("no-share");
  }catch(e){
   if(e&&e.name==="AbortError")return;
@@ -1279,6 +1285,8 @@ if(list)ITEMS.forEach((item,i)=>{
  label.append(box," "+item);list.append(label);
 });
 progress();renderVotes();renderQuiz();initShop();initSetup();
+if(location.hash==="#shop")setTimeout(()=>openShop(),60);
+if(location.hash==="#setup")setTimeout(()=>openSetup(),60);
 {const savedChar=store.get("loadoutchar","dumpling");
  setChar(CHARS[savedChar]&&isUnlocked(savedChar)?savedChar:"dumpling");}
 if($("stage")){render();applyBackground();renderEnemy();renderBackgrounds();renderActBar();}
@@ -1332,9 +1340,9 @@ if($("stage")){render();applyBackground();renderEnemy();renderBackgrounds();rend
 
 if($("lbshare"))$("lbshare").addEventListener("click",async()=>{
  const peak=$("lbpeak"),place=peak?peak.dataset.place:"",sc=peak?peak.dataset.score:"";
- const text=`I'm #${place||"?"} on the Squish Lab leaderboard with ${Number(sc||0).toLocaleString()} points! Can you beat me? Squish the dumpling, catch golden squishes, claim your spot: https://squish-lab-pearl.vercel.app/leaderboard/`;
+ const text=`I'm #${place||"?"} on the Squish Lab leaderboard with ${Number(sc||0).toLocaleString()} points! Can you beat me? Squish the dumpling, catch golden squishes, claim your spot: https://squishlab.vercel.app/leaderboard/`;
  try{
-  if(navigator.share){await navigator.share({title:"Squish Lab leaderboard",text,url:"https://squish-lab-pearl.vercel.app/leaderboard/"});return;}
+  if(navigator.share){await navigator.share({title:"Squish Lab leaderboard",text,url:"https://squishlab.vercel.app/leaderboard/"});return;}
   throw new Error("no-share");
  }catch(e){
   if(e&&e.name==="AbortError")return;
@@ -1409,7 +1417,8 @@ function initSetup(){
   if($("setupclose"))$("setupclose").addEventListener("click",closeSetup);
   if($("setupplay"))$("setupplay").addEventListener("click",()=>{
    closeSetup();track("setup_play",{char:current,act:selectedAct});
-   const play=$("play");if(play)play.scrollIntoView({behavior:reduced?"auto":"smooth"});
+   const wrap=$("gamewrap"),inFs=wrap&&(wrap.classList.contains("fs-on")||wrap.classList.contains("immersive"));
+   const play=$("play");if(play&&!inFs)play.scrollIntoView({behavior:reduced?"auto":"smooth"});
    const st=$("stage");if(st)setTimeout(()=>{try{st.focus({preventScroll:true})}catch(e){}},450);
   });
   if($("setupshop"))$("setupshop").addEventListener("click",()=>{closeSetup();openShop()});
@@ -1507,12 +1516,12 @@ if(typeof window!=="undefined"&&window.SquishLabV13){
  }
  document.addEventListener("fullscreenchange",paint);
  document.addEventListener("webkitfullscreenchange",paint);
- addEventListener("keydown",e=>{if(e.key==="Escape"&&isImmersive())exit()});
+ addEventListener("keydown",e=>{if(e.key==="Escape"&&isImmersive()&&!anySheetOpen())exit()});
  /* Immersive (iOS): block page scroll/zoom gestures while playing,
     but let the picker panel scroll when it is open. */
  document.addEventListener("touchmove",e=>{
   if(!isImmersive())return;
-  if(e.target.closest&&e.target.closest(".picker,.bgwrap"))return;
+  if(e.target.closest&&e.target.closest(".setupsheet,.shopsheet,.parentsheet,.lbsheet,.picker,.bgwrap"))return;
   e.preventDefault();
  },{passive:false});
  paint();

@@ -257,7 +257,10 @@ html.fs-lock,body.fs-lock{overflow:hidden!important;height:100%}
   overflow:hidden;touch-action:none;
 }
 #gamewrap.immersive{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:200}
-#gamewrap.fs-on .picker,#gamewrap.fs-on .bgwrap,#gamewrap.fs-on #unlockmsg{display:none}
+#gamewrap.fs-on #unlockmsg{display:none}
+#gamewrap.fs-on .setupsheet .picker,#gamewrap.fs-on .setupsheet .bgpicker{display:grid;position:static;max-height:none;overflow:visible;background:none;border:0;padding:6px 2px}
+#gamewrap.fs-on .setupsheet .bgwrap{display:block;position:static;transform:none}
+#gamewrap.fs-on .setupsheet .actbar{display:flex}
 #gamewrap.fs-on .scorebar{
   position:absolute;top:calc(6px + env(safe-area-inset-top));left:8px;right:8px;z-index:7;
   max-width:720px;margin:0 auto;padding:5px 8px;background:rgba(255,247,232,.88);
@@ -277,13 +280,6 @@ html.fs-lock,body.fs-lock{overflow:hidden!important;height:100%}
   border:2px solid #d96c2c;background:rgba(255,255,255,.92);color:#a34a12;
   border-radius:999px;padding:9px 15px;font-weight:900;font-size:14px;cursor:pointer;touch-action:manipulation;
 }
-#gamewrap.fs-on.showpickers .picker,#gamewrap.fs-on.showpickers .bgwrap{
-  display:flex;position:absolute;z-index:9;left:8px;right:8px;max-width:680px;margin:0 auto;
-  background:rgba(255,247,232,.97);border:2px solid #f2c894;border-radius:16px;padding:10px;
-  max-height:38dvh;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;
-}
-#gamewrap.fs-on.showpickers .picker{bottom:calc(56px + env(safe-area-inset-bottom))}
-#gamewrap.fs-on.showpickers .bgwrap{display:block;bottom:calc(56px + env(safe-area-inset-bottom));transform:translateY(calc(-100% - 8px))}
 #gamewrap.fs-on .bglabel{text-align:center}
 @media (max-height:560px){
   #gamewrap.fs-on #stage{width:min(94vw,calc(100dvh - 132px),620px);margin-top:78px}
@@ -399,7 +395,6 @@ html.fs-lock,body.fs-lock{overflow:hidden!important;height:100%}
 .parentsheet .lbsheetform label{flex:1 1 100%;font-weight:900}
 .shopopenbtn{border:0;cursor:pointer;font-family:inherit}
 .bottomnav .bottomshop{flex:1;text-align:center;color:#ffd166;font-weight:900;background:#33261a;border:0;border-radius:999px;padding:11px 4px;font-size:14px;font-family:inherit;cursor:pointer}
-#gamewrap.fs-on .actbar{display:none}
 #gamewrap.fs-on .shopsheet,#gamewrap.fs-on .parentsheet{bottom:calc(10px + env(safe-area-inset-bottom))}
 @media (max-width:640px){
   .gamehero{padding:10px 12px 0}
@@ -471,8 +466,6 @@ html.fs-lock,body.fs-lock{overflow:hidden!important;height:100%}
 .picker,.bgpicker,.setupskins{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px;overflow:visible;overflow-x:visible;flex-wrap:wrap;justify-content:stretch;width:100%;box-sizing:border-box;padding:6px 2px;margin:6px 0 4px}
 .pick,.bgpick,.setupskin{flex:none;width:100%;min-height:50px;box-sizing:border-box;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;white-space:normal;overflow-wrap:break-word;border-radius:16px;padding:8px 6px;line-height:1.15}
 .setupsheet .picker,.setupsheet .bgpicker,.setuppage .picker,.setuppage .bgpicker{justify-content:stretch}
-#gamewrap.fs-on.showpickers .picker{display:grid;overflow-x:hidden;overflow-y:auto}
-#gamewrap.fs-on.showpickers .bgwrap .bgpicker{display:grid;overflow-x:hidden}
 .shoprow{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 @media (max-width:640px){
   .picker,.bgpicker,.setupskins{grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:7px}
@@ -485,3 +478,8 @@ html.fs-lock,body.fs-lock{overflow:hidden!important;height:100%}
 .savestatus{font-size:.82rem;opacity:.85;margin:.35rem 0}
 .savebtn{display:block;width:100%;margin:.5rem 0;padding:.7rem 1rem;border:0;border-radius:999px;background:#33261a;color:#fff7e8;font-weight:700;cursor:pointer}
 .savecode{width:100%;box-sizing:border-box;margin:.35rem 0;padding:.6rem;border-radius:12px;border:2px solid #e8d9c8;background:#fffdf8;font-size:.78rem;word-break:break-all}
+
+/* v13.4 QA crawl fixes */
+input,textarea,select{font-size:16px}
+.savecode{font-size:14px}
+@media (max-width:640px){.setupsheet,.shopsheet{max-height:calc(100dvh - 76px)}}
