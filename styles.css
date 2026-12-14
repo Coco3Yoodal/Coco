@@ -410,3 +410,59 @@ html.fs-lock,body.fs-lock{overflow:hidden!important;height:100%}
   .hudshop{font-size:12px;padding:2px 9px}
 }
 @media (prefers-reduced-motion:reduce){.shopsheet{transition:none}}
+
+
+/* ===== v13.1: setup / loadout screen (Coco 2026-12-13) ===== */
+.gamenav .navsetup{background:#fff;border:2px solid #f2c894;color:#a34a12;font-weight:900;border-radius:999px;padding:7px 18px;font-size:16px;font-family:inherit;cursor:pointer}
+.hudsetup{flex:0 0 auto;border:2px solid #d96c2c;background:#fff;color:#a34a12;border-radius:999px;padding:3px 12px;font-weight:900;font-size:13px;cursor:pointer;white-space:nowrap;font-family:inherit}
+.setuprow{text-align:center;margin:10px auto 2px}
+.setupbtn{background:#fff;border:3px solid #d96c2c;color:#a34a12;border-radius:999px;padding:12px 22px;font-weight:900;font-size:16px;font-family:inherit;cursor:pointer;max-width:94vw}
+.setupbtn:active{background:#d96c2c;color:#fff}
+.setupsheet{position:fixed;left:50%;transform:translate(-50%,24px);bottom:calc(14px + env(safe-area-inset-bottom));z-index:97;width:min(680px,calc(100vw - 16px));max-height:92dvh;overflow-y:auto;background:#fff;border:3px solid #d96c2c;border-radius:20px;box-shadow:0 14px 44px rgba(51,38,26,.4);padding:16px 18px 14px;text-align:center;opacity:0;transition:transform .28s ease,opacity .28s ease;-webkit-overflow-scrolling:touch}
+.setupsheet[hidden]{display:none}
+.setupsheet.show{transform:translate(-50%,0);opacity:1}
+.setuppreview{position:relative;width:min(280px,72vw);margin:6px auto 0;border-radius:24px;border:2px solid #f2c894;overflow:hidden;background:linear-gradient(180deg,#fff3d6,#ffe9c9)}
+.setuppreview svg{width:100%;height:auto;display:block}
+#setupaccessory{position:absolute;top:6%;left:50%;transform:translateX(-50%);font-size:44px;pointer-events:none;text-shadow:0 2px 6px rgba(51,38,26,.3)}
+.setupname{font-size:22px;font-weight:900;color:#a34a12;margin:8px 0 0}
+.setupsummary{font-weight:800;color:#7a3c08;margin:2px 0 4px}
+.setupshopbtn{background:#33261a;color:#ffd166;border:0;border-radius:999px;padding:6px 14px;font-weight:900;font-family:inherit;cursor:pointer;margin-left:8px}
+.setuph{text-align:left;color:#a34a12;margin:16px 0 4px;font-size:17px}
+.setupsheet .picker,.setupsheet .bgpicker{justify-content:flex-start}
+.setupskins{display:flex;gap:8px;overflow-x:auto;padding:6px 4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.setupskin{flex:0 0 auto;border:2px solid #d96c2c;background:#fff;color:#a34a12;border-radius:16px;padding:8px 14px;font-weight:800;cursor:pointer;font-size:14px;font-family:inherit;display:inline-flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
+.setupskin small{font-size:11px;font-weight:700;opacity:.75}
+.setupskin.active{background:#d96c2c;color:#fff}
+.setupskin.locked{border-style:dashed;background:#fff7e8}
+.setupplay{display:block;width:min(420px,92%);margin:18px auto 6px;background:#e5484d;color:#fff;border:0;border-radius:999px;padding:16px 26px;font-weight:900;font-size:22px;font-family:inherit;cursor:pointer;box-shadow:0 6px 18px rgba(229,72,77,.4)}
+.setupplay:active{background:#c0392b}
+.bottomnav .bottomsetup{flex:1;text-align:center;color:#fff7e8;font-weight:900;background:#5a4632;border:0;border-radius:999px;padding:11px 4px;font-size:14px;font-family:inherit;cursor:pointer}
+/* setup preview backgrounds mirror #stage */
+.setuppreview[data-bg="meadow"]{background:linear-gradient(180deg,#bfe8ff 0 55%,#a8e063 55% 100%)}
+.setuppreview[data-bg="sunset"]{background:linear-gradient(180deg,#ff9a8b,#ffd3a5 60%,#ffe9c9)}
+.setuppreview[data-bg="candy"]{background:repeating-linear-gradient(45deg,#ffe3f1 0 34px,#fff7e8 34px 68px)}
+.setuppreview[data-bg="ocean"]{background:linear-gradient(180deg,#a0e7ff,#4a90d9)}
+.setuppreview[data-bg="snow"]{background:linear-gradient(180deg,#dff2ff,#fff)}
+.setuppreview[data-bg="night"]{background:linear-gradient(180deg,#26334d,#5b4a8a)}
+.setuppreview[data-bg="rainbow"]{background:linear-gradient(180deg,#ffb3ba,#ffdfba 25%,#ffffba 45%,#baffc9 65%,#bae1ff)}
+.setuppreview[data-bg="galaxy"]{background:linear-gradient(180deg,#1a1033,#4a2a6e)}
+.setuppreview[data-bg="forest"]{background:linear-gradient(180deg,#bfe8ff 0 45%,#5da85a 45% 100%)}
+.setuppreview[data-bg="coral"]{background:linear-gradient(180deg,#a0e7ff,#2e7db8)}
+.setuppreview[data-bg="aurora"]{background:linear-gradient(180deg,#14213d,#3a4a7d)}
+.setuppreview[data-bg="crystal"]{background:linear-gradient(180deg,#2a1a4d,#5b4a8a)}
+.setuppreview[data-bg="bubblegum"]{background:linear-gradient(180deg,#ffb3e2,#ff8fc7)}
+.setuppreview[data-bg="mintchip"]{background:linear-gradient(180deg,#c9f3dd,#8fe3b0)}
+.setuppreview[data-bg="lava"]{background:linear-gradient(180deg,#4d1a1a,#a63d2e)}
+.setuppreview[data-bg="royal"]{background:linear-gradient(180deg,#4a2a6e,#2a1545)}
+/* /setup/ page */
+.setuppage .setuppreview{width:min(340px,84vw)}
+.setuppage .setupplay{text-align:center;text-decoration:none}
+#gamewrap.fs-on .setupsheet{bottom:calc(10px + env(safe-area-inset-bottom));max-height:94dvh}
+@media (max-width:640px){
+  .gamenav .navsetup{padding:6px 13px;font-size:15px}
+  .hudsetup{font-size:12px;padding:2px 9px}
+  .setupsheet{padding:14px 12px 12px}
+  .setuppreview{width:min(230px,66vw)}
+  #setupaccessory{font-size:36px}
+}
+@media (prefers-reduced-motion:reduce){.setupsheet{transition:none}}

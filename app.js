@@ -113,24 +113,23 @@ const enemyUnlocked=new Set(ENEMIES.filter((e,i)=>enemyState.defeated.includes(i
    plain-dollar packs, cosmetics only, never pay-to-win, no loot
    boxes / random rewards. Every gem item is a named item. */
 const SHOP_PRODUCTS={
- /* COORDINATOR: patch gumroadUrl + productId for each pack after the
-    Gumroad products exist. TODO_URL / TODO_PRODUCT_ID = not live yet;
-    the shop shows "coming soon" and redeem skips unconfigured packs. */
+ /* v13.1: packs published on Gumroad 2026-12-13 with license keys
+    enabled; buy buttons live behind the grown-ups gate. */
  allUnlock:{label:"All-Unlock Pack",priceUsd:5,gems:0,allUnlock:true,
   blurb:"Every character and background, unlocked forever on this device.",
-  gumroadUrl:"TODO_URL",productId:"IZ5OkSuDjuSQenQ7iyDSXg=="},
+  gumroadUrl:"https://dsquared2.gumroad.com/l/fbhryx",productId:"IZ5OkSuDjuSQenQ7iyDSXg=="},
  familyBundle:{label:"Family Bundle",priceUsd:9,gems:300,allUnlock:true,
   blurb:"All-Unlock Pack + 300 Star Gems for skins and premium looks.",
-  gumroadUrl:"TODO_URL",productId:"t8V8Z5-jm21LXkGe1ozG5g=="},
+  gumroadUrl:"https://dsquared2.gumroad.com/l/sydnvu",productId:"t8V8Z5-jm21LXkGe1ozG5g=="},
  gems100:{label:"100 Star Gems",priceUsd:2.99,gems:100,
   blurb:"100 Star Gems for premium characters, skins and backgrounds.",
-  gumroadUrl:"TODO_URL",productId:"njbTchHysmDyEjbNa-dUIQ=="},
+  gumroadUrl:"https://dsquared2.gumroad.com/l/bzfzzy",productId:"njbTchHysmDyEjbNa-dUIQ=="},
  gems300:{label:"300 Star Gems",priceUsd:6.99,gems:300,
   blurb:"300 Star Gems — enough for a premium character plus skins.",
-  gumroadUrl:"TODO_URL",productId:"dRnStBFDqhJrTJy4q-0X3Q=="},
+  gumroadUrl:"https://dsquared2.gumroad.com/l/ovxubo",productId:"dRnStBFDqhJrTJy4q-0X3Q=="},
  gems800:{label:"800 Star Gems",priceUsd:14.99,gems:800,
   blurb:"800 Star Gems — the whole premium shelf, with gems to spare.",
-  gumroadUrl:"TODO_URL",productId:"BdvML9Lo9siiB4pyZY8eUw=="}
+  gumroadUrl:"https://dsquared2.gumroad.com/l/idrmdi",productId:"BdvML9Lo9siiB4pyZY8eUw=="}
 };
 /* Premium characters: same squish physics, special looks. Cosmetic
    only — same points, same damage as every other character. */
@@ -247,7 +246,7 @@ function buyItem(id){
  if(base.kind==="skins")equipSkin(id);
  if(base.kind==="backgrounds"){enemyState.bg=base.bg;saveEnemy();applyBackground();renderBackgrounds()}
  if(base.kind==="characters"&&isUnlocked(base.char))setChar(base.char);
- render();renderShop();refreshPicker();
+ render();renderShop();refreshPicker();renderSetupSkins();renderBackgrounds();
  celebrate(`Unlocked: ${base.name}! 🎉`);
  return{ok:true,price,currency:base.currency};
 }
@@ -255,15 +254,17 @@ function equipSkin(id){
  shopState.equippedSkin=id;saveWallet();
  const skin=SKINS.find(s=>s.id===id);
  if(skin&&skin.char&&isUnlocked(skin.char))setChar(skin.char);else applySkin();
- renderShop();
+ renderShop();renderSetupSkins();
 }
 function applySkin(){
- const svg=$("squishy"),acc=$("skinaccessory");if(!svg)return;
+ const svg=$("squishy"),acc=$("skinaccessory");
+ if(!svg){renderSetupPreview();return}
  const c=CHARS[current];
  const skin=SKINS.find(s=>s.id===shopState.equippedSkin&&(!s.char||s.char===current));
  const filter=(c&&c.filter)||(skin&&skin.filter)||"";
  svg.style.filter=filter;
  if(acc)acc.textContent=(c&&c.accessory)||(skin&&skin.accessory)||"";
+ renderSetupPreview();
 }
 /* --- Act 2 gate: beat Embermaw OR 5,000 squishes (peek-friendly) --- */
 const ACT2_SQUISH_GATE=5000;
@@ -299,7 +300,7 @@ function selectAct(act){
  }
  selectedAct=act;store.set("act",act);
  if(act===2)track("act2_enter",{total});
- renderActBar();renderEnemy();
+ renderActBar();renderEnemy();renderSetupPreview();
  return true;
 }
 /* --- parent gate: press-and-hold + grown-up math, 10-minute session --- */
@@ -630,7 +631,7 @@ function hitEnemy(dmg,goldenHit){
  saveEnemy();renderEnemy(true);
  return false;
 }
-function applyBackground(){const st=$("stage");if(st)st.dataset.bg=enemyState.bg||"cream"}
+function applyBackground(){const st=$("stage");if(st)st.dataset.bg=enemyState.bg||"cream";renderSetupPreview()}
 function renderBackgrounds(){
  const box=$("bgpicker");if(!box)return;box.innerHTML="";
  BACKGROUNDS.forEach(b=>{
@@ -825,11 +826,14 @@ function refreshPicker(){
  $("unlockfill").style.width=(next?Math.round((total-prevUnlock)/(next.unlock-prevUnlock)*100):100)+"%";
 }
 function setChar(name){
- if(!$("body"))return;
- current=name;const c=CHARS[name];
- $("body").innerHTML=c.svg;$("squishy").setAttribute("aria-label",c.label);
- const st=$("stage").style;st.setProperty("--sx",c.sx);st.setProperty("--sy",c.sy);
- st.setProperty("--rise",c.rise+"s");st.setProperty("--ease",c.ease);applySkin();refreshPicker();
+ if(!CHARS[name])return;
+ current=name;store.set("loadoutchar",name);const c=CHARS[name];
+ if($("body")){
+  $("body").innerHTML=c.svg;$("squishy").setAttribute("aria-label",c.label);
+  const st=$("stage").style;st.setProperty("--sx",c.sx);st.setProperty("--sy",c.sy);
+  st.setProperty("--rise",c.rise+"s");st.setProperty("--ease",c.ease);
+ }
+ applySkin();refreshPicker();renderSetupPreview();
 }
 function rankInfo(){
  let i=0;RANKS.forEach((r,j)=>{if(total>=r[0])i=j});
@@ -841,6 +845,8 @@ function render(){
  $("combo").textContent="x"+multiplier();$("best").textContent=best;$("bestscore").textContent=bestScore;
  if($("coins"))$("coins").textContent=coins.toLocaleString();
  if($("gems"))$("gems").textContent=gems.toLocaleString();
+ if($("setupcoins"))$("setupcoins").textContent=coins.toLocaleString();
+ if($("setupgems"))$("setupgems").textContent=gems.toLocaleString();
  $("combofill").style.width=meter+"%";
  const r=rankInfo();$("rank").textContent=r.name;if($("rankhud"))$("rankhud").textContent=r.name.replace(/^Squish /,"");$("rankfill").style.width=r.pct+"%";
  $("ranktrack").setAttribute("aria-valuenow",r.pct);
@@ -1146,7 +1152,10 @@ if(list)ITEMS.forEach((item,i)=>{
  });
  label.append(box," "+item);list.append(label);
 });
-progress();renderVotes();renderQuiz();initShop();if($("stage")){setChar("dumpling");render();applyBackground();renderEnemy();renderBackgrounds();renderActBar();}
+progress();renderVotes();renderQuiz();initShop();initSetup();
+{const savedChar=store.get("loadoutchar","dumpling");
+ setChar(CHARS[savedChar]&&isUnlocked(savedChar)?savedChar:"dumpling");}
+if($("stage")){render();applyBackground();renderEnemy();renderBackgrounds();renderActBar();}
 
 /* Leaderboard wiring: sheet + inline form + HUD/scoreboard claim buttons.
    Username only, no account. Server keeps best score per name. */
@@ -1208,6 +1217,90 @@ if($("lbshare"))$("lbshare").addEventListener("click",async()=>{
  }
 });
 
+
+/* ===== v13.1: setup / loadout screen (Coco 2026-12-13) =====
+   Customization lived in three strips around the game. Now one setup
+   sheet (and a /setup/ page sharing these containers): big preview,
+   character, skin, background, act, wallet, shop shortcut, PLAY.
+   Selections save immediately (loadoutchar + existing bg/act/skin
+   keys); scores, unlocks and leaderboard are untouched. */
+function setupSkin(){return SKINS.find(s=>s.id===shopState.equippedSkin&&(!s.char||s.char===current))}
+function renderSetupPreview(){
+ const prev=$("setuppreview");if(!prev)return;
+ const c=CHARS[current],skin=setupSkin();
+ prev.dataset.bg=enemyState.bg||"cream";
+ const svg=$("setupsvg");
+ if(svg){svg.innerHTML=c.svg;svg.style.filter=(c.filter)||(skin&&skin.filter)||"";
+  svg.setAttribute("aria-label",c.label)}
+ const acc=$("setupaccessory");
+ if(acc)acc.textContent=(c.accessory)||(skin&&skin.accessory)||"";
+ if($("setupname"))$("setupname").textContent=c.name+" squishy";
+ const bg=BACKGROUNDS.find(b=>b.id===(enemyState.bg||"cream"));
+ if($("setupsummary"))$("setupsummary").textContent=
+  `${c.name}${skin?" · "+skin.name.replace(/ skin$/,""):""} · ${bg?bg.name:""} background · Act ${selectedAct}`;
+ if($("setupcoins"))$("setupcoins").textContent=coins.toLocaleString();
+ if($("setupgems"))$("setupgems").textContent=gems.toLocaleString();
+}
+function renderSetupSkins(){
+ const box=$("setupskins");if(!box)return;box.innerHTML="";
+ const mk=(label,sub,active,disabled,onClick)=>{
+  const b=document.createElement("button");b.type="button";
+  b.className="setupskin"+(active?" active":"")+(disabled?" locked":"");
+  b.innerHTML=`${label}<small>${sub}</small>`;b.disabled=!!disabled;
+  if(onClick)b.addEventListener("click",onClick);box.append(b);return b;
+ };
+ mk("No skin","classic look",!shopState.equippedSkin,false,
+    ()=>{shopState.equippedSkin=null;saveWallet();applySkin();renderSetupSkins()});
+ SKINS.forEach(s=>{
+  const owned=ownsItem(s.id),active=shopState.equippedSkin===s.id;
+  const price=s.currency==="coins"?`🪙 ${s.price.toLocaleString()}`:`💎 ${s.price}`;
+  mk(`${s.accessory||"✨"} ${s.name.replace(/ skin$/,"")}`,
+     owned?(active?"equipped ✓":(s.char?`for ${CHARS[s.char].name}`:"any squishy")):`${price} in Shop`,
+     active,false,()=>{
+      if(owned)equipSkin(s.id);
+      else if($("shopsheet")){closeSetup();openShop("skins")}
+      else location.href="/#shop";
+     });
+ });
+}
+function openSetup(){
+ const sheet=$("setupsheet");if(!sheet){location.href="/setup/";return}
+ track("setup_open",{});
+ renderActBar();refreshPicker();renderBackgrounds();renderSetupSkins();renderSetupPreview();
+ sheet.hidden=false;requestAnimationFrame(()=>sheet.classList.add("show"));
+}
+function closeSetup(){
+ const sheet=$("setupsheet");if(!sheet)return;
+ sheet.classList.remove("show");sheet.hidden=true;
+}
+function initSetup(){
+ document.querySelectorAll("[data-opensetup]").forEach(b=>
+  b.addEventListener("click",e=>{e.preventDefault();openSetup()}));
+ const sheet=$("setupsheet");
+ if(sheet){
+  ["pointerdown","pointerup","touchstart","mousedown","click"].forEach(ev=>
+   sheet.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+  if($("setupclose"))$("setupclose").addEventListener("click",closeSetup);
+  if($("setupplay"))$("setupplay").addEventListener("click",()=>{
+   closeSetup();track("setup_play",{char:current,act:selectedAct});
+   const play=$("play");if(play)play.scrollIntoView({behavior:reduced?"auto":"smooth"});
+   const st=$("stage");if(st)setTimeout(()=>{try{st.focus({preventScroll:true})}catch(e){}},450);
+  });
+  if($("setupshop"))$("setupshop").addEventListener("click",()=>{closeSetup();openShop()});
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)closeSetup()});
+ }
+ /* /setup/ page: same containers, no game stage. */
+ if($("setuppreview")&&!$("stage")){
+  renderActBar();refreshPicker();renderBackgrounds();renderSetupSkins();
+  if($("setupshop"))$("setupshop").addEventListener("click",()=>{location.href="/#shop"});
+ }
+ renderSetupPreview();
+}
+if(typeof window!=="undefined"&&window.SquishLabV13){
+ window.SquishLabV13.openSetup=openSetup;
+ window.SquishLabV13.closeSetup=closeSetup;
+}
+
 /* ===== v12.1: fullscreen play mode (Coco playtest 2026-12-13) =====
    Desktop/Android: real Fullscreen API on #gamewrap.
    iOS Safari has no element fullscreen, so fall back to an immersive
@@ -1259,9 +1352,7 @@ if($("lbshare"))$("lbshare").addEventListener("click",async()=>{
  if(toggle){
   ["pointerdown","pointerup"].forEach(ev=>toggle.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
   toggle.addEventListener("click",e=>{
-   e.stopPropagation();
-   const open=wrap.classList.toggle("showpickers");
-   toggle.setAttribute("aria-expanded",String(open));
+   e.stopPropagation();openSetup();
   });
  }
  document.addEventListener("fullscreenchange",paint);

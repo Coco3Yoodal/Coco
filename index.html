@@ -52,7 +52,7 @@
   </div>
 </header>
 <nav class="jump stickyjump sitenav gamenav" aria-label="Squish Lab game">
-  <a href="#play" class="navplay">▶ Play</a><a href="#actbar">⚔️ Acts</a><button type="button" class="navshop" data-openshop>🛍️ Shop</button><a href="/leaderboard/">🏆 Leaderboard</a>
+  <a href="#play" class="navplay">▶ Play</a><button type="button" class="navsetup" data-opensetup>🎨 Setup</button><button type="button" class="navshop" data-openshop>🛍️ Shop</button><a href="/leaderboard/">🏆 Leaderboard</a>
 </nav>
 <aside class="followbar" aria-label="Daily squish challenge">
   <span>🥟 <strong>Daily challenge:</strong> 100 squishes = +100 Squish Coins.</span>
@@ -63,10 +63,8 @@
 <main>
 <section id="play" class="play">
   <h2 class="playtitle">Squish the dumpling, beat the enemy, unlock everyone</h2>
-  <p class="how">Every squish hits the enemy and earns a Squish Coin. Golden squishes pay 10×. Tap <strong>⛶ Full screen</strong> for big-squishy mode.</p>
+  <p class="how">Every squish hits the enemy and earns a Squish Coin. Golden squishes pay 10×. Tap <strong>🎨 Setup</strong> to pick your character, skin, background and act, or <strong>⛶ Full screen</strong> for big-squishy mode.</p>
   <div id="gamewrap">
-  <div id="actbar" class="actbar" role="group" aria-label="Choose Act 1 or Act 2"></div>
-  <div class="picker" role="group" aria-label="Choose your squishy character" id="picker"></div>
   <p id="unlockmsg" class="unlockmsg" aria-live="polite"></p>
   <div class="scorebar">
   <div class="stats">
@@ -79,7 +77,7 @@
     <button id="hudjoin" class="hudjoin" type="button">🏆 Claim your spot</button>
     <span class="hudwallet" title="Squish Coins — earned by playing, never sold">🪙 <strong id="coins">0</strong></span>
     <span class="hudwallet" title="Star Gems — premium cosmetics, grown-ups only">💎 <strong id="gems">0</strong></span>
-    <button id="hudshop" class="hudshop" type="button">🛍️ Shop</button>
+    <button id="hudsetup" class="hudsetup" type="button" data-opensetup>🎨 Setup</button><button id="hudshop" class="hudshop" type="button">🛍️ Shop</button>
   </div>
   <div class="combobar" aria-hidden="true"><span id="combofill"></span></div>
   <p class="daily">Daily goal: <strong id="daily">0 / 100 squishes</strong> <span id="daystreak"></span></p>
@@ -100,8 +98,30 @@
     <p id="goldmsg" aria-live="polite"></p>
     <button id="fsbtn" class="fsbtn" type="button" aria-label="Enter full screen play mode">⛶ Full screen</button>
   </div>
-  <div class="bgwrap"><p class="bglabel">🎨 Backgrounds — beat enemies to unlock more:</p><div id="bgpicker" class="bgpicker" role="group" aria-label="Choose your background"></div></div>
-  <button id="pickertoggle" class="pickertoggle" type="button" aria-expanded="false">🎨 Characters &amp; backgrounds</button>
+  <button id="pickertoggle" class="pickertoggle" type="button">🎨 Setup</button>
+  <div class="setuprow"><button type="button" class="setupbtn" data-opensetup>🎨 Setup your squishy — character, skin, background, act</button></div>
+  <div id="setupsheet" class="setupsheet" role="dialog" aria-modal="true" aria-labelledby="setuptitle" hidden>
+    <button id="setupclose" class="lbsheetclose" type="button" aria-label="Close setup — back to the game">✕</button>
+    <p id="setuptitle" class="lbsheettitle">🎨 Get your squishy ready</p>
+    <div id="setuppreview" class="setuppreview" data-bg="cream">
+      <svg id="setupsvg" viewBox="0 0 300 300" role="img" aria-label="Your squishy preview"></svg>
+      <span id="setupaccessory" aria-hidden="true"></span>
+    </div>
+    <p id="setupname" class="setupname">Dumpling squishy</p>
+    <p id="setupsummary" class="setupsummary"></p>
+    <p class="shopbalances">🪙 <strong id="setupcoins">0</strong> Squish Coins · 💎 <strong id="setupgems">0</strong> Star Gems
+      <button type="button" id="setupshop" class="setupshopbtn">🛍️ Shop</button></p>
+    <h3 class="setuph">1 · Character</h3>
+    <div class="picker" role="group" aria-label="Choose your squishy character" id="picker"></div>
+    <h3 class="setuph">2 · Skin</h3>
+    <div id="setupskins" class="setupskins" role="group" aria-label="Choose a skin"></div>
+    <h3 class="setuph">3 · Background</h3>
+    <div class="bgwrap"><div id="bgpicker" class="bgpicker" role="group" aria-label="Choose your background"></div></div>
+    <h3 class="setuph">4 · Act</h3>
+    <div id="actbar" class="actbar" role="group" aria-label="Choose Act 1 or Act 2"></div>
+    <button id="setupplay" class="setupplay" type="button">▶ PLAY</button>
+    <p class="shopfine">Choices save on this device automatically. Scores and unlocks never reset.</p>
+  </div>
   <div id="shopsheet" class="shopsheet" role="dialog" aria-modal="true" aria-labelledby="shoptitle" hidden>
     <button id="shopclose" class="lbsheetclose" type="button" aria-label="Close shop — keep squishing">✕</button>
     <p id="shoptitle" class="lbsheettitle">🛍️ Squish Lab Shop</p>
@@ -346,13 +366,13 @@
 </main>
 <footer>
   <nav class="footnav" aria-label="Squish Lab pages">
-    <a href="/">Dumpling squishy simulator game</a> · <a href="/leaderboard/">Squishy game leaderboard</a> · <a href="/squishy-tier-list/">Squishy toy tier list</a> · <a href="/best-squishy-toys/">Best squishy toys compared</a> · <a href="/slow-rising-squishy-toys/">Slow rising squishy toys</a> · <a href="/safe-squishy-toys/">Safe squishy toys guide</a> · <a href="/#quiz">Which squishy are you quiz</a> · <a href="/#tracker">Collection tracker checklist</a> · <a href="/squishy-game/">Squishy game</a> · <a href="/dumpling-game/">Dumpling game</a> · <a href="/squishy-characters/">Squishy characters</a> · <a href="/#parents">For parents</a> · <a href="https://dsquared2.gumroad.com" rel="noopener">CocoYoodal shop</a>
+    <a href="/">Dumpling squishy simulator game</a> · <a href="/leaderboard/">Squishy game leaderboard</a> · <a href="/squishy-tier-list/">Squishy toy tier list</a> · <a href="/best-squishy-toys/">Best squishy toys compared</a> · <a href="/slow-rising-squishy-toys/">Slow rising squishy toys</a> · <a href="/safe-squishy-toys/">Safe squishy toys guide</a> · <a href="/#quiz">Which squishy are you quiz</a> · <a href="/#tracker">Collection tracker checklist</a> · <a href="/squishy-game/">Squishy game</a> · <a href="/dumpling-game/">Dumpling game</a> · <a href="/squishy-characters/">Squishy characters</a> · <a href="/setup/">Squishy setup &amp; customization</a> · <a href="/#parents">For parents</a> · <a href="https://dsquared2.gumroad.com" rel="noopener">CocoYoodal shop</a>
   </nav>
   <p>Squish Lab — original characters, made for fun. Not affiliated with any toy brand.</p>
 </footer>
 <script src="/app.js"></script>
 <nav class="bottomnav" aria-label="Quick actions">
-  <a href="#play">▶ Play</a><a href="#actbar">⚔️ Acts</a><button type="button" class="bottomshop" data-openshop>🛍️ Shop</button><a href="/leaderboard/">🏆 Board</a>
+  <a href="#play">▶ Play</a><button type="button" class="bottomsetup" data-opensetup>🎨 Setup</button><button type="button" class="bottomshop" data-openshop>🛍️ Shop</button><a href="/leaderboard/">🏆 Board</a>
 </nav>
 </body>
 </html>
