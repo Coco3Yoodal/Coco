@@ -58,6 +58,17 @@
   <h2 class="setuph">4 · Act</h2>
   <p>Act 1 runs Grumblet to Embermaw. Act 2 — Brambleback to Voidmaw — opens when you defeat Embermaw or reach 5,000 total squishes. Damage on each enemy saves separately.</p>
   <div id="actbar" class="actbar" role="group" aria-label="Choose Act 1 or Act 2"></div>
+
+    <h3 class="setuph">5 · Save your progress</h3>
+    <p class="savestatus" aria-live="polite">💾 Progress auto-saves on this device.</p>
+    <p class="shopfine">Progress saves in this browser at this web address. Moving device or address? Export a save code here, then import it there — scores, unlocks, coins and gems come with you. Importing never lowers progress.</p>
+    <button id="saveexport" class="savebtn" type="button">💾 Export my save code</button>
+    <label class="sr-only" for="savecodeout">Your save code</label>
+    <textarea id="savecodeout" class="savecode" rows="3" readonly placeholder="Your save code will appear here"></textarea>
+    <label class="sr-only" for="savecodein">Paste a save code to restore</label>
+    <textarea id="savecodein" class="savecode" rows="3" placeholder="Paste a save code to restore progress"></textarea>
+    <button id="saveimport" class="savebtn" type="button">Restore from save code</button>
+    <p id="savemsg" class="shopmsg" aria-live="polite"></p>
   <a class="setupplay" href="/#play">▶ PLAY</a>
   <p class="shopfine" style="text-align:center">Choices save on this device automatically. Scores and unlocks never reset.</p>
 </section>

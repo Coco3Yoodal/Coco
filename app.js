@@ -20,18 +20,124 @@ const CHARS={
  octopus:{name:"Octopus",unlock:12000,sx:1.34,sy:.5,rise:.55,ease:"cubic-bezier(.2,2.6,.3,1)",label:"Original cartoon octopus squishy character, wobbly",svg:`<ellipse cx="150" cy="260" rx="105" ry="13" fill="#d9c8f3"/><path d="M62 236 q-6 26 16 24 q20-2 14-24 M104 244 q-4 24 16 22 q18-2 14-22 M146 246 q-2 22 16 20 q16-2 14-20 M188 244 q0 22 18 18 q16-4 10-24" fill="#b388e8" stroke="#7a4fb5" stroke-width="5"/><path d="M56 226 Q48 116 150 104 Q252 116 244 226 Q244 246 220 246 L80 246 Q56 246 56 226Z" fill="#c49bf0" stroke="#7a4fb5" stroke-width="5"/><circle cx="98" cy="148" r="12" fill="#e2ccff"/><circle cx="206" cy="138" r="9" fill="#e2ccff"/><circle cx="150" cy="126" r="8" fill="#e2ccff"/>${face(116,184,192,212)}`},
  unicorn:{name:"Unicorn",unlock:16000,sx:1.28,sy:.54,rise:.44,ease:"cubic-bezier(.2,2.7,.3,1)",label:"Original cartoon unicorn squishy character, sparkly",svg:`<ellipse cx="150" cy="254" rx="98" ry="14" fill="#f3d9f3"/><path d="M76 150 Q40 190 62 244 Q84 214 92 176Z" fill="#ff8fc7"/><path d="M224 150 Q260 190 238 244 Q216 214 208 176Z" fill="#8fd0ff"/><path d="M150 40 L168 104 L132 104Z" fill="#ffd93c" stroke="#e0a81e" stroke-width="4" stroke-linejoin="round"/><path d="M138 74 h24 M134 90 h32" stroke="#e0a81e" stroke-width="4"/><path d="M92 128 L84 84 L128 108Z" fill="#fff" stroke="#e8a2c0" stroke-width="4" stroke-linejoin="round"/><path d="M208 128 L216 84 L172 108Z" fill="#fff" stroke="#e8a2c0" stroke-width="4" stroke-linejoin="round"/><ellipse cx="150" cy="190" rx="104" ry="70" fill="#fff" stroke="#e8a2c0" stroke-width="5"/><path d="M104 128 Q150 104 196 128 Q188 104 150 100 Q112 104 104 128Z" fill="#ffb3e2"/>${face(116,184,192,212)}<circle cx="150" cy="150" r="6" fill="#ffd93c"/>`},
  dragon:{name:"Dragon",unlock:22000,sx:1.3,sy:.52,rise:.5,ease:"cubic-bezier(.2,2.9,.3,1)",label:"Original cartoon dragon squishy character, legendary",svg:`<ellipse cx="150" cy="256" rx="102" ry="14" fill="#c8e8d9"/><path d="M70 168 Q18 138 26 84 Q66 96 88 132Z" fill="#7fd8c9" stroke="#2e8b7a" stroke-width="5" stroke-linejoin="round"/><path d="M230 168 Q282 138 274 84 Q234 96 212 132Z" fill="#7fd8c9" stroke="#2e8b7a" stroke-width="5" stroke-linejoin="round"/><path d="M104 116 L92 72 L132 98Z" fill="#ffd93c" stroke="#e0a81e" stroke-width="4" stroke-linejoin="round"/><path d="M196 116 L208 72 L168 98Z" fill="#ffd93c" stroke="#e0a81e" stroke-width="4" stroke-linejoin="round"/><ellipse cx="150" cy="192" rx="104" ry="68" fill="#8fe3b0" stroke="#2e8b7a" stroke-width="5"/><ellipse cx="150" cy="226" rx="52" ry="32" fill="#eaffd6"/><path d="M118 226 q32 14 64 0 M122 242 q28 12 56 0" fill="none" stroke="#7fc98f" stroke-width="4"/>${face(116,184,186,204)}<circle cx="138" cy="168" r="4" fill="#2e8b7a"/><circle cx="162" cy="168" r="4" fill="#2e8b7a"/>`},
- axolotl:{name:"Axolotl",unlock:26000,sx:1.3,sy:.52,rise:.55,ease:"cubic-bezier(.2,2.4,.3,1)",label:"Original cartoon axolotl squishy character",svg:`<ellipse cx="150" cy="254" rx="98" ry="14" fill="#f3d9e8"/><g stroke="#e5487d" stroke-width="11" stroke-linecap="round" fill="none"><path d="M72 150 Q36 138 30 108"/><path d="M66 182 Q30 182 20 156"/><path d="M228 150 Q264 138 270 108"/><path d="M234 182 Q270 182 280 156"/></g><ellipse cx="150" cy="194" rx="104" ry="66" fill="#ffb3d9" stroke="#e5487d" stroke-width="5"/><ellipse cx="150" cy="222" rx="56" ry="32" fill="#ffe3f1"/>${face(116,184,188,206)}`},
- mushroom:{name:"Mushroom",unlock:32000,sx:1.26,sy:.56,rise:.7,ease:"cubic-bezier(.25,1.8,.35,1)",label:"Original cartoon mushroom squishy character",svg:`<ellipse cx="150" cy="256" rx="92" ry="13" fill="#e8d9c8"/><path d="M96 196 L204 196 L192 252 Q150 264 108 252Z" fill="#fff3d6" stroke="#d9b98a" stroke-width="5" stroke-linejoin="round"/><path d="M44 198 Q40 104 150 96 Q260 104 256 198 Q200 176 150 190 Q100 176 44 198Z" fill="#e5484d" stroke="#b02a30" stroke-width="5" stroke-linejoin="round"/><circle cx="102" cy="138" r="17" fill="#fff"/><circle cx="196" cy="126" r="13" fill="#fff"/><circle cx="152" cy="158" r="10" fill="#fff"/>${face(122,178,222,236)}`},
- whale:{name:"Whale",unlock:40000,sx:1.34,sy:.5,rise:.85,ease:"cubic-bezier(.25,1.4,.35,1)",label:"Original cartoon whale squishy character",svg:`<ellipse cx="150" cy="256" rx="104" ry="13" fill="#cfe4f3"/><path d="M222 150 Q268 118 272 84 Q238 92 224 118 Q210 92 188 86 Q196 128 222 150Z" fill="#4a90d9" stroke="#2e6da8" stroke-width="5" stroke-linejoin="round"/><ellipse cx="142" cy="196" rx="112" ry="62" fill="#6bb3e8" stroke="#2e6da8" stroke-width="5"/><path d="M52 222 Q142 262 232 218 Q220 252 142 254 Q64 252 52 222Z" fill="#eaf6ff"/><path d="M118 132 q-8-22 6-34 M142 130 q0-24 14-34 M166 132 q8-22 22-28" fill="none" stroke="#a0e7ff" stroke-width="8" stroke-linecap="round"/>${face(96,162,192,210)}`},
- fox:{name:"Fox",unlock:50000,sx:1.3,sy:.52,rise:.42,ease:"cubic-bezier(.2,2.8,.3,1)",label:"Original cartoon fox squishy character",svg:`<ellipse cx="150" cy="254" rx="98" ry="14" fill="#f3d9b8"/><path d="M78 140 L62 66 L128 102Z" fill="#f08c2e" stroke="#c75b12" stroke-width="5" stroke-linejoin="round"/><path d="M222 140 L238 66 L172 102Z" fill="#f08c2e" stroke="#c75b12" stroke-width="5" stroke-linejoin="round"/><path d="M84 122 L76 88 L110 106Z" fill="#5a3a22"/><path d="M216 122 L224 88 L190 106Z" fill="#5a3a22"/><ellipse cx="150" cy="194" rx="106" ry="66" fill="#ffa04d" stroke="#c75b12" stroke-width="5"/><path d="M84 216 Q150 268 216 216 Q204 254 150 256 Q96 254 84 216Z" fill="#fff7e8"/>${face(116,184,188,206)}<ellipse cx="150" cy="222" rx="11" ry="8" fill="#33261a"/>`},
- jellyfish:{name:"Jellyfish",unlock:65000,sx:1.24,sy:.58,rise:.65,ease:"cubic-bezier(.2,2,.4,1)",label:"Original cartoon jellyfish squishy character",svg:`<ellipse cx="150" cy="262" rx="92" ry="12" fill="#d9e8f3"/><g fill="none" stroke="#ff8fc7" stroke-width="11" stroke-linecap="round"><path d="M84 210 q-10 26 4 44"/><path d="M122 218 q-8 24 4 40"/><path d="M160 218 q8 24-2 40"/><path d="M198 210 q12 24 2 44"/></g><path d="M52 212 Q44 104 150 98 Q256 104 248 212 Q214 192 182 208 Q150 192 118 208 Q86 192 52 212Z" fill="#ffb3e2" stroke="#e548a8" stroke-width="5" stroke-linejoin="round"/><circle cx="104" cy="146" r="12" fill="#ffd9f1"/><circle cx="198" cy="134" r="9" fill="#ffd9f1"/>${face(118,182,176,194)}`},
- robot:{name:"Robot",unlock:85000,sx:1.2,sy:.6,rise:.38,ease:"cubic-bezier(.2,2.6,.3,1)",label:"Original cartoon robot squishy character",svg:`<ellipse cx="150" cy="256" rx="94" ry="13" fill="#d8e2ea"/><path d="M150 96 V62" stroke="#7a8a99" stroke-width="8" stroke-linecap="round"/><circle cx="150" cy="52" r="14" fill="#e5484d" stroke="#b02a30" stroke-width="4"/><rect x="34" y="158" width="24" height="52" rx="12" fill="#a0b8c8" stroke="#5a7182" stroke-width="4"/><rect x="242" y="158" width="24" height="52" rx="12" fill="#a0b8c8" stroke="#5a7182" stroke-width="4"/><rect x="58" y="96" width="184" height="156" rx="42" fill="#cfe0ea" stroke="#5a7182" stroke-width="5"/><rect x="86" y="140" width="128" height="66" rx="30" fill="#26334d"/><circle cx="122" cy="168" r="13" fill="#7fe8ff"/><circle cx="178" cy="168" r="13" fill="#7fe8ff"/><path d="M128 192 h44" stroke="#7fe8ff" stroke-width="7" stroke-linecap="round"/><circle cx="102" cy="228" r="8" fill="#e5484d"/><circle cx="150" cy="228" r="8" fill="#ffd93c"/><circle cx="198" cy="228" r="8" fill="#8fe388"/>`},
- moonmoth:{name:"Moon Moth",unlock:110000,sx:1.28,sy:.54,rise:.5,ease:"cubic-bezier(.2,2.7,.3,1)",label:"Original cartoon moon moth squishy character",svg:`<ellipse cx="150" cy="256" rx="98" ry="13" fill="#e2d9f3"/><ellipse cx="76" cy="166" rx="52" ry="76" fill="#c9b8f3" stroke="#7a5fb5" stroke-width="5" transform="rotate(24 76 166)"/><ellipse cx="224" cy="166" rx="52" ry="76" fill="#c9b8f3" stroke="#7a5fb5" stroke-width="5" transform="rotate(-24 224 166)"/><circle cx="72" cy="150" r="15" fill="#ffe9a8"/><circle cx="228" cy="150" r="15" fill="#ffe9a8"/><ellipse cx="150" cy="196" rx="62" ry="66" fill="#f3ead9" stroke="#b59a6e" stroke-width="5"/><path d="M126 140 q-16-30-40-38 M174 140 q16-30 40-38" fill="none" stroke="#7a5fb5" stroke-width="7" stroke-linecap="round"/><path d="M168 108 a26 26 0 1 0 14 40 a32 32 0 1 1-14-40Z" fill="#ffd93c"/>${face(126,174,198,216)}`}
+ axolotl:{name:"Axolotl",unlock:2600,sx:1.3,sy:.52,rise:.55,ease:"cubic-bezier(.2,2.4,.3,1)",label:"Original cartoon axolotl squishy character",svg:`<ellipse cx="150" cy="254" rx="98" ry="14" fill="#f3d9e8"/><g stroke="#e5487d" stroke-width="11" stroke-linecap="round" fill="none"><path d="M72 150 Q36 138 30 108"/><path d="M66 182 Q30 182 20 156"/><path d="M228 150 Q264 138 270 108"/><path d="M234 182 Q270 182 280 156"/></g><ellipse cx="150" cy="194" rx="104" ry="66" fill="#ffb3d9" stroke="#e5487d" stroke-width="5"/><ellipse cx="150" cy="222" rx="56" ry="32" fill="#ffe3f1"/>${face(116,184,188,206)}`},
+ mushroom:{name:"Mushroom",unlock:3900,sx:1.26,sy:.56,rise:.7,ease:"cubic-bezier(.25,1.8,.35,1)",label:"Original cartoon mushroom squishy character",svg:`<ellipse cx="150" cy="256" rx="92" ry="13" fill="#e8d9c8"/><path d="M96 196 L204 196 L192 252 Q150 264 108 252Z" fill="#fff3d6" stroke="#d9b98a" stroke-width="5" stroke-linejoin="round"/><path d="M44 198 Q40 104 150 96 Q260 104 256 198 Q200 176 150 190 Q100 176 44 198Z" fill="#e5484d" stroke="#b02a30" stroke-width="5" stroke-linejoin="round"/><circle cx="102" cy="138" r="17" fill="#fff"/><circle cx="196" cy="126" r="13" fill="#fff"/><circle cx="152" cy="158" r="10" fill="#fff"/>${face(122,178,222,236)}`},
+ whale:{name:"Whale",unlock:5900,sx:1.34,sy:.5,rise:.85,ease:"cubic-bezier(.25,1.4,.35,1)",label:"Original cartoon whale squishy character",svg:`<ellipse cx="150" cy="256" rx="104" ry="13" fill="#cfe4f3"/><path d="M222 150 Q268 118 272 84 Q238 92 224 118 Q210 92 188 86 Q196 128 222 150Z" fill="#4a90d9" stroke="#2e6da8" stroke-width="5" stroke-linejoin="round"/><ellipse cx="142" cy="196" rx="112" ry="62" fill="#6bb3e8" stroke="#2e6da8" stroke-width="5"/><path d="M52 222 Q142 262 232 218 Q220 252 142 254 Q64 252 52 222Z" fill="#eaf6ff"/><path d="M118 132 q-8-22 6-34 M142 130 q0-24 14-34 M166 132 q8-22 22-28" fill="none" stroke="#a0e7ff" stroke-width="8" stroke-linecap="round"/>${face(96,162,192,210)}`},
+ fox:{name:"Fox",unlock:8500,sx:1.3,sy:.52,rise:.42,ease:"cubic-bezier(.2,2.8,.3,1)",label:"Original cartoon fox squishy character",svg:`<ellipse cx="150" cy="254" rx="98" ry="14" fill="#f3d9b8"/><path d="M78 140 L62 66 L128 102Z" fill="#f08c2e" stroke="#c75b12" stroke-width="5" stroke-linejoin="round"/><path d="M222 140 L238 66 L172 102Z" fill="#f08c2e" stroke="#c75b12" stroke-width="5" stroke-linejoin="round"/><path d="M84 122 L76 88 L110 106Z" fill="#5a3a22"/><path d="M216 122 L224 88 L190 106Z" fill="#5a3a22"/><ellipse cx="150" cy="194" rx="106" ry="66" fill="#ffa04d" stroke="#c75b12" stroke-width="5"/><path d="M84 216 Q150 268 216 216 Q204 254 150 256 Q96 254 84 216Z" fill="#fff7e8"/>${face(116,184,188,206)}<ellipse cx="150" cy="222" rx="11" ry="8" fill="#33261a"/>`},
+ jellyfish:{name:"Jellyfish",unlock:11700,sx:1.24,sy:.58,rise:.65,ease:"cubic-bezier(.2,2,.4,1)",label:"Original cartoon jellyfish squishy character",svg:`<ellipse cx="150" cy="262" rx="92" ry="12" fill="#d9e8f3"/><g fill="none" stroke="#ff8fc7" stroke-width="11" stroke-linecap="round"><path d="M84 210 q-10 26 4 44"/><path d="M122 218 q-8 24 4 40"/><path d="M160 218 q8 24-2 40"/><path d="M198 210 q12 24 2 44"/></g><path d="M52 212 Q44 104 150 98 Q256 104 248 212 Q214 192 182 208 Q150 192 118 208 Q86 192 52 212Z" fill="#ffb3e2" stroke="#e548a8" stroke-width="5" stroke-linejoin="round"/><circle cx="104" cy="146" r="12" fill="#ffd9f1"/><circle cx="198" cy="134" r="9" fill="#ffd9f1"/>${face(118,182,176,194)}`},
+ robot:{name:"Robot",unlock:15600,sx:1.2,sy:.6,rise:.38,ease:"cubic-bezier(.2,2.6,.3,1)",label:"Original cartoon robot squishy character",svg:`<ellipse cx="150" cy="256" rx="94" ry="13" fill="#d8e2ea"/><path d="M150 96 V62" stroke="#7a8a99" stroke-width="8" stroke-linecap="round"/><circle cx="150" cy="52" r="14" fill="#e5484d" stroke="#b02a30" stroke-width="4"/><rect x="34" y="158" width="24" height="52" rx="12" fill="#a0b8c8" stroke="#5a7182" stroke-width="4"/><rect x="242" y="158" width="24" height="52" rx="12" fill="#a0b8c8" stroke="#5a7182" stroke-width="4"/><rect x="58" y="96" width="184" height="156" rx="42" fill="#cfe0ea" stroke="#5a7182" stroke-width="5"/><rect x="86" y="140" width="128" height="66" rx="30" fill="#26334d"/><circle cx="122" cy="168" r="13" fill="#7fe8ff"/><circle cx="178" cy="168" r="13" fill="#7fe8ff"/><path d="M128 192 h44" stroke="#7fe8ff" stroke-width="7" stroke-linecap="round"/><circle cx="102" cy="228" r="8" fill="#e5484d"/><circle cx="150" cy="228" r="8" fill="#ffd93c"/><circle cx="198" cy="228" r="8" fill="#8fe388"/>`},
+ moonmoth:{name:"Moon Moth",unlock:28600,sx:1.28,sy:.54,rise:.5,ease:"cubic-bezier(.2,2.7,.3,1)",label:"Original cartoon moon moth squishy character",svg:`<ellipse cx="150" cy="256" rx="98" ry="13" fill="#e2d9f3"/><ellipse cx="76" cy="166" rx="52" ry="76" fill="#c9b8f3" stroke="#7a5fb5" stroke-width="5" transform="rotate(24 76 166)"/><ellipse cx="224" cy="166" rx="52" ry="76" fill="#c9b8f3" stroke="#7a5fb5" stroke-width="5" transform="rotate(-24 224 166)"/><circle cx="72" cy="150" r="15" fill="#ffe9a8"/><circle cx="228" cy="150" r="15" fill="#ffe9a8"/><ellipse cx="150" cy="196" rx="62" ry="66" fill="#f3ead9" stroke="#b59a6e" stroke-width="5"/><path d="M126 140 q-16-30-40-38 M174 140 q16-30 40-38" fill="none" stroke="#7a5fb5" stroke-width="7" stroke-linecap="round"/><path d="M168 108 a26 26 0 1 0 14 40 a32 32 0 1 1-14-40Z" fill="#ffd93c"/>${face(126,174,198,216)}`}
 
 };
 const RANKS=[[0,"Squish Rookie"],[50,"Squish Squeezer"],[120,"Squish Fan"],[250,"Squish Pro"],[400,"Squish Star"],[600,"Squish Champion"],[900,"Squish Hero"],[1300,"Squish Legend"],[1900,"Squish Master"],[2800,"Squish Grand Master"],[3600,"Squish Titan"],[4600,"Squish Wizard"],[5800,"Squish Royalty"],[7200,"Squish Monarch"],[9000,"Squish Mythic"],[11500,"Squish Celestial"],[15000,"Squish Cosmic"],[20000,"Squish Eternal"],[28000,"Squish Astral"],[42000,"Squish Infinite"]];
 const $=id=>document.getElementById(id);
-const store={get(k,d){try{const v=localStorage.getItem("squishlab2-"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("squishlab2-"+k,JSON.stringify(v))}catch(e){}}};
+const store={get(k,d){try{const v=localStorage.getItem("squishlab2-"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("squishlab2-"+k,JSON.stringify(v));if(typeof markSaved==="function")markSaved()}catch(e){}}};
+
+/* ===== v13.3: save persistence (Coco playtest 2026-12-13) =====
+   Root cause of the "reset": progress lives in localStorage, which is
+   PER-ORIGIN. squish-lab-pearl.vercel.app and the new shorter
+   squishlab.vercel.app are different origins, so the new address
+   started with empty storage even though no key ever changed
+   (squishlab2- since v11). Fixes: (1) a backup snapshot that can
+   only ever raise progress, restored automatically if the main save
+   is ever lower; (2) export/import save codes so progress moves
+   between addresses/devices; (3) visible auto-save indicator. */
+const SAVE_PREFIX="squishlab2-";
+function snapshotSave(){
+ const out={};
+ try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+  if(k&&k.startsWith(SAVE_PREFIX)&&k!==SAVE_PREFIX+"backup")out[k.slice(SAVE_PREFIX.length)]=localStorage.getItem(k)}}catch(e){}
+ return out;
+}
+function saveChecksum(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+function exportSaveCode(){
+ const payload=JSON.stringify({v:1,at:new Date().toISOString(),data:snapshotSave()});
+ const b64=btoa(unescape(encodeURIComponent(payload))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+ return "SQUISH1."+b64+"."+saveChecksum(payload);
+}
+function parseSaveCode(code){
+ const m=String(code||"").trim().match(/^SQUISH1\.([A-Za-z0-9_-]+)\.([a-z0-9]+)$/);
+ if(!m)throw new Error("That doesn't look like a Squish Lab save code (it should start with SQUISH1.).");
+ const payload=decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/"))));
+ if(saveChecksum(payload)!==m[2])throw new Error("Save code looks damaged or incomplete — copy the whole code and try again.");
+ const obj=JSON.parse(payload);
+ if(!obj||obj.v!==1||!obj.data||typeof obj.data!=="object")throw new Error("Save code is not a Squish Lab save.");
+ return obj.data;
+}
+/* Merge, never lower: numbers take the max, unlock lists union. */
+function mergeSaveData(incoming){
+ const numKeys=["total","score","best","bestscore","coins","gems","submittedbest"];
+ const cur=snapshotSave(),out={...cur};
+ for(const [k,v] of Object.entries(incoming)){
+  if(typeof v!=="string")continue;
+  if(numKeys.includes(k)){
+   const a=Number(JSON.parse(cur[k]??"0"))||0,b=Number(JSON.parse(v))||0;
+   out[k]=JSON.stringify(Math.max(a,b));
+  }else if(k==="enemy"){
+   try{const a=JSON.parse(cur[k]||"{}"),b=JSON.parse(v);
+    const defeated=[...new Set([...(a.defeated||[]),...(b.defeated||[])])];
+    const damageByIdx={...(a.damageByIdx||{})};
+    for(const [i,d] of Object.entries(b.damageByIdx||{}))damageByIdx[i]=Math.max(damageByIdx[i]||0,d||0);
+    defeated.forEach(i=>delete damageByIdx[i]);
+    out[k]=JSON.stringify({...b,...a,defeated,damageByIdx,bg:a.bg||b.bg||"cream"});
+   }catch(e){out[k]=v}
+  }else if(k==="shop"){
+   try{const a=JSON.parse(cur[k]||"{}"),b=JSON.parse(v);
+    const union=(x,y)=>[...new Set([...(x||[]),...(y||[])])];
+    const redeemed=[...(a.redeemed||[])];
+    (b.redeemed||[]).forEach(r=>{if(!redeemed.some(x=>x.product===r.product&&x.key===r.key))redeemed.push(r)});
+    out[k]=JSON.stringify({...b,...a,owned:union(a.owned,b.owned),
+     entitlements:union(a.entitlements,b.entitlements),redeemed,
+     equippedSkin:a.equippedSkin||b.equippedSkin||null});
+   }catch(e){out[k]=v}
+  }else if(k==="charcounts"){
+   try{const a=JSON.parse(cur[k]||"{}"),b=JSON.parse(v),o={...a};
+    for(const [c,n] of Object.entries(b))o[c]=Math.max(o[c]||0,n||0);
+    out[k]=JSON.stringify(o);
+   }catch(e){out[k]=v}
+  }else if(!(k in out)||k==="username"||k==="loadoutchar"||k==="act"){
+   out[k]=v;
+  }
+ }
+ return out;
+}
+function writeSaveData(data){
+ try{for(const [k,v] of Object.entries(data))localStorage.setItem(SAVE_PREFIX+k,v)}catch(e){}
+}
+function importSaveCode(code){
+ const data=parseSaveCode(code);
+ writeSaveData(mergeSaveData(data));
+ writeBackup();
+ return true;
+}
+function writeBackup(){
+ try{
+  const snap=snapshotSave(),totalNow=Number(JSON.parse(snap.total??"0"))||0;
+  const prev=JSON.parse(localStorage.getItem(SAVE_PREFIX+"backup")||"null");
+  const prevTotal=prev?Number(JSON.parse(prev.data?.total??"0"))||0:0;
+  if(totalNow>=prevTotal)
+   localStorage.setItem(SAVE_PREFIX+"backup",JSON.stringify({at:new Date().toISOString(),data:snap}));
+ }catch(e){}
+}
+/* If the main save is ever LOWER than the backup (cleared storage,
+   bad migration), restore the higher one before anything reads it. */
+(function restoreBackupIfHigher(){
+ try{
+  const backup=JSON.parse(localStorage.getItem(SAVE_PREFIX+"backup")||"null");
+  if(!backup||!backup.data)return;
+  const mainTotal=Number(JSON.parse(localStorage.getItem(SAVE_PREFIX+"total")??"0"))||0;
+  const backupTotal=Number(JSON.parse(backup.data.total??"0"))||0;
+  if(backupTotal>mainTotal)writeSaveData(mergeSaveData(backup.data));
+ }catch(e){}
+})();
+let saveIndicatorTimer=null;
+function markSaved(){
+ const els=document.querySelectorAll(".savestatus");
+ if(!els.length)return;
+ const t=new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
+ els.forEach(el=>el.textContent=`💾 Progress auto-saved on this device · ${t}`);
+ clearTimeout(saveIndicatorTimer);
+}
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let current="dumpling",golden=false,activePointer=null,keyHeld=false,lastHaptic=0,lastPickerPaint=0;
 let total=store.get("total",0),score=store.get("score",0),best=store.get("best",0),bestScore=store.get("bestscore",0);
@@ -55,14 +161,14 @@ const ENEMIES=[
  {act:1,name:"Inkblot",hp:18000,char:"octopus",bg:"night",color:"#5b4a8a",dark:"#382a5c",horn:"#b388e8"},
  {act:1,name:"Gloomhorn",hp:30000,char:"unicorn",bg:"rainbow",color:"#8a5a7a",dark:"#5c3850",horn:"#ffd93c"},
  {act:1,name:"Embermaw",hp:50000,char:"dragon",bg:"galaxy",color:"#a63d2e",dark:"#6e2418",horn:"#ffb26b"},
- {act:2,name:"Brambleback",hp:65000,char:"axolotl",bg:"forest",color:"#4e7d3a",dark:"#2e4d22",horn:"#ffb3d9"},
- {act:2,name:"Capcrusher",hp:85000,char:"mushroom",bg:null,color:"#a63d4e",dark:"#6e2434",horn:"#fff3d6"},
- {act:2,name:"Tide Tyrant",hp:110000,char:"whale",bg:"coral",color:"#2e6da8",dark:"#1a4266",horn:"#a0e7ff"},
- {act:2,name:"Vexfire",hp:145000,char:"fox",bg:null,color:"#c75b12",dark:"#7a3808",horn:"#ffd9a8"},
- {act:2,name:"Stingstorm",hp:190000,char:"jellyfish",bg:null,color:"#8a4fb5",dark:"#552e73",horn:"#ffb3e2"},
- {act:2,name:"Rustjaw",hp:250000,char:"robot",bg:null,color:"#7a6a5a",dark:"#4a3e32",horn:"#cfe0ea"},
- {act:2,name:"Gloomspire",hp:340000,char:null,bg:"aurora",color:"#3a4a7d",dark:"#222e4d",horn:"#8fe8c9"},
- {act:2,name:"Voidmaw",hp:500000,char:"moonmoth",bg:"crystal",color:"#2a1a4d",dark:"#150a2e",horn:"#c9b8f3"}
+ {act:2,name:"Brambleback",hp:1000,char:"axolotl",bg:"forest",color:"#4e7d3a",dark:"#2e4d22",horn:"#ffb3d9"},
+ {act:2,name:"Capcrusher",hp:2400,char:"mushroom",bg:null,color:"#a63d4e",dark:"#6e2434",horn:"#fff3d6"},
+ {act:2,name:"Tide Tyrant",hp:4600,char:"whale",bg:"coral",color:"#2e6da8",dark:"#1a4266",horn:"#a0e7ff"},
+ {act:2,name:"Vexfire",hp:8500,char:"fox",bg:null,color:"#c75b12",dark:"#7a3808",horn:"#ffd9a8"},
+ {act:2,name:"Stingstorm",hp:14500,char:"jellyfish",bg:null,color:"#8a4fb5",dark:"#552e73",horn:"#ffb3e2"},
+ {act:2,name:"Rustjaw",hp:23500,char:"robot",bg:null,color:"#7a6a5a",dark:"#4a3e32",horn:"#cfe0ea"},
+ {act:2,name:"Gloomspire",hp:39000,char:null,bg:"aurora",color:"#3a4a7d",dark:"#222e4d",horn:"#8fe8c9"},
+ {act:2,name:"Voidmaw",hp:65000,char:"moonmoth",bg:"crystal",color:"#2a1a4d",dark:"#150a2e",horn:"#c9b8f3"}
 ];
 const BACKGROUNDS=[
  {id:"cream",name:"Cream Dream",unlock:null},
@@ -99,6 +205,13 @@ function saveEnemy(){
  enemyState.damage=cur>=0?(enemyState.damageByIdx[cur]||0):0; /* v12 rollback compat */
  store.set("enemy",enemyState);
 }
+/* v13.3 Act 2 rescale: damage already dealt past the new lower HP
+   counts as a defeat (unlock kept, nothing lost). */
+ENEMIES.forEach((e,i)=>{
+ if((enemyState.damageByIdx[i]||0)>=e.hp&&!enemyState.defeated.includes(i)){
+  enemyState.defeated.push(i);delete enemyState.damageByIdx[i];
+ }
+});
 const enemyUnlocked=new Set(ENEMIES.filter((e,i)=>enemyState.defeated.includes(i)&&e.char).map(e=>e.char));
 
 /* ===== v13: Act 2, Squish Coins, Star Gems, shop, license redeem =====
@@ -133,34 +246,34 @@ const SHOP_PRODUCTS={
 };
 /* Premium characters: same squish physics, special looks. Cosmetic
    only — same points, same damage as every other character. */
-CHARS.crystal={...CHARS.dumpling,name:"Crystal Dumpling",unlock:Infinity,premium:60,
+CHARS.crystal={...CHARS.dumpling,name:"Crystal Dumpling",unlock:Infinity,premium:50,
  filter:"hue-rotate(150deg) saturate(1.8) brightness(1.12)",accessory:"💎",
  label:"Original crystal dumpling squishy character, premium look"};
-CHARS.nebula={...CHARS.octopus,name:"Nebula Octopus",unlock:Infinity,premium:90,
+CHARS.nebula={...CHARS.octopus,name:"Nebula Octopus",unlock:Infinity,premium:100,
  filter:"hue-rotate(40deg) saturate(2) brightness(.92)",accessory:"🌌",
  label:"Original nebula octopus squishy character, premium look"};
-CHARS.goldendragon={...CHARS.dragon,name:"Golden Dragon",unlock:Infinity,premium:120,
+CHARS.goldendragon={...CHARS.dragon,name:"Golden Dragon",unlock:Infinity,premium:150,
  filter:"sepia(.9) saturate(2.4) hue-rotate(-12deg) brightness(1.08)",accessory:"👑",
  label:"Original golden dragon squishy character, premium look"};
 const SKINS=[
- {id:"skin-golden-dumpling",name:"Golden Dumpling skin",char:"dumpling",currency:"coins",price:600,filter:"sepia(.85) saturate(2.2) hue-rotate(-10deg)",accessory:"✨"},
- {id:"skin-berry-butter",name:"Berry Butter skin",char:"butter",currency:"coins",price:400,filter:"hue-rotate(300deg) saturate(1.5)",accessory:"🍓"},
- {id:"skin-lava-cheese",name:"Lava Cheese skin",char:"cheese",currency:"coins",price:500,filter:"hue-rotate(-28deg) saturate(2)",accessory:"🌋"},
- {id:"skin-mint-frog",name:"Mint Frog skin",char:"frog",currency:"coins",price:450,filter:"hue-rotate(70deg) saturate(1.4)",accessory:"🍃"},
- {id:"skin-sunset-peach",name:"Sunset Peach skin",char:"peach",currency:"coins",price:700,filter:"hue-rotate(-32deg) saturate(1.9)",accessory:"🌅"},
- {id:"skin-midnight-panda",name:"Midnight Panda skin",char:"panda",currency:"coins",price:800,filter:"invert(.82) hue-rotate(190deg)",accessory:"🌙"},
- {id:"skin-bubblegum-cat",name:"Bubblegum Cat skin",char:"cat",currency:"coins",price:900,filter:"hue-rotate(310deg) saturate(1.8)",accessory:"🫧"},
- {id:"skin-frost-penguin",name:"Frost Penguin skin",char:"penguin",currency:"coins",price:1000,filter:"hue-rotate(150deg) saturate(1.7) brightness(1.1)",accessory:"❄️"},
+ {id:"skin-golden-dumpling",name:"Golden Dumpling skin",char:"dumpling",currency:"coins",price:12,filter:"sepia(.85) saturate(2.2) hue-rotate(-10deg)",accessory:"✨"},
+ {id:"skin-berry-butter",name:"Berry Butter skin",char:"butter",currency:"coins",price:8,filter:"hue-rotate(300deg) saturate(1.5)",accessory:"🍓"},
+ {id:"skin-lava-cheese",name:"Lava Cheese skin",char:"cheese",currency:"coins",price:10,filter:"hue-rotate(-28deg) saturate(2)",accessory:"🌋"},
+ {id:"skin-mint-frog",name:"Mint Frog skin",char:"frog",currency:"coins",price:9,filter:"hue-rotate(70deg) saturate(1.4)",accessory:"🍃"},
+ {id:"skin-sunset-peach",name:"Sunset Peach skin",char:"peach",currency:"coins",price:14,filter:"hue-rotate(-32deg) saturate(1.9)",accessory:"🌅"},
+ {id:"skin-midnight-panda",name:"Midnight Panda skin",char:"panda",currency:"coins",price:16,filter:"invert(.82) hue-rotate(190deg)",accessory:"🌙"},
+ {id:"skin-bubblegum-cat",name:"Bubblegum Cat skin",char:"cat",currency:"coins",price:18,filter:"hue-rotate(310deg) saturate(1.8)",accessory:"🫧"},
+ {id:"skin-frost-penguin",name:"Frost Penguin skin",char:"penguin",currency:"coins",price:20,filter:"hue-rotate(150deg) saturate(1.7) brightness(1.1)",accessory:"❄️"},
  {id:"skin-rainbow-unicorn",name:"Rainbow Unicorn skin",char:"unicorn",currency:"gems",price:40,filter:"hue-rotate(120deg) saturate(2.2)",accessory:"🌈"},
  {id:"skin-galaxy-dragon",name:"Galaxy Dragon skin",char:"dragon",currency:"gems",price:60,filter:"hue-rotate(210deg) saturate(2) brightness(.95)",accessory:"🪐"},
- {id:"skin-party-hat",name:"Party Hat (any squishy)",char:null,currency:"coins",price:300,filter:"",accessory:"🥳"},
- {id:"skin-cool-shades",name:"Cool Shades (any squishy)",char:null,currency:"coins",price:350,filter:"saturate(1.25)",accessory:"🕶️"},
+ {id:"skin-party-hat",name:"Party Hat (any squishy)",char:null,currency:"coins",price:6,filter:"",accessory:"🥳"},
+ {id:"skin-cool-shades",name:"Cool Shades (any squishy)",char:null,currency:"coins",price:7,filter:"saturate(1.25)",accessory:"🕶️"},
  {id:"skin-flower-crown",name:"Flower Crown (any squishy)",char:null,currency:"gems",price:25,filter:"saturate(1.35) brightness(1.05)",accessory:"🌸"},
  {id:"skin-rocket-boost",name:"Rocket Boost (any squishy)",char:null,currency:"gems",price:35,filter:"hue-rotate(18deg) saturate(1.6)",accessory:"🚀"}
 ];
 const SHOP_BACKGROUNDS=[
- {id:"bubblegum",name:"Bubblegum Pop background",currency:"coins",price:800},
- {id:"mintchip",name:"Mint Chip background",currency:"coins",price:1000},
+ {id:"bubblegum",name:"Bubblegum Pop background",currency:"coins",price:16},
+ {id:"mintchip",name:"Mint Chip background",currency:"coins",price:20},
  {id:"lava",name:"Lava Lamp background",currency:"gems",price:45},
  {id:"royal",name:"Royal Velvet background",currency:"gems",price:70}
 ];
@@ -173,13 +286,20 @@ const SHOP_ITEMS=[
 /* --- wallet + shop state (new keys; absent = fresh, never resets old) --- */
 let coins=store.get("coins",null);
 if(coins===null){ /* returning-player welcome grant, once */
- coins=total>0?Math.min(1000,Math.max(100,total)):0;
+ coins=total>0?Math.min(50,Math.max(1,Math.floor(total/200))):0;
  store.set("coins",coins);
  if(total>0)setTimeout(()=>celebrate(`Welcome back! ${coins} Squish Coins added — spend them in the shop 🪙`),600);
 }
 let gems=store.get("gems",0);
 let shopState=store.get("shop",{owned:[],equippedSkin:null,entitlements:[],redeemed:[]});
 if(!Array.isArray(shopState.owned))shopState={owned:[],equippedSkin:null,entitlements:[],redeemed:[]};
+/* v13.3 coin economy rescale (Coco: 1 coin per 200 squishes, was
+   1 per squish). Convert existing balances at the same 200:1 rate,
+   once, so prices (now 6-20 coins) stay meaningful. */
+if(!store.get("coinrescale",false)){
+ if(coins>0)coins=Math.ceil(coins/200);
+ store.set("coinrescale",true);saveWallet();
+}
 let selectedAct=store.get("act",1)===2?2:1;
 if(selectedAct===2&&!act2Unlocked())selectedAct=1;
 function saveWallet(){store.set("coins",coins);store.set("gems",gems);store.set("shop",shopState)}
@@ -216,17 +336,22 @@ function seededShuffle(arr,seedStr){
  for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
  return a;
 }
+/* Season 1 catalog: 18 items. Exactly 3 rotate onto the daily
+   shelf (Coco 2026-12-13); the rest of the season stays in the
+   full catalog below, so nothing is ever pressure-locked. */
+const SEASON1_IDS=["char:crystal","char:nebula","char:goldendragon",
+ "skin-golden-dumpling","skin-berry-butter","skin-lava-cheese","skin-mint-frog",
+ "skin-sunset-peach","skin-midnight-panda","skin-bubblegum-cat","skin-frost-penguin",
+ "skin-rainbow-unicorn","skin-galaxy-dragon","skin-party-hat","skin-cool-shades",
+ "bg:bubblegum","bg:mintchip","bg:lava"];
+const SEASON_ITEMS=SHOP_ITEMS.filter(i=>SEASON1_IDS.includes(i.id));
 function rotationFor(date){
  const d=date||new Date();
  const day=d.toISOString().slice(0,10);
- const epochDay=Math.floor(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())/864e5);
- const week="W"+Math.floor(epochDay/7);
- const daily=seededShuffle(SHOP_ITEMS,"daily-"+day).slice(0,4);
- const weekly=seededShuffle(SHOP_ITEMS.filter(i=>!daily.includes(i)),"weekly-"+week).slice(0,3);
- const featured=[...daily.map(i=>({...i,rotation:"daily",price:Math.max(1,Math.round(i.price*.8))})),
-                 ...weekly.map(i=>({...i,rotation:"weekly",price:Math.max(1,Math.round(i.price*.9))}))];
+ const daily=seededShuffle(SEASON_ITEMS,"season1-daily-"+day).slice(0,3);
+ const featured=daily.map(i=>({...i,rotation:"daily",price:Math.max(1,Math.round(i.price*.8))}));
  const nextMidnight=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+1));
- return{day,week,featured,nextMidnight:nextMidnight.toISOString()};
+ return{day,season:1,seasonSize:SEASON_ITEMS.length,featured,nextMidnight:nextMidnight.toISOString()};
 }
 function featuredPrice(item){
  const f=rotationFor().featured.find(x=>x.id===item.id);
@@ -286,7 +411,7 @@ function renderActBar(){
  };
  mk(1,"⚔️ Act 1",`${a1}/8 defeated`);
  mk(2,unlocked?"🌌 Act 2":"🔒 Act 2 preview",
-    unlocked?`${a2}/8 defeated · HP 65k–500k`
+    unlocked?`${a2}/8 defeated · HP 1k–65k`
             :`beat Embermaw or ${ACT2_SQUISH_GATE.toLocaleString()} squishes (${total.toLocaleString()}/${ACT2_SQUISH_GATE.toLocaleString()})`);
 }
 function selectAct(act){
@@ -407,7 +532,7 @@ function shopCard(item){
  const card=document.createElement("div");card.className="shopcard";
  card.innerHTML=`${itemPreview(item)}
   <p class="shopname">${item.name}</p>
-  ${deal?`<p class="shopdeal">${deal.rotation==="daily"?"⭐ Daily deal":"📅 Weekly deal"} · was ${priceLabel(item,item.price)}</p>`:""}
+  ${deal?`<p class="shopdeal">⭐ Season 1 daily deal · was ${priceLabel(item,item.price)}</p>`:""}
   <p class="shopprice">${owned?"Owned ✓":priceLabel(item,price)}</p>`;
  const btn=document.createElement("button");btn.type="button";btn.className="shopbuy";
  if(owned&&item.kind==="skins"){btn.textContent=equipped?"Equipped ✓":"Equip";btn.disabled=equipped;
@@ -437,7 +562,7 @@ function renderShop(){
  if(shopTab==="gems"){renderGemsTab(grid);return}
  const rot=rotationFor();
  const head=document.createElement("div");head.className="shoprot";
- head.innerHTML=`<p>⭐ <strong>Rotating shelf</strong> — daily &amp; weekly deals, same for everyone. New daily shelf in <strong id="shopcountdown">…</strong>. Everything else stays in the shop below — no pressure, no disappearing items.</p>`;
+ head.innerHTML=`<p>⭐ <strong>Season 1 daily shelf</strong> — 3 of 18 season items rotate in each day at 20% off, same for everyone. New shelf in <strong id="shopcountdown">…</strong>. Everything else stays in the shop below — no pressure, no disappearing items.</p>`;
  grid.append(head);
  const feat=document.createElement("div");feat.className="shoprow";
  rot.featured.filter(i=>i.kind===shopTab).forEach(i=>{
@@ -549,7 +674,7 @@ function initShop(){
 }
 if(typeof window!=="undefined")window.SquishLabV13={
  SHOP_PRODUCTS,SHOP_ITEMS,SKINS,rotationFor,buyItem,equipSkin,earnCoins,
- verifyLicense,redeemLicense,grantProduct,act2Unlocked,selectAct,openShop,
+ verifyLicense,redeemLicense,grantProduct,act2Unlocked,selectAct,openShop,exportSaveCode,importSaveCode,SEASON_ITEMS,
  getState:()=>({total,score,bestScore,coins,gems,selectedAct,
   defeated:[...enemyState.defeated],damageByIdx:{...enemyState.damageByIdx},
   owned:[...shopState.owned],entitlements:[...shopState.entitlements],
@@ -573,7 +698,7 @@ function enemyRewardText(e){
  parts.push(`<strong>${enemyCoinBurst(e).toLocaleString()} Squish Coins</strong>`);
  return parts.join(" + ");
 }
-function enemyCoinBurst(e){return Math.min(5000,Math.max(50,Math.round(e.hp/25)))}
+function enemyCoinBurst(e){return Math.min(60,Math.max(2,Math.round(e.hp/1250)))} /* v13.3 coin rescale: 1 coin / 200 squishes */
 function enemySvg(e,hurt){
  return `<svg viewBox="0 0 200 200" role="img" aria-label="${e.name}, the current enemy">
  <path d="M52 62 L38 18 L84 44Z" fill="${e.horn}" stroke="${e.dark}" stroke-width="5" stroke-linejoin="round"/>
@@ -746,7 +871,8 @@ async function maybeAutoSave(force){
  finally{lbAutoBusy=false}
 }
 setInterval(()=>maybeAutoSave(false),20000);
-document.addEventListener("visibilitychange",()=>{if(document.hidden)maybeAutoSave(false)});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){save();writeBackup();maybeAutoSave(false)}});
+addEventListener("pagehide",()=>{save();writeBackup()});
 addEventListener("pagehide",()=>{ /* last chance, still rate-limited */
  const name=lbName(),submitted=bestScore||score;
  if(!name||total<1||submitted<=store.get("submittedbest",0))return;
@@ -883,7 +1009,7 @@ function popup(x,y,text,gold){
 }
 function multiplier(){return 1+Math.floor(meter/25)}
 setInterval(()=>{if(meter>0){meter=Math.max(0,meter-4);render()}},200);
-function save(){store.set("charcounts",charCounts);store.set("total",total);store.set("score",score);store.set("best",best);store.set("bestscore",bestScore);store.set("daily",daily);store.set("daystreak",dayStreak)}
+function save(){writeBackup();store.set("charcounts",charCounts);store.set("total",total);store.set("score",score);store.set("best",best);store.set("bestscore",bestScore);store.set("daily",daily);store.set("daystreak",dayStreak)}
 function beep(gold){
  if(!$("sound")||!$("sound").checked)return;
  try{const ctx=beep.ctx||(beep.ctx=new(window.AudioContext||window.webkitAudioContext)());
@@ -955,7 +1081,7 @@ function press(e){
  charCounts[current]=(charCounts[current]||0)+1;
  const mult=multiplier(),gained=mult*(wasGolden?10:1);
  score+=gained;bestScore=Math.max(bestScore,score);
- earnCoins(wasGolden?10:1,"squish");
+ if(total%200===0){earnCoins(1,"squish200");celebrate(`🪙 +1 Squish Coin — ${total.toLocaleString()} squishes! Coins: 1 per 200 squishes.`)}
  const rect=$("stage").getBoundingClientRect();
  const px=(e&&e.clientX)?Math.min(92,Math.max(8,(e.clientX-rect.left)/rect.width*100)):50;
  const py=(e&&e.clientY)?Math.min(85,Math.max(12,(e.clientY-rect.top)/rect.height*100)):42;
@@ -966,7 +1092,7 @@ function press(e){
   announce("A golden squish appeared. Squish now for ten times points.");
   clearTimeout(goldenTimer);goldenTimer=setTimeout(()=>{if(golden){golden=false;$("stage").classList.remove("golden");$("goldmsg").textContent="The golden squish faded away… keep squishing for another!"}},6000)}
  daily.n+=1;
- if(daily.n>=100&&!daily.goalMet){daily.goalMet=true;earnCoins(100,"daily");celebrate("Daily goal smashed — 100 squishes today! +100 Squish Coins 🪙🎉");
+ if(daily.n>=100&&!daily.goalMet){daily.goalMet=true;earnCoins(2,"daily");celebrate("Daily goal smashed — 100 squishes today! +2 Squish Coins 🪙🎉");
   const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
   dayStreak={last:today,n:dayStreak.last===y?dayStreak.n+1:1};}
  const defeatedNow=hitEnemy(gained,wasGolden);let unlockedNow=defeatedNow;
@@ -1062,7 +1188,7 @@ function maybeResult(){
  if(!$("quizresult")||answers.includes(null))return;
  const tally={};answers.forEach(a=>tally[a]=(tally[a]||0)+1);
  quizResult=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0][0];
- if(store.get("quizcoin","")!==today){store.set("quizcoin",today);earnCoins(50,"quiz")}
+ if(store.get("quizcoin","")!==today){store.set("quizcoin",today);earnCoins(1,"quiz")}
  $("quizresult").textContent=`You are the ${CHARS[quizResult].name} squishy — ${BLURB[quizResult]}.`;
  if($("quizpeak"))$("quizpeak").hidden=false;drawShareCard();
 }
@@ -1300,6 +1426,30 @@ if(typeof window!=="undefined"&&window.SquishLabV13){
  window.SquishLabV13.openSetup=openSetup;
  window.SquishLabV13.closeSetup=closeSetup;
 }
+
+
+/* ===== v13.3: save export/import UI ===== */
+(function initSaveUI(){
+ const out=$("savecodeout"),inp=$("savecodein"),msg=$("savemsg");
+ markSaved();
+ if($("saveexport"))$("saveexport").addEventListener("click",async()=>{
+  save();writeBackup();
+  const code=exportSaveCode();
+  if(out){out.value=code;out.select()}
+  try{await navigator.clipboard.writeText(code);
+   if(msg)msg.textContent="Save code copied! Keep it somewhere safe — paste it on any device/address to restore your progress. 💾";
+  }catch(e){if(msg)msg.textContent="Save code ready below — copy the whole thing and keep it safe. 💾"}
+  track("save_export",{total});
+ });
+ if($("saveimport"))$("saveimport").addEventListener("click",()=>{
+  try{
+   importSaveCode(inp?inp.value:"");
+   track("save_import",{});
+   if(msg)msg.textContent="Progress restored! Reloading your squishies… 🎉";
+   setTimeout(()=>location.reload(),700);
+  }catch(e){if(msg)msg.textContent=e.message}
+ });
+})();
 
 /* ===== v12.1: fullscreen play mode (Coco playtest 2026-12-13) =====
    Desktop/Android: real Fullscreen API on #gamewrap.
