@@ -19,10 +19,17 @@ const CHARS={
  penguin:{name:"Penguin",unlock:9000,sx:1.26,sy:.56,rise:.48,ease:"cubic-bezier(.2,2.5,.3,1)",label:"Original cartoon penguin squishy character",svg:`<ellipse cx="150" cy="256" rx="95" ry="13" fill="#cfe4f3"/><ellipse cx="58" cy="196" rx="24" ry="52" fill="#33415c" transform="rotate(18 58 196)"/><ellipse cx="242" cy="196" rx="24" ry="52" fill="#33415c" transform="rotate(-18 242 196)"/><ellipse cx="150" cy="182" rx="92" ry="88" fill="#3d4e6e" stroke="#26334d" stroke-width="5"/><ellipse cx="150" cy="204" rx="58" ry="58" fill="#fff"/><circle cx="120" cy="150" r="9" fill="#fff"/><circle cx="180" cy="150" r="9" fill="#fff"/><circle cx="120" cy="152" r="5" fill="#26334d"/><circle cx="180" cy="152" r="5" fill="#26334d"/><path d="M134 170 Q150 162 166 170 Q158 188 150 188 Q142 188 134 170Z" fill="#f5a623"/><ellipse cx="96" cy="182" rx="15" ry="9" fill="#ffb3a0"/><ellipse cx="204" cy="182" rx="15" ry="9" fill="#ffb3a0"/><ellipse cx="116" cy="262" rx="24" ry="10" fill="#f5a623"/><ellipse cx="184" cy="262" rx="24" ry="10" fill="#f5a623"/>`},
  octopus:{name:"Octopus",unlock:12000,sx:1.34,sy:.5,rise:.55,ease:"cubic-bezier(.2,2.6,.3,1)",label:"Original cartoon octopus squishy character, wobbly",svg:`<ellipse cx="150" cy="260" rx="105" ry="13" fill="#d9c8f3"/><path d="M62 236 q-6 26 16 24 q20-2 14-24 M104 244 q-4 24 16 22 q18-2 14-22 M146 246 q-2 22 16 20 q16-2 14-20 M188 244 q0 22 18 18 q16-4 10-24" fill="#b388e8" stroke="#7a4fb5" stroke-width="5"/><path d="M56 226 Q48 116 150 104 Q252 116 244 226 Q244 246 220 246 L80 246 Q56 246 56 226Z" fill="#c49bf0" stroke="#7a4fb5" stroke-width="5"/><circle cx="98" cy="148" r="12" fill="#e2ccff"/><circle cx="206" cy="138" r="9" fill="#e2ccff"/><circle cx="150" cy="126" r="8" fill="#e2ccff"/>${face(116,184,192,212)}`},
  unicorn:{name:"Unicorn",unlock:16000,sx:1.28,sy:.54,rise:.44,ease:"cubic-bezier(.2,2.7,.3,1)",label:"Original cartoon unicorn squishy character, sparkly",svg:`<ellipse cx="150" cy="254" rx="98" ry="14" fill="#f3d9f3"/><path d="M76 150 Q40 190 62 244 Q84 214 92 176Z" fill="#ff8fc7"/><path d="M224 150 Q260 190 238 244 Q216 214 208 176Z" fill="#8fd0ff"/><path d="M150 40 L168 104 L132 104Z" fill="#ffd93c" stroke="#e0a81e" stroke-width="4" stroke-linejoin="round"/><path d="M138 74 h24 M134 90 h32" stroke="#e0a81e" stroke-width="4"/><path d="M92 128 L84 84 L128 108Z" fill="#fff" stroke="#e8a2c0" stroke-width="4" stroke-linejoin="round"/><path d="M208 128 L216 84 L172 108Z" fill="#fff" stroke="#e8a2c0" stroke-width="4" stroke-linejoin="round"/><ellipse cx="150" cy="190" rx="104" ry="70" fill="#fff" stroke="#e8a2c0" stroke-width="5"/><path d="M104 128 Q150 104 196 128 Q188 104 150 100 Q112 104 104 128Z" fill="#ffb3e2"/>${face(116,184,192,212)}<circle cx="150" cy="150" r="6" fill="#ffd93c"/>`},
- dragon:{name:"Dragon",unlock:22000,sx:1.3,sy:.52,rise:.5,ease:"cubic-bezier(.2,2.9,.3,1)",label:"Original cartoon dragon squishy character, legendary",svg:`<ellipse cx="150" cy="256" rx="102" ry="14" fill="#c8e8d9"/><path d="M70 168 Q18 138 26 84 Q66 96 88 132Z" fill="#7fd8c9" stroke="#2e8b7a" stroke-width="5" stroke-linejoin="round"/><path d="M230 168 Q282 138 274 84 Q234 96 212 132Z" fill="#7fd8c9" stroke="#2e8b7a" stroke-width="5" stroke-linejoin="round"/><path d="M104 116 L92 72 L132 98Z" fill="#ffd93c" stroke="#e0a81e" stroke-width="4" stroke-linejoin="round"/><path d="M196 116 L208 72 L168 98Z" fill="#ffd93c" stroke="#e0a81e" stroke-width="4" stroke-linejoin="round"/><ellipse cx="150" cy="192" rx="104" ry="68" fill="#8fe3b0" stroke="#2e8b7a" stroke-width="5"/><ellipse cx="150" cy="226" rx="52" ry="32" fill="#eaffd6"/><path d="M118 226 q32 14 64 0 M122 242 q28 12 56 0" fill="none" stroke="#7fc98f" stroke-width="4"/>${face(116,184,186,204)}<circle cx="138" cy="168" r="4" fill="#2e8b7a"/><circle cx="162" cy="168" r="4" fill="#2e8b7a"/>`}
+ dragon:{name:"Dragon",unlock:22000,sx:1.3,sy:.52,rise:.5,ease:"cubic-bezier(.2,2.9,.3,1)",label:"Original cartoon dragon squishy character, legendary",svg:`<ellipse cx="150" cy="256" rx="102" ry="14" fill="#c8e8d9"/><path d="M70 168 Q18 138 26 84 Q66 96 88 132Z" fill="#7fd8c9" stroke="#2e8b7a" stroke-width="5" stroke-linejoin="round"/><path d="M230 168 Q282 138 274 84 Q234 96 212 132Z" fill="#7fd8c9" stroke="#2e8b7a" stroke-width="5" stroke-linejoin="round"/><path d="M104 116 L92 72 L132 98Z" fill="#ffd93c" stroke="#e0a81e" stroke-width="4" stroke-linejoin="round"/><path d="M196 116 L208 72 L168 98Z" fill="#ffd93c" stroke="#e0a81e" stroke-width="4" stroke-linejoin="round"/><ellipse cx="150" cy="192" rx="104" ry="68" fill="#8fe3b0" stroke="#2e8b7a" stroke-width="5"/><ellipse cx="150" cy="226" rx="52" ry="32" fill="#eaffd6"/><path d="M118 226 q32 14 64 0 M122 242 q28 12 56 0" fill="none" stroke="#7fc98f" stroke-width="4"/>${face(116,184,186,204)}<circle cx="138" cy="168" r="4" fill="#2e8b7a"/><circle cx="162" cy="168" r="4" fill="#2e8b7a"/>`},
+ axolotl:{name:"Axolotl",unlock:26000,sx:1.3,sy:.52,rise:.55,ease:"cubic-bezier(.2,2.4,.3,1)",label:"Original cartoon axolotl squishy character",svg:`<ellipse cx="150" cy="254" rx="98" ry="14" fill="#f3d9e8"/><g stroke="#e5487d" stroke-width="11" stroke-linecap="round" fill="none"><path d="M72 150 Q36 138 30 108"/><path d="M66 182 Q30 182 20 156"/><path d="M228 150 Q264 138 270 108"/><path d="M234 182 Q270 182 280 156"/></g><ellipse cx="150" cy="194" rx="104" ry="66" fill="#ffb3d9" stroke="#e5487d" stroke-width="5"/><ellipse cx="150" cy="222" rx="56" ry="32" fill="#ffe3f1"/>${face(116,184,188,206)}`},
+ mushroom:{name:"Mushroom",unlock:32000,sx:1.26,sy:.56,rise:.7,ease:"cubic-bezier(.25,1.8,.35,1)",label:"Original cartoon mushroom squishy character",svg:`<ellipse cx="150" cy="256" rx="92" ry="13" fill="#e8d9c8"/><path d="M96 196 L204 196 L192 252 Q150 264 108 252Z" fill="#fff3d6" stroke="#d9b98a" stroke-width="5" stroke-linejoin="round"/><path d="M44 198 Q40 104 150 96 Q260 104 256 198 Q200 176 150 190 Q100 176 44 198Z" fill="#e5484d" stroke="#b02a30" stroke-width="5" stroke-linejoin="round"/><circle cx="102" cy="138" r="17" fill="#fff"/><circle cx="196" cy="126" r="13" fill="#fff"/><circle cx="152" cy="158" r="10" fill="#fff"/>${face(122,178,222,236)}`},
+ whale:{name:"Whale",unlock:40000,sx:1.34,sy:.5,rise:.85,ease:"cubic-bezier(.25,1.4,.35,1)",label:"Original cartoon whale squishy character",svg:`<ellipse cx="150" cy="256" rx="104" ry="13" fill="#cfe4f3"/><path d="M222 150 Q268 118 272 84 Q238 92 224 118 Q210 92 188 86 Q196 128 222 150Z" fill="#4a90d9" stroke="#2e6da8" stroke-width="5" stroke-linejoin="round"/><ellipse cx="142" cy="196" rx="112" ry="62" fill="#6bb3e8" stroke="#2e6da8" stroke-width="5"/><path d="M52 222 Q142 262 232 218 Q220 252 142 254 Q64 252 52 222Z" fill="#eaf6ff"/><path d="M118 132 q-8-22 6-34 M142 130 q0-24 14-34 M166 132 q8-22 22-28" fill="none" stroke="#a0e7ff" stroke-width="8" stroke-linecap="round"/>${face(96,162,192,210)}`},
+ fox:{name:"Fox",unlock:50000,sx:1.3,sy:.52,rise:.42,ease:"cubic-bezier(.2,2.8,.3,1)",label:"Original cartoon fox squishy character",svg:`<ellipse cx="150" cy="254" rx="98" ry="14" fill="#f3d9b8"/><path d="M78 140 L62 66 L128 102Z" fill="#f08c2e" stroke="#c75b12" stroke-width="5" stroke-linejoin="round"/><path d="M222 140 L238 66 L172 102Z" fill="#f08c2e" stroke="#c75b12" stroke-width="5" stroke-linejoin="round"/><path d="M84 122 L76 88 L110 106Z" fill="#5a3a22"/><path d="M216 122 L224 88 L190 106Z" fill="#5a3a22"/><ellipse cx="150" cy="194" rx="106" ry="66" fill="#ffa04d" stroke="#c75b12" stroke-width="5"/><path d="M84 216 Q150 268 216 216 Q204 254 150 256 Q96 254 84 216Z" fill="#fff7e8"/>${face(116,184,188,206)}<ellipse cx="150" cy="222" rx="11" ry="8" fill="#33261a"/>`},
+ jellyfish:{name:"Jellyfish",unlock:65000,sx:1.24,sy:.58,rise:.65,ease:"cubic-bezier(.2,2,.4,1)",label:"Original cartoon jellyfish squishy character",svg:`<ellipse cx="150" cy="262" rx="92" ry="12" fill="#d9e8f3"/><g fill="none" stroke="#ff8fc7" stroke-width="11" stroke-linecap="round"><path d="M84 210 q-10 26 4 44"/><path d="M122 218 q-8 24 4 40"/><path d="M160 218 q8 24-2 40"/><path d="M198 210 q12 24 2 44"/></g><path d="M52 212 Q44 104 150 98 Q256 104 248 212 Q214 192 182 208 Q150 192 118 208 Q86 192 52 212Z" fill="#ffb3e2" stroke="#e548a8" stroke-width="5" stroke-linejoin="round"/><circle cx="104" cy="146" r="12" fill="#ffd9f1"/><circle cx="198" cy="134" r="9" fill="#ffd9f1"/>${face(118,182,176,194)}`},
+ robot:{name:"Robot",unlock:85000,sx:1.2,sy:.6,rise:.38,ease:"cubic-bezier(.2,2.6,.3,1)",label:"Original cartoon robot squishy character",svg:`<ellipse cx="150" cy="256" rx="94" ry="13" fill="#d8e2ea"/><path d="M150 96 V62" stroke="#7a8a99" stroke-width="8" stroke-linecap="round"/><circle cx="150" cy="52" r="14" fill="#e5484d" stroke="#b02a30" stroke-width="4"/><rect x="34" y="158" width="24" height="52" rx="12" fill="#a0b8c8" stroke="#5a7182" stroke-width="4"/><rect x="242" y="158" width="24" height="52" rx="12" fill="#a0b8c8" stroke="#5a7182" stroke-width="4"/><rect x="58" y="96" width="184" height="156" rx="42" fill="#cfe0ea" stroke="#5a7182" stroke-width="5"/><rect x="86" y="140" width="128" height="66" rx="30" fill="#26334d"/><circle cx="122" cy="168" r="13" fill="#7fe8ff"/><circle cx="178" cy="168" r="13" fill="#7fe8ff"/><path d="M128 192 h44" stroke="#7fe8ff" stroke-width="7" stroke-linecap="round"/><circle cx="102" cy="228" r="8" fill="#e5484d"/><circle cx="150" cy="228" r="8" fill="#ffd93c"/><circle cx="198" cy="228" r="8" fill="#8fe388"/>`},
+ moonmoth:{name:"Moon Moth",unlock:110000,sx:1.28,sy:.54,rise:.5,ease:"cubic-bezier(.2,2.7,.3,1)",label:"Original cartoon moon moth squishy character",svg:`<ellipse cx="150" cy="256" rx="98" ry="13" fill="#e2d9f3"/><ellipse cx="76" cy="166" rx="52" ry="76" fill="#c9b8f3" stroke="#7a5fb5" stroke-width="5" transform="rotate(24 76 166)"/><ellipse cx="224" cy="166" rx="52" ry="76" fill="#c9b8f3" stroke="#7a5fb5" stroke-width="5" transform="rotate(-24 224 166)"/><circle cx="72" cy="150" r="15" fill="#ffe9a8"/><circle cx="228" cy="150" r="15" fill="#ffe9a8"/><ellipse cx="150" cy="196" rx="62" ry="66" fill="#f3ead9" stroke="#b59a6e" stroke-width="5"/><path d="M126 140 q-16-30-40-38 M174 140 q16-30 40-38" fill="none" stroke="#7a5fb5" stroke-width="7" stroke-linecap="round"/><path d="M168 108 a26 26 0 1 0 14 40 a32 32 0 1 1-14-40Z" fill="#ffd93c"/>${face(126,174,198,216)}`}
 
 };
-const RANKS=[[0,"Squish Rookie"],[50,"Squish Squeezer"],[120,"Squish Fan"],[250,"Squish Pro"],[400,"Squish Star"],[600,"Squish Champion"],[900,"Squish Hero"],[1300,"Squish Legend"],[1900,"Squish Master"],[2800,"Squish Grand Master"],[3600,"Squish Titan"],[4600,"Squish Wizard"],[5800,"Squish Royalty"],[7200,"Squish Monarch"],[9000,"Squish Mythic"],[11500,"Squish Celestial"],[15000,"Squish Cosmic"],[20000,"Squish Eternal"]];
+const RANKS=[[0,"Squish Rookie"],[50,"Squish Squeezer"],[120,"Squish Fan"],[250,"Squish Pro"],[400,"Squish Star"],[600,"Squish Champion"],[900,"Squish Hero"],[1300,"Squish Legend"],[1900,"Squish Master"],[2800,"Squish Grand Master"],[3600,"Squish Titan"],[4600,"Squish Wizard"],[5800,"Squish Royalty"],[7200,"Squish Monarch"],[9000,"Squish Mythic"],[11500,"Squish Celestial"],[15000,"Squish Cosmic"],[20000,"Squish Eternal"],[28000,"Squish Astral"],[42000,"Squish Infinite"]];
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem("squishlab2-"+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("squishlab2-"+k,JSON.stringify(v))}catch(e){}}};
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -40,14 +47,22 @@ let dayStreak=store.get("daystreak",{last:"",n:0});
    New characters also unlock at their total-squish threshold, so
    returning players keep everything (squishlab2- keys unchanged). */
 const ENEMIES=[
- {name:"Grumblet",hp:750,char:"bunny",bg:"meadow",color:"#8a9a5b",dark:"#5c6b3c",horn:"#e8d28a"},
- {name:"Sourpuss",hp:1800,char:"cat",bg:"sunset",color:"#c97b4a",dark:"#8a4a24",horn:"#ffe0b8"},
- {name:"Bitter Bean",hp:3500,char:"avocado",bg:"candy",color:"#7a5c3e",dark:"#4e3822",horn:"#cdeea6"},
- {name:"Crumb King",hp:6500,char:"donut",bg:"ocean",color:"#b08a5a",dark:"#7a5a34",horn:"#ff8fc7"},
- {name:"Frostbite",hp:11000,char:"penguin",bg:"snow",color:"#6b8cae",dark:"#3d5a78",horn:"#dff2ff"},
- {name:"Inkblot",hp:18000,char:"octopus",bg:"night",color:"#5b4a8a",dark:"#382a5c",horn:"#b388e8"},
- {name:"Gloomhorn",hp:30000,char:"unicorn",bg:"rainbow",color:"#8a5a7a",dark:"#5c3850",horn:"#ffd93c"},
- {name:"Embermaw",hp:50000,char:"dragon",bg:"galaxy",color:"#a63d2e",dark:"#6e2418",horn:"#ffb26b"}
+ {act:1,name:"Grumblet",hp:750,char:"bunny",bg:"meadow",color:"#8a9a5b",dark:"#5c6b3c",horn:"#e8d28a"},
+ {act:1,name:"Sourpuss",hp:1800,char:"cat",bg:"sunset",color:"#c97b4a",dark:"#8a4a24",horn:"#ffe0b8"},
+ {act:1,name:"Bitter Bean",hp:3500,char:"avocado",bg:"candy",color:"#7a5c3e",dark:"#4e3822",horn:"#cdeea6"},
+ {act:1,name:"Crumb King",hp:6500,char:"donut",bg:"ocean",color:"#b08a5a",dark:"#7a5a34",horn:"#ff8fc7"},
+ {act:1,name:"Frostbite",hp:11000,char:"penguin",bg:"snow",color:"#6b8cae",dark:"#3d5a78",horn:"#dff2ff"},
+ {act:1,name:"Inkblot",hp:18000,char:"octopus",bg:"night",color:"#5b4a8a",dark:"#382a5c",horn:"#b388e8"},
+ {act:1,name:"Gloomhorn",hp:30000,char:"unicorn",bg:"rainbow",color:"#8a5a7a",dark:"#5c3850",horn:"#ffd93c"},
+ {act:1,name:"Embermaw",hp:50000,char:"dragon",bg:"galaxy",color:"#a63d2e",dark:"#6e2418",horn:"#ffb26b"},
+ {act:2,name:"Brambleback",hp:65000,char:"axolotl",bg:"forest",color:"#4e7d3a",dark:"#2e4d22",horn:"#ffb3d9"},
+ {act:2,name:"Capcrusher",hp:85000,char:"mushroom",bg:null,color:"#a63d4e",dark:"#6e2434",horn:"#fff3d6"},
+ {act:2,name:"Tide Tyrant",hp:110000,char:"whale",bg:"coral",color:"#2e6da8",dark:"#1a4266",horn:"#a0e7ff"},
+ {act:2,name:"Vexfire",hp:145000,char:"fox",bg:null,color:"#c75b12",dark:"#7a3808",horn:"#ffd9a8"},
+ {act:2,name:"Stingstorm",hp:190000,char:"jellyfish",bg:null,color:"#8a4fb5",dark:"#552e73",horn:"#ffb3e2"},
+ {act:2,name:"Rustjaw",hp:250000,char:"robot",bg:null,color:"#7a6a5a",dark:"#4a3e32",horn:"#cfe0ea"},
+ {act:2,name:"Gloomspire",hp:340000,char:null,bg:"aurora",color:"#3a4a7d",dark:"#222e4d",horn:"#8fe8c9"},
+ {act:2,name:"Voidmaw",hp:500000,char:"moonmoth",bg:"crystal",color:"#2a1a4d",dark:"#150a2e",horn:"#c9b8f3"}
 ];
 const BACKGROUNDS=[
  {id:"cream",name:"Cream Dream",unlock:null},
@@ -58,17 +73,506 @@ const BACKGROUNDS=[
  {id:"snow",name:"Snow Day",unlock:"Frostbite"},
  {id:"night",name:"Starry Night",unlock:"Inkblot"},
  {id:"rainbow",name:"Rainbow",unlock:"Gloomhorn"},
- {id:"galaxy",name:"Galaxy",unlock:"Embermaw"}
+ {id:"galaxy",name:"Galaxy",unlock:"Embermaw"},
+ {id:"forest",name:"Enchanted Forest",unlock:"Brambleback"},
+ {id:"coral",name:"Coral Reef",unlock:"Tide Tyrant"},
+ {id:"aurora",name:"Aurora Sky",unlock:"Gloomspire"},
+ {id:"crystal",name:"Crystal Cave",unlock:"Voidmaw"},
+ {id:"bubblegum",name:"Bubblegum Pop",unlock:"Shop"},
+ {id:"mintchip",name:"Mint Chip",unlock:"Shop"},
+ {id:"lava",name:"Lava Lamp",unlock:"Shop"},
+ {id:"royal",name:"Royal Velvet",unlock:"Shop"}
 ];
 let enemyState=store.get("enemy",{defeated:[],damage:0,bg:"cream"});
 if(!Array.isArray(enemyState.defeated))enemyState={defeated:[],damage:0,bg:"cream"};
-const enemyUnlocked=new Set(ENEMIES.filter((e,i)=>enemyState.defeated.includes(i)).map(e=>e.char));
-function isUnlocked(key){return total>=CHARS[key].unlock||enemyUnlocked.has(key)}
+enemyState.defeated=[...new Set(enemyState.defeated.filter(i=>Number.isInteger(i)&&i>=0&&i<ENEMIES.length))];
+if(typeof enemyState.bg!=="string")enemyState.bg="cream";
+if(!enemyState.damageByIdx||typeof enemyState.damageByIdx!=="object"||Array.isArray(enemyState.damageByIdx)){
+ /* v12 -> v13 migration: the old single damage number belonged to the
+    first undefeated enemy. Nothing is reset. */
+ enemyState.damageByIdx={};
+ const cur=ENEMIES.findIndex((e,j)=>!enemyState.defeated.includes(j));
+ if(cur>=0&&enemyState.damage>0)enemyState.damageByIdx[cur]=enemyState.damage;
+}
+function saveEnemy(){
+ const cur=ENEMIES.findIndex((e,j)=>!enemyState.defeated.includes(j));
+ enemyState.damage=cur>=0?(enemyState.damageByIdx[cur]||0):0; /* v12 rollback compat */
+ store.set("enemy",enemyState);
+}
+const enemyUnlocked=new Set(ENEMIES.filter((e,i)=>enemyState.defeated.includes(i)&&e.char).map(e=>e.char));
+
+/* ===== v13: Act 2, Squish Coins, Star Gems, shop, license redeem =====
+   COMPAT: every v12 squishlab2- key keeps its meaning. New state uses
+   NEW keys only (coins, gems, shop, act). enemyState.defeated keeps
+   v12 indices 0-7 for Act 1; Act 2 appends 8-15. Old single-number
+   enemyState.damage migrates into damageByIdx for the enemy the
+   returning player was fighting, and `damage` stays synced to the
+   first undefeated enemy so a rollback to v12 loses nothing.
+   Money rules (research-ingame-currency.md + parent directive):
+   Coins are EARN-ONLY, never sold. Star Gems are parent-gated,
+   plain-dollar packs, cosmetics only, never pay-to-win, no loot
+   boxes / random rewards. Every gem item is a named item. */
+const SHOP_PRODUCTS={
+ /* COORDINATOR: patch gumroadUrl + productId for each pack after the
+    Gumroad products exist. TODO_URL / TODO_PRODUCT_ID = not live yet;
+    the shop shows "coming soon" and redeem skips unconfigured packs. */
+ allUnlock:{label:"All-Unlock Pack",priceUsd:5,gems:0,allUnlock:true,
+  blurb:"Every character and background, unlocked forever on this device.",
+  gumroadUrl:"TODO_URL",productId:"IZ5OkSuDjuSQenQ7iyDSXg=="},
+ familyBundle:{label:"Family Bundle",priceUsd:9,gems:300,allUnlock:true,
+  blurb:"All-Unlock Pack + 300 Star Gems for skins and premium looks.",
+  gumroadUrl:"TODO_URL",productId:"t8V8Z5-jm21LXkGe1ozG5g=="},
+ gems100:{label:"100 Star Gems",priceUsd:2.99,gems:100,
+  blurb:"100 Star Gems for premium characters, skins and backgrounds.",
+  gumroadUrl:"TODO_URL",productId:"njbTchHysmDyEjbNa-dUIQ=="},
+ gems300:{label:"300 Star Gems",priceUsd:6.99,gems:300,
+  blurb:"300 Star Gems — enough for a premium character plus skins.",
+  gumroadUrl:"TODO_URL",productId:"dRnStBFDqhJrTJy4q-0X3Q=="},
+ gems800:{label:"800 Star Gems",priceUsd:14.99,gems:800,
+  blurb:"800 Star Gems — the whole premium shelf, with gems to spare.",
+  gumroadUrl:"TODO_URL",productId:"BdvML9Lo9siiB4pyZY8eUw=="}
+};
+/* Premium characters: same squish physics, special looks. Cosmetic
+   only — same points, same damage as every other character. */
+CHARS.crystal={...CHARS.dumpling,name:"Crystal Dumpling",unlock:Infinity,premium:60,
+ filter:"hue-rotate(150deg) saturate(1.8) brightness(1.12)",accessory:"💎",
+ label:"Original crystal dumpling squishy character, premium look"};
+CHARS.nebula={...CHARS.octopus,name:"Nebula Octopus",unlock:Infinity,premium:90,
+ filter:"hue-rotate(40deg) saturate(2) brightness(.92)",accessory:"🌌",
+ label:"Original nebula octopus squishy character, premium look"};
+CHARS.goldendragon={...CHARS.dragon,name:"Golden Dragon",unlock:Infinity,premium:120,
+ filter:"sepia(.9) saturate(2.4) hue-rotate(-12deg) brightness(1.08)",accessory:"👑",
+ label:"Original golden dragon squishy character, premium look"};
+const SKINS=[
+ {id:"skin-golden-dumpling",name:"Golden Dumpling skin",char:"dumpling",currency:"coins",price:600,filter:"sepia(.85) saturate(2.2) hue-rotate(-10deg)",accessory:"✨"},
+ {id:"skin-berry-butter",name:"Berry Butter skin",char:"butter",currency:"coins",price:400,filter:"hue-rotate(300deg) saturate(1.5)",accessory:"🍓"},
+ {id:"skin-lava-cheese",name:"Lava Cheese skin",char:"cheese",currency:"coins",price:500,filter:"hue-rotate(-28deg) saturate(2)",accessory:"🌋"},
+ {id:"skin-mint-frog",name:"Mint Frog skin",char:"frog",currency:"coins",price:450,filter:"hue-rotate(70deg) saturate(1.4)",accessory:"🍃"},
+ {id:"skin-sunset-peach",name:"Sunset Peach skin",char:"peach",currency:"coins",price:700,filter:"hue-rotate(-32deg) saturate(1.9)",accessory:"🌅"},
+ {id:"skin-midnight-panda",name:"Midnight Panda skin",char:"panda",currency:"coins",price:800,filter:"invert(.82) hue-rotate(190deg)",accessory:"🌙"},
+ {id:"skin-bubblegum-cat",name:"Bubblegum Cat skin",char:"cat",currency:"coins",price:900,filter:"hue-rotate(310deg) saturate(1.8)",accessory:"🫧"},
+ {id:"skin-frost-penguin",name:"Frost Penguin skin",char:"penguin",currency:"coins",price:1000,filter:"hue-rotate(150deg) saturate(1.7) brightness(1.1)",accessory:"❄️"},
+ {id:"skin-rainbow-unicorn",name:"Rainbow Unicorn skin",char:"unicorn",currency:"gems",price:40,filter:"hue-rotate(120deg) saturate(2.2)",accessory:"🌈"},
+ {id:"skin-galaxy-dragon",name:"Galaxy Dragon skin",char:"dragon",currency:"gems",price:60,filter:"hue-rotate(210deg) saturate(2) brightness(.95)",accessory:"🪐"},
+ {id:"skin-party-hat",name:"Party Hat (any squishy)",char:null,currency:"coins",price:300,filter:"",accessory:"🥳"},
+ {id:"skin-cool-shades",name:"Cool Shades (any squishy)",char:null,currency:"coins",price:350,filter:"saturate(1.25)",accessory:"🕶️"},
+ {id:"skin-flower-crown",name:"Flower Crown (any squishy)",char:null,currency:"gems",price:25,filter:"saturate(1.35) brightness(1.05)",accessory:"🌸"},
+ {id:"skin-rocket-boost",name:"Rocket Boost (any squishy)",char:null,currency:"gems",price:35,filter:"hue-rotate(18deg) saturate(1.6)",accessory:"🚀"}
+];
+const SHOP_BACKGROUNDS=[
+ {id:"bubblegum",name:"Bubblegum Pop background",currency:"coins",price:800},
+ {id:"mintchip",name:"Mint Chip background",currency:"coins",price:1000},
+ {id:"lava",name:"Lava Lamp background",currency:"gems",price:45},
+ {id:"royal",name:"Royal Velvet background",currency:"gems",price:70}
+];
+const SHOP_ITEMS=[
+ ...Object.entries(CHARS).filter(([,c])=>c.premium).map(([key,c])=>(
+  {id:"char:"+key,kind:"characters",name:c.name+" character",char:key,currency:"gems",price:c.premium})),
+ ...SKINS.map(s=>({id:s.id,kind:"skins",name:s.name,char:s.char,currency:s.currency,price:s.price})),
+ ...SHOP_BACKGROUNDS.map(b=>({id:"bg:"+b.id,kind:"backgrounds",name:b.name,bg:b.id,currency:b.currency,price:b.price}))
+];
+/* --- wallet + shop state (new keys; absent = fresh, never resets old) --- */
+let coins=store.get("coins",null);
+if(coins===null){ /* returning-player welcome grant, once */
+ coins=total>0?Math.min(1000,Math.max(100,total)):0;
+ store.set("coins",coins);
+ if(total>0)setTimeout(()=>celebrate(`Welcome back! ${coins} Squish Coins added — spend them in the shop 🪙`),600);
+}
+let gems=store.get("gems",0);
+let shopState=store.get("shop",{owned:[],equippedSkin:null,entitlements:[],redeemed:[]});
+if(!Array.isArray(shopState.owned))shopState={owned:[],equippedSkin:null,entitlements:[],redeemed:[]};
+let selectedAct=store.get("act",1)===2?2:1;
+if(selectedAct===2&&!act2Unlocked())selectedAct=1;
+function saveWallet(){store.set("coins",coins);store.set("gems",gems);store.set("shop",shopState)}
+function hasAllUnlock(){return shopState.entitlements.includes("allUnlock")||shopState.entitlements.includes("familyBundle")}
+function ownsItem(id){
+ if(shopState.owned.includes(id))return true;
+ if(hasAllUnlock()&&(id.startsWith("char:")||id.startsWith("bg:")))return true;
+ return false;
+}
+/* --- aggregate-only funnel analytics (no names, no keys, no ids) --- */
+function track(event,data){
+ try{
+  if(typeof window!=="undefined"&&typeof window.va==="function")
+   window.va("event",{name:event,data:data||{}});
+  if(typeof window!=="undefined"&&Array.isArray(window.dataLayer))
+   window.dataLayer.push({event:"squishlab_"+event,...(data||{})});
+ }catch(e){}
+}
+function earnCoins(n,why){
+ if(!(n>0))return;coins+=n;saveWallet();
+ if(why&&why!=="squish")track("coin_earn",{why,amount:n});
+ if($("coins"))$("coins").textContent=coins.toLocaleString();
+}
+function spend(currency,amount){
+ if(currency==="coins"){if(coins<amount)return false;coins-=amount}
+ else{if(gems<amount)return false;gems-=amount}
+ saveWallet();return true;
+}
+/* --- deterministic rotation: same featured shelf for everyone --- */
+function seedHash(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function seededShuffle(arr,seedStr){
+ const a=[...arr];let s=seedHash(seedStr);
+ const rnd=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296};
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+ return a;
+}
+function rotationFor(date){
+ const d=date||new Date();
+ const day=d.toISOString().slice(0,10);
+ const epochDay=Math.floor(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate())/864e5);
+ const week="W"+Math.floor(epochDay/7);
+ const daily=seededShuffle(SHOP_ITEMS,"daily-"+day).slice(0,4);
+ const weekly=seededShuffle(SHOP_ITEMS.filter(i=>!daily.includes(i)),"weekly-"+week).slice(0,3);
+ const featured=[...daily.map(i=>({...i,rotation:"daily",price:Math.max(1,Math.round(i.price*.8))})),
+                 ...weekly.map(i=>({...i,rotation:"weekly",price:Math.max(1,Math.round(i.price*.9))}))];
+ const nextMidnight=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()+1));
+ return{day,week,featured,nextMidnight:nextMidnight.toISOString()};
+}
+function featuredPrice(item){
+ const f=rotationFor().featured.find(x=>x.id===item.id);
+ return f?{price:f.price,rotation:f.rotation}:null;
+}
+/* --- buying / equipping (cosmetics only) --- */
+function buyItem(id){
+ const base=SHOP_ITEMS.find(i=>i.id===id);if(!base)return{ok:false,error:"Unknown item"};
+ if(ownsItem(id))return{ok:false,error:"Already owned"};
+ const deal=featuredPrice(base),price=deal?deal.price:base.price;
+ if(!spend(base.currency,price))
+  return{ok:false,error:base.currency==="coins"
+   ?`Not enough Squish Coins yet — squish, beat enemies and finish the quiz to earn more.`
+   :`Not enough Star Gems — a grown-up can get a gem pack in the Gems tab.`};
+ shopState.owned.push(id);saveWallet();
+ track(base.currency==="coins"?"coin_spend":"gem_spend",{item:id,kind:base.kind,price});
+ if(base.kind==="skins")equipSkin(id);
+ if(base.kind==="backgrounds"){enemyState.bg=base.bg;saveEnemy();applyBackground();renderBackgrounds()}
+ if(base.kind==="characters"&&isUnlocked(base.char))setChar(base.char);
+ render();renderShop();refreshPicker();
+ celebrate(`Unlocked: ${base.name}! 🎉`);
+ return{ok:true,price,currency:base.currency};
+}
+function equipSkin(id){
+ shopState.equippedSkin=id;saveWallet();
+ const skin=SKINS.find(s=>s.id===id);
+ if(skin&&skin.char&&isUnlocked(skin.char))setChar(skin.char);else applySkin();
+ renderShop();
+}
+function applySkin(){
+ const svg=$("squishy"),acc=$("skinaccessory");if(!svg)return;
+ const c=CHARS[current];
+ const skin=SKINS.find(s=>s.id===shopState.equippedSkin&&(!s.char||s.char===current));
+ const filter=(c&&c.filter)||(skin&&skin.filter)||"";
+ svg.style.filter=filter;
+ if(acc)acc.textContent=(c&&c.accessory)||(skin&&skin.accessory)||"";
+}
+/* --- Act 2 gate: beat Embermaw OR 5,000 squishes (peek-friendly) --- */
+const ACT2_SQUISH_GATE=5000;
+function act2Unlocked(){return enemyState.defeated.includes(7)||total>=ACT2_SQUISH_GATE}
+function actEnemies(act){return ENEMIES.map((e,i)=>({...e,idx:i})).filter(e=>e.act===act)}
+function renderActBar(){
+ const bar=$("actbar");if(!bar)return;
+ const a1=actEnemies(1).filter(e=>enemyState.defeated.includes(e.idx)).length;
+ const a2=actEnemies(2).filter(e=>enemyState.defeated.includes(e.idx)).length;
+ const unlocked=act2Unlocked();
+ bar.innerHTML="";
+ const mk=(act,label,sub)=>{
+  const b=document.createElement("button");b.type="button";
+  b.className="actbtn"+(selectedAct===act?" active":"")+((act===2&&!unlocked)?" locked":"");
+  b.innerHTML=`${label}<small>${sub}</small>`;
+  b.setAttribute("aria-pressed",String(selectedAct===act));
+  b.addEventListener("click",()=>selectAct(act));
+  bar.append(b);
+ };
+ mk(1,"⚔️ Act 1",`${a1}/8 defeated`);
+ mk(2,unlocked?"🌌 Act 2":"🔒 Act 2 preview",
+    unlocked?`${a2}/8 defeated · HP 65k–500k`
+            :`beat Embermaw or ${ACT2_SQUISH_GATE.toLocaleString()} squishes (${total.toLocaleString()}/${ACT2_SQUISH_GATE.toLocaleString()})`);
+}
+function selectAct(act){
+ if(act===2&&!act2Unlocked()){
+  track("act2_preview",{total});
+  const names=actEnemies(2).map(e=>`${e.name} (${e.hp.toLocaleString()} HP)`).join(", ");
+  const msg=`🌌 Act 2 preview: ${names}. Beat Embermaw or reach ${ACT2_SQUISH_GATE.toLocaleString()} squishes to enter — new characters and backgrounds inside!`;
+  if($("unlockmsg"))$("unlockmsg").textContent=msg;
+  celebrate("Act 2 is waiting — beat Embermaw or hit 5,000 squishes! 🌌");
+  return false;
+ }
+ selectedAct=act;store.set("act",act);
+ if(act===2)track("act2_enter",{total});
+ renderActBar();renderEnemy();
+ return true;
+}
+/* --- parent gate: press-and-hold + grown-up math, 10-minute session --- */
+let parentGateUntil=0;
+try{parentGateUntil=Number(sessionStorage.getItem("squishlab2-parentgate")||0)}catch(e){}
+const parentGateOpen=()=>Date.now()<parentGateUntil;
+let gateAnswer=null,gateHoldTimer=null;
+function openParentGate(onPass){
+ track("parent_gate_open",{});
+ const sheet=$("parentsheet");if(!sheet)return;
+ const a=6+Math.floor(Math.random()*7),b=6+Math.floor(Math.random()*7);
+ gateAnswer=a*b;
+ $("gatequestion").textContent=`Grown-ups only: what is ${a} × ${b}?`;
+ $("gateanswer").value="";$("gatemsg").textContent="";
+ const hold=$("gatehold");if(hold){hold.disabled=false;hold.textContent="Press and hold (grown-ups)"}
+ sheet.hidden=false;requestAnimationFrame(()=>sheet.classList.add("show"));
+ sheet._onPass=onPass||null;
+}
+function closeParentGate(){
+ const sheet=$("parentsheet");if(!sheet)return;
+ sheet.classList.remove("show");sheet.hidden=true;
+}
+function passParentGate(){
+ parentGateUntil=Date.now()+10*60*1000;
+ try{sessionStorage.setItem("squishlab2-parentgate",String(parentGateUntil))}catch(e){}
+ track("parent_gate_pass",{});
+ const cb=$("parentsheet")&&$("parentsheet")._onPass;
+ closeParentGate();renderShop();
+ if(cb)cb();
+}
+/* --- Gumroad license verify / redeem / restore --- */
+async function verifyLicense(productKey,licenseKey,fetchFn){
+ const product=SHOP_PRODUCTS[productKey];
+ if(!product||!product.productId||product.productId==="TODO_PRODUCT_ID")
+  return{ok:false,error:"not-configured"};
+ const doFetch=fetchFn||fetch;
+ const body=new URLSearchParams({product_id:product.productId,
+  license_key:String(licenseKey||"").trim(),increment_uses_count:"false"});
+ let res,data;
+ try{
+  res=await doFetch("https://api.gumroad.com/v2/licenses/verify",
+   {method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()});
+  data=await res.json().catch(()=>({}));
+ }catch(e){return{ok:false,error:"network"}}
+ if(!data||data.success!==true)return{ok:false,error:"invalid"};
+ const purchase=data.purchase||{};
+ if(purchase.refunded||purchase.disputed||purchase.chargebacked)
+  return{ok:false,error:"refunded"};
+ return{ok:true,uses:data.uses,purchase};
+}
+function grantProduct(productKey,licenseKey){
+ const product=SHOP_PRODUCTS[productKey];if(!product)return{ok:false};
+ const key=String(licenseKey||"").trim();
+ const already=shopState.redeemed.some(r=>r.product===productKey&&r.key===key);
+ if(!already){
+  shopState.redeemed.push({product:productKey,key,at:new Date().toISOString()});
+  if(product.gems)gems+=product.gems;
+ }
+ if(!shopState.entitlements.includes(productKey))shopState.entitlements.push(productKey);
+ saveWallet();
+ return{ok:true,already,gemsGranted:already?0:(product.gems||0)};
+}
+async function redeemLicense(licenseKey,fetchFn){
+ const key=String(licenseKey||"").trim();
+ if(key.length<8)return{ok:false,error:"Enter the license key from the Gumroad email."};
+ const configured=Object.keys(SHOP_PRODUCTS)
+  .filter(k=>SHOP_PRODUCTS[k].productId&&SHOP_PRODUCTS[k].productId!=="TODO_PRODUCT_ID");
+ if(!configured.length)
+  return{ok:false,error:"Packs are not live yet — redeem opens when the shop launches."};
+ let sawRefunded=false;
+ for(const productKey of configured){
+  const v=await verifyLicense(productKey,key,fetchFn);
+  if(v.ok){
+   const g=grantProduct(productKey,key);
+   track("redeem_success",{product:productKey,already:g.already});
+   render();renderShop();refreshPicker();renderBackgrounds();
+   return{ok:true,product:productKey,...g};
+  }
+  if(v.error==="refunded")sawRefunded=true;
+ }
+ track("redeem_fail",{refunded:sawRefunded});
+ return{ok:false,error:sawRefunded
+  ?"That purchase was refunded or disputed, so the key no longer unlocks. Grown-ups: contact us via Gumroad if that looks wrong."
+  :"That key didn't match a Squish Lab pack. Check for extra spaces and try again."};
+}
+/* --- shop UI --- */
+let shopTab="characters",shopTimer=null;
+function itemPreview(item){
+ if(item.kind==="backgrounds")return`<span class="shopswatch bgsw-${item.bg}" aria-hidden="true"></span>`;
+ const charKey=item.char||"dumpling",c=CHARS[charKey];
+ const skin=SKINS.find(s=>s.id===item.id);
+ const filter=(c&&c.filter)||(skin&&skin.filter)||"";
+ const acc=(c&&c.accessory)||(skin&&skin.accessory)||"";
+ return`<span class="shopart" aria-hidden="true"><svg viewBox="0 0 300 300" style="filter:${filter}">${c.svg}</svg>${acc?`<span class="shopacc">${acc}</span>`:""}</span>`;
+}
+function priceLabel(item,price){
+ return item.currency==="coins"?`🪙 ${price.toLocaleString()} coins`:`💎 ${price.toLocaleString()} Star Gems`;
+}
+function shopCard(item){
+ const deal=featuredPrice(item),price=deal?deal.price:item.price;
+ const owned=ownsItem(item.id);
+ const afford=item.currency==="coins"?coins>=price:gems>=price;
+ const equipped=item.kind==="skins"&&shopState.equippedSkin===item.id;
+ const card=document.createElement("div");card.className="shopcard";
+ card.innerHTML=`${itemPreview(item)}
+  <p class="shopname">${item.name}</p>
+  ${deal?`<p class="shopdeal">${deal.rotation==="daily"?"⭐ Daily deal":"📅 Weekly deal"} · was ${priceLabel(item,item.price)}</p>`:""}
+  <p class="shopprice">${owned?"Owned ✓":priceLabel(item,price)}</p>`;
+ const btn=document.createElement("button");btn.type="button";btn.className="shopbuy";
+ if(owned&&item.kind==="skins"){btn.textContent=equipped?"Equipped ✓":"Equip";btn.disabled=equipped;
+  btn.addEventListener("click",()=>equipSkin(item.id))}
+ else if(owned&&item.kind==="backgrounds"){btn.textContent=enemyState.bg===item.bg?"In use ✓":"Use background";
+  btn.disabled=enemyState.bg===item.bg;
+  btn.addEventListener("click",()=>{enemyState.bg=item.bg;saveEnemy();applyBackground();renderBackgrounds();renderShop()})}
+ else if(owned){btn.textContent="Play as this";btn.addEventListener("click",()=>{if(isUnlocked(item.char)){setChar(item.char);closeShop()}})}
+ else{btn.textContent=afford?`Buy for ${priceLabel(item,price)}`:`Need ${priceLabel(item,price)}`;
+  btn.classList.toggle("cantafford",!afford);
+  btn.addEventListener("click",()=>{
+   const r=buyItem(item.id);
+   if(!r.ok&&$("shopmsg"))$("shopmsg").textContent=r.error;
+   else if($("shopmsg"))$("shopmsg").textContent=`${item.name} unlocked! 🎉`;
+  })}
+ card.append(btn);return card;
+}
+function renderShop(){
+ const grid=$("shopgrid");if(!grid)return;
+ if($("shopcoins"))$("shopcoins").textContent=coins.toLocaleString();
+ if($("shopgems"))$("shopgems").textContent=gems.toLocaleString();
+ document.querySelectorAll(".shoptab").forEach(t=>{
+  t.classList.toggle("active",t.dataset.tab===shopTab);
+  t.setAttribute("aria-selected",String(t.dataset.tab===shopTab));
+ });
+ grid.innerHTML="";
+ if(shopTab==="gems"){renderGemsTab(grid);return}
+ const rot=rotationFor();
+ const head=document.createElement("div");head.className="shoprot";
+ head.innerHTML=`<p>⭐ <strong>Rotating shelf</strong> — daily &amp; weekly deals, same for everyone. New daily shelf in <strong id="shopcountdown">…</strong>. Everything else stays in the shop below — no pressure, no disappearing items.</p>`;
+ grid.append(head);
+ const feat=document.createElement("div");feat.className="shoprow";
+ rot.featured.filter(i=>i.kind===shopTab).forEach(i=>{
+  const base=SHOP_ITEMS.find(x=>x.id===i.id);if(base)feat.append(shopCard(base))});
+ if(feat.children.length)grid.append(feat);
+ else{const p=document.createElement("p");p.className="shopnone";
+  p.textContent="No rotating deal in this tab today — the full shelf is below.";grid.append(p)}
+ const all=document.createElement("div");all.className="shoprow";
+ SHOP_ITEMS.filter(i=>i.kind===shopTab).forEach(i=>all.append(shopCard(i)));
+ grid.append(all);
+ tickShopCountdown();
+}
+function tickShopCountdown(){
+ const el=$("shopcountdown");if(!el)return;
+ const ms=new Date(rotationFor().nextMidnight)-Date.now();
+ const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4),s=Math.floor(ms%6e4/1e3);
+ el.textContent=`${h}h ${String(m).padStart(2,"0")}m ${String(s).padStart(2,"0")}s`;
+}
+function renderGemsTab(grid){
+ const intro=document.createElement("div");intro.className="shoprot";
+ intro.innerHTML=`<p>💎 <strong>Star Gems are for grown-ups to buy.</strong> Plain dollars, one-time packs, no subscription, no loot boxes, no random rewards — gems only buy named cosmetic looks. They never make you stronger or change leaderboard scores. Squish Coins are always free to earn by playing.</p>`;
+ grid.append(intro);
+ const row=document.createElement("div");row.className="shoprow";
+ Object.entries(SHOP_PRODUCTS).forEach(([key,p])=>{
+  const card=document.createElement("div");card.className="shopcard packcard";
+  const live=p.gumroadUrl&&p.gumroadUrl!=="TODO_URL";
+  card.innerHTML=`<span class="shopart packart" aria-hidden="true">${p.allUnlock?"🏆":"💎"}</span>
+   <p class="shopname">${p.label}</p><p class="shopblurb">${p.blurb}</p>
+   <p class="shopprice">$${p.priceUsd.toFixed(2)}${p.gems?` · ${p.gems} Star Gems`:""} · one-time</p>`;
+  const btn=document.createElement("button");btn.type="button";btn.className="shopbuy";
+  if(!live){btn.textContent="Coming soon";btn.disabled=true}
+  else if(!parentGateOpen()){btn.textContent="🔒 For grown-ups — unlock buying";
+   btn.addEventListener("click",()=>openParentGate(()=>renderShop()))}
+  else{btn.textContent=`Buy on Gumroad — $${p.priceUsd.toFixed(2)}`;
+   btn.addEventListener("click",()=>{
+    track("pack_click",{product:key,priceUsd:p.priceUsd});
+    window.open(p.gumroadUrl,"_blank","noopener");
+   })}
+  card.append(btn);row.append(card);
+ });
+ grid.append(row);
+ const redeem=document.createElement("div");redeem.className="redeembox";
+ redeem.innerHTML=`<h3>Redeem / restore a purchase</h3>
+  <p>Grown-ups: paste the license key from the Gumroad email. Re-entering the same key restores your unlocks on a new device — no account needed. The key stays in this browser.</p>`;
+ const form=document.createElement("form");form.className="redeemform";
+ form.innerHTML=`<label class="sr-only" for="licensekey">License key</label>
+  <input id="licensekey" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="License key from Gumroad email">
+  <button type="submit">Redeem / restore</button>`;
+ const msg=document.createElement("p");msg.className="shopmsg";msg.setAttribute("aria-live","polite");
+ form.addEventListener("submit",async ev=>{
+  ev.preventDefault();msg.textContent="Checking your key…";
+  const r=await redeemLicense(form.querySelector("#licensekey").value);
+  msg.textContent=r.ok
+   ?(r.already?`Restored ✓ ${SHOP_PRODUCTS[r.product].label} is active on this device.`
+              :`Unlocked ✓ ${SHOP_PRODUCTS[r.product].label}${r.gemsGranted?` — +${r.gemsGranted} Star Gems`:""}!`)
+   :r.error;
+ });
+ redeem.append(form,msg);grid.append(redeem);
+}
+function openShop(tab){
+ if(tab)shopTab=tab;
+ const sheet=$("shopsheet");if(!sheet)return;
+ track("shop_open",{tab:shopTab});
+ renderShop();
+ sheet.hidden=false;requestAnimationFrame(()=>sheet.classList.add("show"));
+ clearInterval(shopTimer);shopTimer=setInterval(tickShopCountdown,1000);
+}
+function closeShop(){
+ const sheet=$("shopsheet");if(!sheet)return;
+ sheet.classList.remove("show");sheet.hidden=true;
+ clearInterval(shopTimer);
+}
+function initShop(){
+ const sheet=$("shopsheet");if(!sheet)return;
+ ["pointerdown","pointerup","touchstart","mousedown","click"].forEach(ev=>
+  sheet.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+ document.querySelectorAll(".shoptab").forEach(t=>t.addEventListener("click",()=>{
+  shopTab=t.dataset.tab;track("shop_tab",{tab:shopTab});renderShop()}));
+ if($("shopclose"))$("shopclose").addEventListener("click",closeShop);
+ if($("hudshop"))$("hudshop").addEventListener("click",()=>openShop());
+ document.querySelectorAll("[data-openshop]").forEach(b=>
+  b.addEventListener("click",()=>openShop(b.dataset.openshop||undefined)));
+ addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)closeShop()});
+ const gate=$("parentsheet");
+ if(gate){
+  ["pointerdown","pointerup","touchstart","mousedown","click"].forEach(ev=>
+   gate.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
+  const hold=$("gatehold");
+  if(hold){
+   const start=e=>{e.preventDefault();hold.classList.add("holding");
+    gateHoldTimer=setTimeout(()=>{hold.classList.remove("holding");
+     hold.textContent="✓ Held — now the math";hold.disabled=true;
+     $("gateanswer").focus()},1500)};
+   const cancel=()=>{clearTimeout(gateHoldTimer);hold.classList.remove("holding")};
+   hold.addEventListener("pointerdown",start);
+   ["pointerup","pointerleave","pointercancel"].forEach(ev=>hold.addEventListener(ev,cancel));
+  }
+  const form=$("gateform");
+  if(form)form.addEventListener("submit",ev=>{
+   ev.preventDefault();
+   if($("gatehold")&&!$("gatehold").disabled){
+    $("gatemsg").textContent="Press and hold the button first, grown-up style.";return}
+   if(Number($("gateanswer").value)===gateAnswer)passParentGate();
+   else $("gatemsg").textContent="Not quite — try the math again.";
+  });
+  if($("gateclose"))$("gateclose").addEventListener("click",closeParentGate);
+ }
+ renderActBar();applySkin();
+}
+if(typeof window!=="undefined")window.SquishLabV13={
+ SHOP_PRODUCTS,SHOP_ITEMS,SKINS,rotationFor,buyItem,equipSkin,earnCoins,
+ verifyLicense,redeemLicense,grantProduct,act2Unlocked,selectAct,openShop,
+ getState:()=>({total,score,bestScore,coins,gems,selectedAct,
+  defeated:[...enemyState.defeated],damageByIdx:{...enemyState.damageByIdx},
+  owned:[...shopState.owned],entitlements:[...shopState.entitlements],
+  equippedSkin:shopState.equippedSkin,current})
+};
+
+function isUnlocked(key){const c=CHARS[key];if(!c)return false;if(c.premium)return ownsItem("char:"+key);return total>=c.unlock||enemyUnlocked.has(key)||hasAllUnlock()}
 function unlockHint(key){
  const c=CHARS[key],e=ENEMIES.find(x=>x.char===key);
- return e?`beat ${e.name} or ${c.unlock} squishes · ${total}/${c.unlock}`:`unlock at ${c.unlock} · ${total}/${c.unlock}`;
+ if(c.premium)return `💎 ${c.premium} Star Gems in Shop`;
+ return e?`beat ${e.name} (Act ${e.act}) or ${c.unlock.toLocaleString()} squishes · ${total.toLocaleString()}/${c.unlock.toLocaleString()}`:`unlock at ${c.unlock.toLocaleString()} · ${total.toLocaleString()}/${c.unlock.toLocaleString()}`;
 }
-function currentEnemy(){const i=ENEMIES.findIndex((e,j)=>!enemyState.defeated.includes(j));return i<0?null:{...ENEMIES[i],idx:i}}
+function currentEnemy(){
+ const i=ENEMIES.findIndex((e,j)=>e.act===selectedAct&&!enemyState.defeated.includes(j));
+ return i<0?null:{...ENEMIES[i],idx:i};
+}
+function enemyRewardText(e){
+ const parts=[];
+ if(e.char)parts.push(`<strong>${CHARS[e.char].name}</strong> squishy`);
+ if(e.bg)parts.push(`<strong>${BACKGROUNDS.find(b=>b.id===e.bg).name}</strong> background`);
+ parts.push(`<strong>${enemyCoinBurst(e).toLocaleString()} Squish Coins</strong>`);
+ return parts.join(" + ");
+}
+function enemyCoinBurst(e){return Math.min(5000,Math.max(50,Math.round(e.hp/25)))}
 function enemySvg(e,hurt){
  return `<svg viewBox="0 0 200 200" role="img" aria-label="${e.name}, the current enemy">
  <path d="M52 62 L38 18 L84 44Z" fill="${e.horn}" stroke="${e.dark}" stroke-width="5" stroke-linejoin="round"/>
@@ -83,29 +587,47 @@ function enemySvg(e,hurt){
 }
 function renderEnemy(hurt){
  const box=$("enemybox");if(!box)return;const e=currentEnemy();
- if(!e){box.innerHTML=`<p class="enemywin">🏆 All 8 enemies defeated! Every character and background is yours, Squish Eternal.</p>`;return}
- const left=Math.max(0,e.hp-enemyState.damage),pct=Math.round(left/e.hp*100);
+ if(!e){
+  const allDone=ENEMIES.every((x,j)=>enemyState.defeated.includes(j));
+  if(allDone){box.innerHTML=`<p class="enemywin">🏆 All 16 enemies defeated — Act 1 and Act 2 complete! Every earnable character and background is yours.</p>`;return}
+  const other=selectedAct===1?2:1;
+  box.innerHTML=`<p class="enemywin">🏆 Act ${selectedAct} complete! <button type="button" class="actswitch" id="actswitch">Go to Act ${other} →</button></p>`;
+  const b=$("actswitch");if(b)b.addEventListener("click",()=>selectAct(other));
+  return;
+ }
+ const dmg=enemyState.damageByIdx[e.idx]||0;
+ const left=Math.max(0,e.hp-dmg),pct=Math.round(left/e.hp*100);
  box.innerHTML=`<div class="enemyart" id="enemyart">${enemySvg(e,hurt)}</div>
-  <div class="enemyinfo"><p class="enemyname">⚔️ ${e.name} <span>Enemy ${e.idx+1} of 8</span></p>
+  <div class="enemyinfo"><p class="enemyname">⚔️ ${e.name} <span>Act ${e.act} · Enemy ${(e.idx%8)+1} of 8</span></p>
   <div class="hpbar" role="progressbar" aria-label="${e.name} health" aria-valuemin="0" aria-valuemax="${e.hp}" aria-valuenow="${left}"><span style="width:${pct}%"></span></div>
-  <p class="enemyhp">${left.toLocaleString()} / ${e.hp.toLocaleString()} HP · beat ${e.name} to unlock <strong>${CHARS[e.char].name}</strong> + <strong>${BACKGROUNDS.find(b=>b.id===e.bg).name}</strong> background</p></div>`;
+  <p class="enemyhp">${left.toLocaleString()} / ${e.hp.toLocaleString()} HP · beat ${e.name} to unlock ${enemyRewardText(e)}</p></div>`;
 }
 function hitEnemy(dmg,goldenHit){
  const e=currentEnemy();if(!e)return false;
- enemyState.damage+=dmg;
+ enemyState.damageByIdx[e.idx]=(enemyState.damageByIdx[e.idx]||0)+dmg;
  const art=$("enemyart");
  if(art&&!reduced)art.animate([{transform:"translateX(0) rotate(0)"},{transform:"translateX(7px) rotate(3deg)"},{transform:"translateX(-5px) rotate(-2deg)"},{transform:"translateX(0)"}],{duration:220,easing:"ease-out"});
  popup(82,16,`-${dmg} HP`,goldenHit);
- if(enemyState.damage>=e.hp){
-  enemyState.defeated.push(e.idx);enemyState.damage=0;enemyUnlocked.add(e.char);
-  enemyState.bg=e.bg;applyBackground();renderBackgrounds();renderEnemy();
-  store.set("enemy",enemyState);
-  const msg=`⚔️ ${e.name} defeated! Unlocked ${CHARS[e.char].name} squishy + ${BACKGROUNDS.find(b=>b.id===e.bg).name} background! 🎉`;
+ if(enemyState.damageByIdx[e.idx]>=e.hp){
+  enemyState.defeated.push(e.idx);delete enemyState.damageByIdx[e.idx];
+  if(e.char)enemyUnlocked.add(e.char);
+  if(e.bg){enemyState.bg=e.bg;applyBackground()}
+  const burst=enemyCoinBurst(e);earnCoins(burst,"enemy");
+  track("enemy_defeat",{act:e.act,enemy:e.idx});
+  saveEnemy();renderBackgrounds();renderActBar();renderEnemy();
+  let msg=`⚔️ ${e.name} defeated! Unlocked ${enemyRewardText(e).replace(/<[^>]+>/g,"")}! 🎉`;
+  if(e.idx===7)msg+=" 🌌 Act 2 is open — tap Act 2 above!";
   if($("unlockmsg"))$("unlockmsg").textContent=msg;
   celebrate(msg);haptic("unlock");
+  /* Act finished and the other act is open? Move the player along. */
+  if(!currentEnemy()){
+   const other=selectedAct===1?2:1;
+   const otherLeft=ENEMIES.some((x,j)=>x.act===other&&!enemyState.defeated.includes(j));
+   if(otherLeft&&(other===1||act2Unlocked()))selectAct(other);
+  }
   return true;
  }
- store.set("enemy",enemyState);renderEnemy(true);
+ saveEnemy();renderEnemy(true);
  return false;
 }
 function applyBackground(){const st=$("stage");if(st)st.dataset.bg=enemyState.bg||"cream"}
@@ -113,13 +635,13 @@ function renderBackgrounds(){
  const box=$("bgpicker");if(!box)return;box.innerHTML="";
  BACKGROUNDS.forEach(b=>{
   const enemy=ENEMIES.find(e=>e.bg===b.id);
-  const unlocked=!enemy||enemyState.defeated.includes(ENEMIES.indexOf(enemy));
+  const unlocked=b.id==="cream"||(enemy&&enemyState.defeated.includes(ENEMIES.indexOf(enemy)))||ownsItem("bg:"+b.id);
   const btn=document.createElement("button");btn.type="button";
   btn.className="bgpick bgsw-"+b.id+(enemyState.bg===b.id?" active":"")+(unlocked?"":" locked");
   btn.disabled=!unlocked;
-  btn.innerHTML=unlocked?b.name:`🔒 ${b.name}<small>beat ${b.unlock}</small>`;
-  btn.setAttribute("aria-label",unlocked?`Use ${b.name} background`:`${b.name} background locked, beat ${b.unlock} to unlock`);
-  btn.addEventListener("click",()=>{enemyState.bg=b.id;store.set("enemy",enemyState);applyBackground();renderBackgrounds()});
+  btn.innerHTML=unlocked?b.name:`🔒 ${b.name}<small>${b.unlock==="Shop"?"in the Shop":`beat ${b.unlock}`}</small>`;
+  btn.setAttribute("aria-label",unlocked?`Use ${b.name} background`:`${b.name} background locked, ${b.unlock==="Shop"?"available in the shop":`beat ${b.unlock} to unlock`}`);
+  btn.addEventListener("click",()=>{enemyState.bg=b.id;saveEnemy();applyBackground();renderBackgrounds()});
   box.append(btn);
  });
 }
@@ -268,7 +790,7 @@ function maybeLbPrompt(before,scoreBefore,unlockedNow,defeatedNow){
  else if(crossed([500,1000,2500,5000,10000,25000,50000],scoreBefore,score))reason=`${score.toLocaleString()} points! 🎉`;
  else{ /* first-enemy damage milestones: 25% / 50% / 75% of current enemy */
   const e=currentEnemy();
-  if(e){const frac=enemyState.damage/e.hp,prev=(enemyState.damage-(score-scoreBefore))/e.hp;
+  if(e){const edmg=enemyState.damageByIdx[e.idx]||0,frac=edmg/e.hp,prev=(edmg-(score-scoreBefore))/e.hp;
    if([.25,.5,.75].some(m=>prev<m&&frac>=m))reason=`${e.name} is ${Math.round(frac*100)}% beaten! ⚔️`;}
  }
  if(!reason)return;
@@ -294,9 +816,12 @@ function refreshPicker(){
   b.setAttribute("aria-label",locked?`${c.name} locked. ${unlockHint(key)}`:`Play as ${c.name}, ${n} squishes so far`);
  });
  if(!$("nextunlock"))return;
- const next=Object.entries(CHARS).filter(([k])=>!isUnlocked(k)).map(([,c])=>c).sort((a,b)=>a.unlock-b.unlock)[0];
- $("nextunlock").textContent=next?`🔓 Next unlock: ${next.name} squishy in ${next.unlock-total} squish${next.unlock-total===1?"":"es"} (${total}/${next.unlock})`:"🏆 All 18 characters unlocked!";
- const prevUnlock=Math.max(0,...Object.entries(CHARS).filter(([k])=>isUnlocked(k)).map(([,c])=>c.unlock));
+ const next=Object.entries(CHARS).filter(([k,c])=>!isUnlocked(k)&&Number.isFinite(c.unlock)).map(([,c])=>c).sort((a,b)=>a.unlock-b.unlock)[0];
+ const premiumLeft=Object.entries(CHARS).some(([k,c])=>c.premium&&!isUnlocked(k));
+ $("nextunlock").textContent=next?`🔓 Next unlock: ${next.name} squishy in ${(next.unlock-total).toLocaleString()} squish${next.unlock-total===1?"":"es"} (${total.toLocaleString()}/${next.unlock.toLocaleString()})`
+  :premiumLeft?"🏆 All earnable characters unlocked! Premium looks wait in the Shop 💎"
+  :`🏆 All ${Object.keys(CHARS).length} characters unlocked!`;
+ const prevUnlock=Math.max(0,...Object.entries(CHARS).filter(([k,c])=>isUnlocked(k)&&Number.isFinite(c.unlock)).map(([,c])=>c.unlock));
  $("unlockfill").style.width=(next?Math.round((total-prevUnlock)/(next.unlock-prevUnlock)*100):100)+"%";
 }
 function setChar(name){
@@ -304,7 +829,7 @@ function setChar(name){
  current=name;const c=CHARS[name];
  $("body").innerHTML=c.svg;$("squishy").setAttribute("aria-label",c.label);
  const st=$("stage").style;st.setProperty("--sx",c.sx);st.setProperty("--sy",c.sy);
- st.setProperty("--rise",c.rise+"s");st.setProperty("--ease",c.ease);refreshPicker();
+ st.setProperty("--rise",c.rise+"s");st.setProperty("--ease",c.ease);applySkin();refreshPicker();
 }
 function rankInfo(){
  let i=0;RANKS.forEach((r,j)=>{if(total>=r[0])i=j});
@@ -314,6 +839,8 @@ function render(){
  if(!$("score"))return;
  $("score").textContent=score;$("count").textContent=total;
  $("combo").textContent="x"+multiplier();$("best").textContent=best;$("bestscore").textContent=bestScore;
+ if($("coins"))$("coins").textContent=coins.toLocaleString();
+ if($("gems"))$("gems").textContent=gems.toLocaleString();
  $("combofill").style.width=meter+"%";
  const r=rankInfo();$("rank").textContent=r.name;if($("rankhud"))$("rankhud").textContent=r.name.replace(/^Squish /,"");$("rankfill").style.width=r.pct+"%";
  $("ranktrack").setAttribute("aria-valuenow",r.pct);
@@ -422,6 +949,7 @@ function press(e){
  charCounts[current]=(charCounts[current]||0)+1;
  const mult=multiplier(),gained=mult*(wasGolden?10:1);
  score+=gained;bestScore=Math.max(bestScore,score);
+ earnCoins(wasGolden?10:1,"squish");
  const rect=$("stage").getBoundingClientRect();
  const px=(e&&e.clientX)?Math.min(92,Math.max(8,(e.clientX-rect.left)/rect.width*100)):50;
  const py=(e&&e.clientY)?Math.min(85,Math.max(12,(e.clientY-rect.top)/rect.height*100)):42;
@@ -432,12 +960,16 @@ function press(e){
   announce("A golden squish appeared. Squish now for ten times points.");
   clearTimeout(goldenTimer);goldenTimer=setTimeout(()=>{if(golden){golden=false;$("stage").classList.remove("golden");$("goldmsg").textContent="The golden squish faded away… keep squishing for another!"}},6000)}
  daily.n+=1;
- if(daily.n>=100&&!daily.goalMet){daily.goalMet=true;celebrate("Daily goal smashed — 100 squishes today! 🎉");
+ if(daily.n>=100&&!daily.goalMet){daily.goalMet=true;earnCoins(100,"daily");celebrate("Daily goal smashed — 100 squishes today! +100 Squish Coins 🪙🎉");
   const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
   dayStreak={last:today,n:dayStreak.last===y?dayStreak.n+1:1};}
  const defeatedNow=hitEnemy(gained,wasGolden);let unlockedNow=defeatedNow;
+ if(before<ACT2_SQUISH_GATE&&total>=ACT2_SQUISH_GATE&&!enemyState.defeated.includes(7)){
+  track("act2_unlock",{via:"squishes"});renderActBar();
+  celebrate("🌌 Act 2 unlocked! Tap Act 2 above to peek at Brambleback and friends!");
+ }
  Object.entries(CHARS).forEach(([k,c])=>{
-  if(before<c.unlock&&total>=c.unlock&&!enemyUnlocked.has(k)){unlockedNow=true;$("unlockmsg").textContent=`Unlocked: ${c.name} squishy! Tap its button above to play.`;celebrate(`New character unlocked: ${c.name} squishy! 🎉`)}
+  if(Number.isFinite(c.unlock)&&before<c.unlock&&total>=c.unlock&&!enemyUnlocked.has(k)){unlockedNow=true;$("unlockmsg").textContent=`Unlocked: ${c.name} squishy! Tap its button above to play.`;celebrate(`New character unlocked: ${c.name} squishy! 🎉`)}
  });
  if(unlockedNow)haptic("unlock");
  if(rankInfo().name!==rankBefore){celebrate(`Rank up! You are now a ${rankInfo().name}! 🏆`);if(!unlockedNow)haptic("golden")}
@@ -471,7 +1003,7 @@ stage.addEventListener("keyup",e=>{if(e.code==="Space"||e.code==="Enter")release
 addEventListener("blur",()=>{activePointer=null;keyHeld=false;animateRelease()});}
 
 if($("share"))$("share").addEventListener("click",async()=>{
- const text=`I'm a ${rankInfo().name} at Squish Lab: ${score} points, ${total} squishes, best streak ${best}. 18 characters to unlock, dumpling to dragon — which squishy wins? https://squish-lab-pearl.vercel.app/`;
+ const text=`I'm a ${rankInfo().name} at Squish Lab: ${score} points, ${total} squishes, best streak ${best}. 28 characters, 16 enemies across Act 1 and Act 2 — which squishy wins? https://squish-lab-pearl.vercel.app/`;
  try{await navigator.clipboard.writeText(text);$("shared").textContent="Copied! Paste it anywhere."}
  catch(e){$("shared").textContent=text}
 });
@@ -501,7 +1033,7 @@ const QUIZ=[
  {q:"Pick a texture:",opts:[["Velvety and soft","peach"],["Plush and huggable","panda"],["Sparkly and smooth","star"],["Stretchy and silly","noodle"]]},
  {q:"Your energy is mostly:",opts:[["Calm and unhurried","panda"],["Sunny and upbeat","star"],["Sweet and gentle","peach"],["Spooky-cute and mysterious","spider"]]}
 ];
-const BLURB={dumpling:"the collectible icon — soft, classic, everyone's favourite",butter:"slow-rising and cosy — you take your time and it pays off",cheese:"firm, funny and full of character",noodle:"stretchy, silly and impossible to pin down",frog:"bouncy, cheerful and quick to spring back",cupcake:"sweet, soft and a little bit fancy",spider:"glittery, spooky-cute and one of a kind",peach:"soft, velvety and sweet — a slow, sunny squeeze",panda:"plush, calm and round — professional napper energy",star:"sparkly and sunny — you light up the shelf",bunny:"springy and sweet — always hopping to the next thing",cat:"cosy, curious and quietly in charge",avocado:"creamy, calm and good for you",donut:"sweet, sprinkly and impossible to resist",penguin:"cool, loyal and waddling with confidence",octopus:"wobbly, clever and great at multitasking",unicorn:"sparkly, rare and proudly magical",dragon:"legendary, brave and a little bit fiery"};
+const BLURB={dumpling:"the collectible icon — soft, classic, everyone's favourite",butter:"slow-rising and cosy — you take your time and it pays off",cheese:"firm, funny and full of character",noodle:"stretchy, silly and impossible to pin down",frog:"bouncy, cheerful and quick to spring back",cupcake:"sweet, soft and a little bit fancy",spider:"glittery, spooky-cute and one of a kind",peach:"soft, velvety and sweet — a slow, sunny squeeze",panda:"plush, calm and round — professional napper energy",star:"sparkly and sunny — you light up the shelf",bunny:"springy and sweet — always hopping to the next thing",cat:"cosy, curious and quietly in charge",avocado:"creamy, calm and good for you",donut:"sweet, sprinkly and impossible to resist",penguin:"cool, loyal and waddling with confidence",octopus:"wobbly, clever and great at multitasking",unicorn:"sparkly, rare and proudly magical",dragon:"legendary, brave and a little bit fiery",axolotl:"pink, gentle and secretly a superhero",mushroom:"cosy forest energy with a party cap",whale:"calm, deep and impossible to rush",fox:"quick, clever and a little bit cheeky",jellyfish:"glowy, floaty and unbothered",robot:"beep boop — powered by squishes",moonmoth:"dreamy, rare and drawn to moonlight",crystal:"sparkly and precious",nebula:"cosmic and mysterious",goldendragon:"legendary, but make it gold"};
 let answers=new Array(QUIZ.length).fill(null),quizResult=null;
 function renderQuiz(){
  if(!$("quizbox"))return;
@@ -524,6 +1056,7 @@ function maybeResult(){
  if(!$("quizresult")||answers.includes(null))return;
  const tally={};answers.forEach(a=>tally[a]=(tally[a]||0)+1);
  quizResult=Object.entries(tally).sort((a,b)=>b[1]-a[1])[0][0];
+ if(store.get("quizcoin","")!==today){store.set("quizcoin",today);earnCoins(50,"quiz")}
  $("quizresult").textContent=`You are the ${CHARS[quizResult].name} squishy — ${BLURB[quizResult]}.`;
  if($("quizpeak"))$("quizpeak").hidden=false;drawShareCard();
 }
@@ -597,7 +1130,7 @@ if($("quizreset"))$("quizreset").addEventListener("click",()=>{
 const ITEMS=["Dumpling squishy (classic)","Dumpling squishy (glitter)","Butter squishy","Cheese squishy",
  "Noodle squishy","Frog squishy","Cupcake squishy","Glitter spider squishy","Mini squishy multipack",
  "Steamer basket set","Slow-rising squishy","Crunchy squishy","Scented squishy","Giant squishy",
- "Peach squishy","Panda squishy","Star squishy","Bunny squishy","Cat squishy","Avocado squishy","Donut squishy","Penguin squishy","Octopus squishy","Unicorn squishy","Dragon squishy"];
+ "Peach squishy","Panda squishy","Star squishy","Bunny squishy","Cat squishy","Avocado squishy","Donut squishy","Penguin squishy","Octopus squishy","Unicorn squishy","Dragon squishy","Axolotl squishy","Mushroom squishy","Whale squishy","Fox squishy","Jellyfish squishy","Robot squishy","Moon moth squishy"];
 const list=$("checklist"),saved=store.get("collection",[]);
 function progress(){
  if(!list)return;
@@ -613,7 +1146,7 @@ if(list)ITEMS.forEach((item,i)=>{
  });
  label.append(box," "+item);list.append(label);
 });
-progress();renderVotes();renderQuiz();if($("stage")){setChar("dumpling");render();applyBackground();renderEnemy();renderBackgrounds();}
+progress();renderVotes();renderQuiz();initShop();if($("stage")){setChar("dumpling");render();applyBackground();renderEnemy();renderBackgrounds();renderActBar();}
 
 /* Leaderboard wiring: sheet + inline form + HUD/scoreboard claim buttons.
    Username only, no account. Server keeps best score per name. */

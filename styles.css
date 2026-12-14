@@ -318,3 +318,95 @@ html.fs-lock,body.fs-lock{overflow:hidden!important;height:100%}
   .hudjoin{font-size:12px;padding:2px 9px}
 }
 @media (prefers-reduced-motion:reduce){.lbsheet{transition:none}}
+
+/* ===== v13: game-first homepage, acts, coins/gems, shop ===== */
+.gamehero{padding:14px 16px 2px}
+.gamehero h1{font-size:clamp(26px,5vw,40px);margin:4px auto}
+.gamehero .lede{font-size:16px;margin-bottom:6px}
+.gamehero .rankbar{margin:6px auto}
+.gamenav{justify-content:center;gap:8px}
+.gamenav a,.gamenav .navshop{background:#fff;border:2px solid #f2c894;color:#a34a12;font-weight:900;text-decoration:none;border-radius:999px;padding:7px 18px;font-size:16px;font-family:inherit;cursor:pointer}
+.gamenav .navplay{background:#e5484d;border-color:#e5484d;color:#fff}
+.gamenav .navshop{background:#33261a;border-color:#33261a;color:#ffd166}
+.playtitle{font-size:clamp(20px,4vw,28px);margin-bottom:4px}
+.play .how{margin:4px auto 10px;max-width:560px}
+.actbar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px auto 2px;max-width:560px}
+.actbtn{flex:1 1 200px;border:3px solid #d96c2c;background:#fff;color:#a34a12;border-radius:16px;padding:8px 12px;font-weight:900;font-size:17px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;gap:1px;line-height:1.2}
+.actbtn small{font-size:12px;font-weight:700;opacity:.8}
+.actbtn.active{background:#d96c2c;color:#fff}
+.actbtn.locked{border-style:dashed;background:#fff7e8;color:#8a6a4a}
+.actswitch{background:#e5484d;color:#fff;border:0;border-radius:999px;padding:8px 18px;font-weight:900;font-family:inherit;cursor:pointer}
+.hudwallet{background:#fff3d6!important}
+.hudshop{flex:0 0 auto;border:2px solid #33261a;background:#33261a;color:#ffd166;border-radius:999px;padding:3px 12px;font-weight:900;font-size:13px;cursor:pointer;white-space:nowrap;font-family:inherit}
+#skinaccessory{position:absolute;top:6%;left:50%;transform:translateX(-50%);font-size:44px;pointer-events:none;z-index:3;text-shadow:0 2px 6px rgba(51,38,26,.3)}
+/* character + background pickers: one clean scroll strip, game stays hero */
+.picker{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:6px 4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.pick{flex:0 0 auto}
+.bgpicker{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:6px 4px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.bgpick{flex:0 0 auto}
+#stage[data-bg="forest"]{background:radial-gradient(circle at 18% 18%,#fff8c9 0 22px,transparent 23px),linear-gradient(180deg,#bfe8ff 0 45%,#5da85a 45% 100%)}
+#stage[data-bg="coral"]{background:radial-gradient(circle at 16% 82%,#ff8fa8 0 26px,transparent 27px),radial-gradient(circle at 84% 78%,#ffb26b 0 20px,transparent 21px),linear-gradient(180deg,#a0e7ff,#2e7db8)}
+#stage[data-bg="aurora"]{background:linear-gradient(160deg,transparent 30%,rgba(143,232,201,.75) 45%,rgba(160,231,255,.6) 55%,transparent 70%),radial-gradient(circle at 80% 16%,#fff 0 3px,transparent 4px),linear-gradient(180deg,#14213d,#3a4a7d)}
+#stage[data-bg="crystal"]{background:radial-gradient(circle at 22% 76%,#c9b8f3 0 30px,transparent 31px),radial-gradient(circle at 78% 70%,#a0e7ff 0 24px,transparent 25px),linear-gradient(180deg,#2a1a4d,#5b4a8a)}
+#stage[data-bg="bubblegum"]{background:radial-gradient(circle at 24% 30%,#fff 0 16px,transparent 17px),radial-gradient(circle at 76% 22%,#ffe3f1 0 12px,transparent 13px),linear-gradient(180deg,#ffb3e2,#ff8fc7)}
+#stage[data-bg="mintchip"]{background:radial-gradient(circle at 20% 26%,#5a4632 0 7px,transparent 8px),radial-gradient(circle at 70% 18%,#5a4632 0 6px,transparent 7px),radial-gradient(circle at 84% 60%,#5a4632 0 7px,transparent 8px),linear-gradient(180deg,#c9f3dd,#8fe3b0)}
+#stage[data-bg="lava"]{background:radial-gradient(circle at 30% 78%,#ffd166 0 34px,transparent 35px),radial-gradient(circle at 72% 62%,#ff8c42 0 26px,transparent 27px),linear-gradient(180deg,#4d1a1a,#a63d2e)}
+#stage[data-bg="royal"]{background:radial-gradient(circle at 50% 16%,#ffd93c 0 10px,transparent 11px),linear-gradient(180deg,#4a2a6e,#2a1545)}
+.bgsw-forest{background:linear-gradient(180deg,#bfe8ff,#5da85a)!important;color:#1e4620!important}
+.bgsw-coral{background:linear-gradient(180deg,#a0e7ff,#ff8fa8)!important;color:#5c2434!important}
+.bgsw-aurora{background:linear-gradient(180deg,#14213d,#3a8a6e)!important;color:#dffcf0!important}
+.bgsw-crystal{background:linear-gradient(180deg,#2a1a4d,#8e7cc3)!important;color:#f0eaff!important}
+.bgsw-bubblegum{background:linear-gradient(180deg,#ffb3e2,#ff8fc7)!important;color:#6e1a44!important}
+.bgsw-mintchip{background:linear-gradient(180deg,#c9f3dd,#8fe3b0)!important;color:#1e5c38!important}
+.bgsw-lava{background:linear-gradient(180deg,#a63d2e,#ff8c42)!important;color:#fff3e0!important}
+.bgsw-royal{background:linear-gradient(180deg,#4a2a6e,#2a1545)!important;color:#ffe9a8!important}
+/* shop sheet */
+.shopsheet{position:fixed;left:50%;transform:translate(-50%,24px);bottom:calc(14px + env(safe-area-inset-bottom));z-index:95;width:min(680px,calc(100vw - 16px));max-height:88dvh;overflow-y:auto;background:#fff;border:3px solid #33261a;border-radius:20px;box-shadow:0 14px 44px rgba(51,38,26,.4);padding:16px 18px 14px;text-align:center;opacity:0;transition:transform .28s ease,opacity .28s ease;-webkit-overflow-scrolling:touch}
+.shopsheet[hidden]{display:none}
+.shopsheet.show{transform:translate(-50%,0);opacity:1}
+.shopbalances{font-weight:800;color:#7a3c08;margin:4px 0 10px}
+.shoptabs{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.shoptab{border:2px solid #d96c2c;background:#fff;color:#a34a12;border-radius:999px;padding:8px 16px;font-weight:900;font-family:inherit;cursor:pointer;font-size:15px}
+.shoptab.active{background:#d96c2c;color:#fff}
+.shopmsg{min-height:22px;font-weight:800;color:#2e7d32;margin:4px 0}
+.shoprot{background:#fff7e8;border:2px dashed #f2c894;border-radius:14px;padding:10px 14px;font-weight:700;text-align:left;margin:8px 0}
+.shoprot p{margin:4px 0}
+.shoprow{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0}
+.shopcard{background:#fff7e8;border:2px solid #f6ddba;border-radius:16px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.shopart{position:relative;width:92px;height:92px;display:grid;place-items:center}
+.shopart svg{width:92px;height:92px}
+.shopacc{position:absolute;top:-4px;left:50%;transform:translateX(-50%);font-size:30px}
+.packart{font-size:56px}
+.shopswatch{width:92px;height:92px;border-radius:16px;border:2px solid #f2c894;display:block}
+.shopname{font-weight:900;margin:2px 0}
+.shopblurb{font-size:13px;color:#7a3c08;margin:2px 0}
+.shopdeal{font-size:12px;font-weight:900;color:#c0392b;margin:0}
+.shopprice{font-weight:900;color:#a34a12;margin:2px 0 8px}
+.shopbuy{margin-top:auto;background:#e5484d;color:#fff;border:0;border-radius:999px;padding:10px 16px;font-weight:900;font-family:inherit;cursor:pointer;font-size:14px}
+.shopbuy:disabled{background:#cbb79f;cursor:default}
+.shopbuy.cantafford{background:#8a6a4a}
+.shopnone{font-weight:700;color:#8a6a4a}
+.shopfine{font-size:13px;color:#8a6a4a;font-weight:700}
+.redeembox{background:#fff7e8;border:2px solid #f2c894;border-radius:16px;padding:14px;margin:12px 0;text-align:left}
+.redeembox h3{margin:0 0 6px}
+.redeemform{display:flex;gap:8px;flex-wrap:wrap}
+.redeemform input{flex:1 1 220px;padding:11px 14px;border:2px solid #e0a81e;border-radius:999px;font-size:15px;font-family:inherit}
+.redeemform button{background:#33261a;color:#ffd166;border:0;border-radius:999px;padding:11px 20px;font-weight:900;font-family:inherit;cursor:pointer}
+.gatehold{display:block;margin:12px auto;background:#33261a;color:#ffd166;border:0;border-radius:999px;padding:14px 26px;font-weight:900;font-size:16px;font-family:inherit;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;position:relative;overflow:hidden}
+.gatehold.holding{background:#5a4632}
+.gatehold:disabled{background:#2e7d32;color:#fff}
+.parentsheet{z-index:96}
+.parentsheet .lbsheetform label{flex:1 1 100%;font-weight:900}
+.shopopenbtn{border:0;cursor:pointer;font-family:inherit}
+.bottomnav .bottomshop{flex:1;text-align:center;color:#ffd166;font-weight:900;background:#33261a;border:0;border-radius:999px;padding:11px 4px;font-size:14px;font-family:inherit;cursor:pointer}
+#gamewrap.fs-on .actbar{display:none}
+#gamewrap.fs-on .shopsheet,#gamewrap.fs-on .parentsheet{bottom:calc(10px + env(safe-area-inset-bottom))}
+@media (max-width:640px){
+  .gamehero{padding:10px 12px 0}
+  .gamenav a,.gamenav .navshop{padding:6px 13px;font-size:15px}
+  .actbtn{flex-basis:150px;font-size:15px;padding:7px 10px}
+  .shoprow{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+  #skinaccessory{font-size:36px}
+  .hudshop{font-size:12px;padding:2px 9px}
+}
+@media (prefers-reduced-motion:reduce){.shopsheet{transition:none}}
