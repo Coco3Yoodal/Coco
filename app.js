@@ -393,9 +393,9 @@ function applySkin(){
  if(acc)acc.textContent=(c&&c.accessory)||(skin&&skin.accessory)||"";
  renderSetupPreview();
 }
-/* --- Act 2 gate: beat Embermaw OR 5,000 squishes (peek-friendly) --- */
-const ACT2_SQUISH_GATE=5000;
-function act2Unlocked(){return enemyState.defeated.includes(7)||total>=ACT2_SQUISH_GATE}
+/* --- Act 2 gate: finish Act 1 (defeat Embermaw) to enter. Players who
+   already progressed in Act 2 under the old gate keep access. --- */
+function act2Unlocked(){return enemyState.defeated.includes(7)||enemyState.defeated.some(i=>i>=8)||Object.entries(enemyState.damage||{}).some(([i,d])=>Number(i)>=8&&d>0)}
 function actEnemies(act){return ENEMIES.map((e,i)=>({...e,idx:i})).filter(e=>e.act===act)}
 function renderActBar(){
  const bar=$("actbar");if(!bar)return;
@@ -406,7 +406,7 @@ function renderActBar(){
  const mk=(act,label,sub)=>{
   const b=document.createElement("button");b.type="button";
   b.className="actbtn"+(selectedAct===act?" active":"")+((act===2&&!unlocked)?" locked":"");
-  b.innerHTML=`${label}<small>${sub}</small>`;
+  b.innerHTML=`<span class="acttitle">${label}</span><small>${sub}</small>`;
   b.setAttribute("aria-pressed",String(selectedAct===act));
   b.addEventListener("click",()=>selectAct(act));
   bar.append(b);
@@ -414,15 +414,15 @@ function renderActBar(){
  mk(1,"⚔️ Act 1",`${a1}/8 defeated`);
  mk(2,unlocked?"🌌 Act 2":"🔒 Act 2 preview",
     unlocked?`${a2}/8 defeated · HP 1k–65k`
-            :`beat Embermaw or ${ACT2_SQUISH_GATE.toLocaleString()} squishes (${total.toLocaleString()}/${ACT2_SQUISH_GATE.toLocaleString()})`);
+            :`finish Act 1 — defeat Embermaw to enter (${a1}/8 defeated)`);
 }
 function selectAct(act){
  if(act===2&&!act2Unlocked()){
   track("act2_preview",{total});
   const names=actEnemies(2).map(e=>`${e.name} (${e.hp.toLocaleString()} HP)`).join(", ");
-  const msg=`🌌 Act 2 preview: ${names}. Beat Embermaw or reach ${ACT2_SQUISH_GATE.toLocaleString()} squishes to enter — new characters and backgrounds inside!`;
+  const msg=`🔒 Act 2 is locked: ${names}. Finish Act 1 by defeating Embermaw (the final Act 1 enemy) to enter — new characters and backgrounds inside!`;
   if($("unlockmsg"))$("unlockmsg").textContent=msg;
-  celebrate("Act 2 is waiting — beat Embermaw or hit 5,000 squishes! 🌌");
+  celebrate("🔒 Act 2 locked — finish Act 1 and defeat Embermaw to enter! 🌌");
   return false;
  }
  selectedAct=act;store.set("act",act);
@@ -516,7 +516,7 @@ async function redeemLicense(licenseKey,fetchFn){
 /* --- shop UI --- */
 let shopTab="characters",shopTimer=null;
 function itemPreview(item){
- if(item.kind==="backgrounds")return`<span class="shopswatch bgsw-${item.bg}" aria-hidden="true"></span>`;
+ if(item.kind==="backgrounds")return`<span class="shopswatch" data-bg="${item.bg}" aria-hidden="true"></span>`;
  const charKey=item.char||"dumpling",c=CHARS[charKey];
  const skin=SKINS.find(s=>s.id===item.id);
  const filter=(c&&c.filter)||(skin&&skin.filter)||"";
@@ -534,7 +534,7 @@ function shopCard(item){
  const card=document.createElement("div");card.className="shopcard";
  card.innerHTML=`${itemPreview(item)}
   <p class="shopname">${item.name}</p>
-  ${deal?`<p class="shopdeal">⭐ Season 1 daily deal · was ${priceLabel(item,item.price)}</p>`:""}
+  <p class="shopdeal">${deal?`⭐ Season 1 daily deal · was ${priceLabel(item,item.price)}`:""}</p>
   <p class="shopprice">${owned?"Owned ✓":priceLabel(item,price)}</p>`;
  const btn=document.createElement("button");btn.type="button";btn.className="shopbuy";
  if(owned&&item.kind==="skins"){btn.textContent=equipped?"Equipped ✓":"Equip";btn.disabled=equipped;
@@ -767,9 +767,10 @@ function renderBackgrounds(){
   const enemy=ENEMIES.find(e=>e.bg===b.id);
   const unlocked=b.id==="cream"||(enemy&&enemyState.defeated.includes(ENEMIES.indexOf(enemy)))||ownsItem("bg:"+b.id);
   const btn=document.createElement("button");btn.type="button";
-  btn.className="bgpick bgsw-"+b.id+(enemyState.bg===b.id?" active":"")+(unlocked?"":" locked");
+  btn.className="bgpick"+(enemyState.bg===b.id?" active":"")+(unlocked?"":" locked");
   btn.disabled=!unlocked;
-  btn.innerHTML=unlocked?b.name:`🔒 ${b.name}<small>${b.unlock==="Shop"?"in the Shop":`beat ${b.unlock}`}</small>`;
+  btn.setAttribute("aria-pressed",String(enemyState.bg===b.id));
+  btn.innerHTML=`<span class="tileart bgstrip" data-bg="${b.id}" aria-hidden="true"></span><span class="tilename">${unlocked?"":"🔒 "}${b.name}</span><small>${enemyState.bg===b.id?"in use ✓":unlocked?"ready to use":b.unlock==="Shop"?"in the Shop":`beat ${b.unlock}`}</small>`;
   btn.setAttribute("aria-label",unlocked?`Use ${b.name} background`:`${b.name} background locked, ${b.unlock==="Shop"?"available in the shop":`beat ${b.unlock} to unlock`}`);
   btn.addEventListener("click",()=>{enemyState.bg=b.id;saveEnemy();applyBackground();renderBackgrounds()});
   box.append(btn);
@@ -941,9 +942,8 @@ function refreshPicker(){
  document.querySelectorAll(".pick").forEach(b=>{
   const key=b.dataset.char,c=CHARS[key],locked=!isUnlocked(key),n=charCounts[key]||0;
   b.disabled=locked;b.classList.toggle("active",key===current);b.classList.toggle("locked",locked);
-  b.innerHTML=locked
-   ?`🔒 ${c.name}<small>${unlockHint(key)}</small>`
-   :`${c.name}<small>${n} squish${n===1?"":"es"}</small>`;
+  b.setAttribute("aria-pressed",String(key===current));
+  b.innerHTML=`<span class="tileart" aria-hidden="true"><svg viewBox="0 0 300 300" style="filter:${c.filter||""}">${c.svg}</svg>${c.accessory?`<span class="tileacc">${c.accessory}</span>`:""}</span><span class="tilename">${locked?"🔒 ":""}${c.name}</span><small>${locked?unlockHint(key):`${n} squish${n===1?"":"es"}`}</small>`;
   b.setAttribute("aria-label",locked?`${c.name} locked. ${unlockHint(key)}`:`Play as ${c.name}, ${n} squishes so far`);
  });
  if(!$("nextunlock"))return;
@@ -963,7 +963,7 @@ function setChar(name){
   const st=$("stage").style;st.setProperty("--sx",c.sx);st.setProperty("--sy",c.sy);
   st.setProperty("--rise",c.rise+"s");st.setProperty("--ease",c.ease);
  }
- applySkin();refreshPicker();renderSetupPreview();
+ applySkin();refreshPicker();renderSetupSkins();renderSetupPreview();
 }
 function rankInfo(){
  let i=0;RANKS.forEach((r,j)=>{if(total>=r[0])i=j});
@@ -1102,10 +1102,6 @@ function press(e){
   const y=localDay(new Date(Date.now()-864e5));
   dayStreak={last:today,n:dayStreak.last===y?dayStreak.n+1:1};}
  const defeatedNow=hitEnemy(gained,wasGolden);let unlockedNow=defeatedNow;
- if(before<ACT2_SQUISH_GATE&&total>=ACT2_SQUISH_GATE&&!enemyState.defeated.includes(7)){
-  track("act2_unlock",{via:"squishes"});renderActBar();
-  celebrate("🌌 Act 2 unlocked! Tap Act 2 above to peek at Brambleback and friends!");
- }
  Object.entries(CHARS).forEach(([k,c])=>{
   if(Number.isFinite(c.unlock)&&before<c.unlock&&total>=c.unlock&&!enemyUnlocked.has(k)){unlockedNow=true;$("unlockmsg").textContent=`Unlocked: ${c.name} squishy! Tap its button above to play.`;celebrate(`New character unlocked: ${c.name} squishy! 🎉`)}
  });
@@ -1287,6 +1283,7 @@ if(list)ITEMS.forEach((item,i)=>{
 progress();renderVotes();renderQuiz();initShop();initSetup();
 if(location.hash==="#shop")setTimeout(()=>openShop(),60);
 if(location.hash==="#setup")setTimeout(()=>openSetup(),60);
+if(location.hash==="#play-ready")setTimeout(()=>{history.replaceState(null,"","#play");playFromSetup()},80);
 {const savedChar=store.get("loadoutchar","dumpling");
  setChar(CHARS[savedChar]&&isUnlocked(savedChar)?savedChar:"dumpling");}
 if($("stage")){render();applyBackground();renderEnemy();renderBackgrounds();renderActBar();}
@@ -1377,35 +1374,57 @@ function renderSetupPreview(){
 }
 function renderSetupSkins(){
  const box=$("setupskins");if(!box)return;box.innerHTML="";
- const mk=(label,sub,active,disabled,onClick)=>{
+ const art=(charKey,filter,acc)=>{const c=CHARS[charKey]||CHARS.dumpling;
+  return `<span class="tileart" aria-hidden="true"><svg viewBox="0 0 300 300" style="filter:${filter||""}">${c.svg}</svg>${acc?`<span class="tileacc">${acc}</span>`:""}</span>`};
+ const mk=(label,sub,active,disabled,onClick,artHtml)=>{
   const b=document.createElement("button");b.type="button";
   b.className="setupskin"+(active?" active":"")+(disabled?" locked":"");
-  b.innerHTML=`${label}<small>${sub}</small>`;b.disabled=!!disabled;
+  b.setAttribute("aria-pressed",String(!!active));
+  b.innerHTML=`${artHtml||""}<span class="tilename">${label}</span><small>${sub}</small>`;b.disabled=!!disabled;
   if(onClick)b.addEventListener("click",onClick);box.append(b);return b;
  };
  mk("No skin","classic look",!shopState.equippedSkin,false,
-    ()=>{shopState.equippedSkin=null;saveWallet();applySkin();renderSetupSkins()});
+    ()=>{shopState.equippedSkin=null;saveWallet();applySkin();renderSetupSkins()},
+    art(current,"",""));
  SKINS.forEach(s=>{
   const owned=ownsItem(s.id),active=shopState.equippedSkin===s.id;
   const price=s.currency==="coins"?`🪙 ${s.price.toLocaleString()}`:`💎 ${s.price}`;
-  mk(`${s.accessory||"✨"} ${s.name.replace(/ skin$/,"")}`,
+  const skinBtn=mk(s.name.replace(/ skin$/,""),
      owned?(active?"equipped ✓":(s.char?`for ${CHARS[s.char].name}`:"any squishy")):`${price} in Shop`,
      active,false,()=>{
       if(owned)equipSkin(s.id);
       else if($("shopsheet")){closeSetup();openShop("skins")}
       else location.href="/#shop";
-     });
+     },art(s.char||current,s.filter,s.accessory||"✨"));
+  if(!owned)skinBtn.classList.add("locked"); /* not owned yet: same dashed/muted look as locked tiles, still taps through to Shop */
  });
 }
 function openSetup(){
  const sheet=$("setupsheet");if(!sheet){location.href="/setup/";return}
  track("setup_open",{});
  renderActBar();refreshPicker();renderBackgrounds();renderSetupSkins();renderSetupPreview();
- sheet.hidden=false;requestAnimationFrame(()=>sheet.classList.add("show"));
+ const wrap=$("gamewrap");if(wrap&&!wrap.classList.contains("fs-on")&&!wrap.classList.contains("immersive"))wrap.scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+ document.body.classList.add("sheet-open");
+ sheet.hidden=false;sheet.scrollTop=0;requestAnimationFrame(()=>sheet.classList.add("show"));
 }
 function closeSetup(){
  const sheet=$("setupsheet");if(!sheet)return;
- sheet.classList.remove("show");sheet.hidden=true;
+ sheet.classList.remove("show");sheet.hidden=true;document.body.classList.remove("sheet-open");
+}
+function playFromSetup(){
+ const sheet=$("setupsheet");
+ track("setup_play",{char:current,act:selectedAct});
+ if(sheet)sheet.classList.add("to-game");
+ setTimeout(()=>{
+  if(sheet)sheet.classList.remove("to-game");
+  closeSetup();
+  const wrap=$("gamewrap"),inFs=wrap&&(wrap.classList.contains("fs-on")||wrap.classList.contains("immersive"));
+  const st=$("stage");
+  if(st&&!inFs)st.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+  if(st){st.classList.remove("ready-pulse");void st.offsetWidth;st.classList.add("ready-pulse");
+   setTimeout(()=>{try{st.focus({preventScroll:true})}catch(e){}},reduced?0:420)}
+  celebrate(`${CHARS[current].name} is ready — squish! 🥟`);
+ },reduced?0:340);
 }
 function initSetup(){
  document.querySelectorAll("[data-opensetup]").forEach(b=>
@@ -1415,12 +1434,7 @@ function initSetup(){
   ["pointerdown","pointerup","touchstart","mousedown","click"].forEach(ev=>
    sheet.addEventListener(ev,e=>e.stopPropagation(),{passive:true}));
   if($("setupclose"))$("setupclose").addEventListener("click",closeSetup);
-  if($("setupplay"))$("setupplay").addEventListener("click",()=>{
-   closeSetup();track("setup_play",{char:current,act:selectedAct});
-   const wrap=$("gamewrap"),inFs=wrap&&(wrap.classList.contains("fs-on")||wrap.classList.contains("immersive"));
-   const play=$("play");if(play&&!inFs)play.scrollIntoView({behavior:reduced?"auto":"smooth"});
-   const st=$("stage");if(st)setTimeout(()=>{try{st.focus({preventScroll:true})}catch(e){}},450);
-  });
+  if($("setupplay"))$("setupplay").addEventListener("click",playFromSetup);
   if($("setupshop"))$("setupshop").addEventListener("click",()=>{closeSetup();openShop()});
   addEventListener("keydown",e=>{if(e.key==="Escape"&&!sheet.hidden)closeSetup()});
  }

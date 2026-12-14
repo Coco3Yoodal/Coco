@@ -483,3 +483,119 @@ html.fs-lock,body.fs-lock{overflow:hidden!important;height:100%}
 input,textarea,select{font-size:16px}
 .savecode{font-size:14px}
 @media (max-width:640px){.setupsheet,.shopsheet{max-height:calc(100dvh - 76px)}}
+
+/* v13.5 cohesive setup flow */
+body.sheet-open{overflow:hidden}
+.setupsheet{top:calc(8px + env(safe-area-inset-top));bottom:calc(8px + env(safe-area-inset-bottom));max-height:none;padding-top:0;padding-bottom:0}
+.setuphead{position:sticky;top:0;z-index:3;background:#fff;display:flex;align-items:center;gap:10px;padding:12px 0 8px;border-bottom:2px solid #f3e2cf}
+.setuphead .lbsheettitle{margin:0;flex:1}
+.setupback{background:#fff3e6;border:2px solid #d96c2c;color:#a34a12;border-radius:999px;padding:9px 14px;font-weight:900;font-family:inherit;cursor:pointer;white-space:nowrap}
+.setupfoot{position:sticky;bottom:0;z-index:3;background:#fff;padding:8px 0 calc(10px + env(safe-area-inset-bottom));border-top:2px solid #f3e2cf}
+.setupfoot .setupplay{margin:4px auto}
+.setupsheet.to-game{transform:translate(-50%,110%);opacity:0}
+#stage.ready-pulse{animation:readypulse .7s ease}
+@keyframes readypulse{0%{transform:scale(1)}35%{transform:scale(1.035)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#stage.ready-pulse{animation:none}}
+
+/* ===== v13.6 design uniformity pass (Coco 2026-12-13) =====
+   One token set + one tile/card anatomy everywhere: art zone,
+   2-line name zone, status/price zone, action zone. Presentation
+   only — no gameplay, economy, storage or buy-button changes.
+   Backgrounds are defined ONCE below and shared by the stage,
+   the setup preview, background tiles and shop swatches, so
+   what you pick is exactly what you play on. */
+:root{
+  --ink:#33261a;--accent:#d96c2c;--accent-dark:#a34a12;
+  --cream:#fff7e8;--cream-2:#fff3d6;--line:#f2c894;--line-soft:#f6ddba;
+  --muted:#8a6a4a;--good:#2e7d32;--red:#e5484d;
+  --radius:16px;--radius-lg:24px;--gap:8px;
+  --tile-art:56px;--shop-art:92px;
+}
+/* --- exact shared backgrounds (stage = preview = tile = swatch) --- */
+#stage,.setuppreview,.bgstrip,.shopswatch{background:linear-gradient(180deg,#fff3d6,#ffe9c9)}
+#stage[data-bg="meadow"],.setuppreview[data-bg="meadow"],.bgstrip[data-bg="meadow"],.shopswatch[data-bg="meadow"]{background:linear-gradient(180deg,#bfe8ff 0 55%,#a8e063 55% 100%)}
+#stage[data-bg="sunset"],.setuppreview[data-bg="sunset"],.bgstrip[data-bg="sunset"],.shopswatch[data-bg="sunset"]{background:linear-gradient(180deg,#ff9a8b,#ffd3a5 60%,#ffe9c9)}
+#stage[data-bg="candy"],.setuppreview[data-bg="candy"],.bgstrip[data-bg="candy"],.shopswatch[data-bg="candy"]{background:repeating-linear-gradient(45deg,#ffe3f1 0 34px,#fff7e8 34px 68px)}
+#stage[data-bg="ocean"],.setuppreview[data-bg="ocean"],.bgstrip[data-bg="ocean"],.shopswatch[data-bg="ocean"]{background:linear-gradient(180deg,#a0e7ff,#4a90d9)}
+#stage[data-bg="snow"],.setuppreview[data-bg="snow"],.bgstrip[data-bg="snow"],.shopswatch[data-bg="snow"]{background:radial-gradient(circle at 20% 20%,#fff 0 6px,transparent 7px),radial-gradient(circle at 80% 30%,#fff 0 5px,transparent 6px),radial-gradient(circle at 55% 12%,#fff 0 4px,transparent 5px),linear-gradient(180deg,#dff2ff,#fff)}
+#stage[data-bg="night"],.setuppreview[data-bg="night"],.bgstrip[data-bg="night"],.shopswatch[data-bg="night"]{background:radial-gradient(circle at 18% 22%,#fff8c9 0 3px,transparent 4px),radial-gradient(circle at 82% 16%,#fff 0 3px,transparent 4px),radial-gradient(circle at 62% 34%,#fff8c9 0 2px,transparent 3px),linear-gradient(180deg,#26334d,#5b4a8a)}
+#stage[data-bg="rainbow"],.setuppreview[data-bg="rainbow"],.bgstrip[data-bg="rainbow"],.shopswatch[data-bg="rainbow"]{background:linear-gradient(180deg,#ffb3ba,#ffdfba 25%,#ffffba 45%,#baffc9 65%,#bae1ff)}
+#stage[data-bg="galaxy"],.setuppreview[data-bg="galaxy"],.bgstrip[data-bg="galaxy"],.shopswatch[data-bg="galaxy"]{background:radial-gradient(circle at 24% 30%,#ffb3e2 0 4px,transparent 5px),radial-gradient(circle at 76% 20%,#a0e7ff 0 4px,transparent 5px),radial-gradient(circle at 55% 55%,#fff 0 3px,transparent 4px),linear-gradient(180deg,#1a1033,#4a2a6e)}
+#stage[data-bg="forest"],.setuppreview[data-bg="forest"],.bgstrip[data-bg="forest"],.shopswatch[data-bg="forest"]{background:radial-gradient(circle at 18% 18%,#fff8c9 0 22px,transparent 23px),linear-gradient(180deg,#bfe8ff 0 45%,#5da85a 45% 100%)}
+#stage[data-bg="coral"],.setuppreview[data-bg="coral"],.bgstrip[data-bg="coral"],.shopswatch[data-bg="coral"]{background:radial-gradient(circle at 16% 82%,#ff8fa8 0 26px,transparent 27px),radial-gradient(circle at 84% 78%,#ffb26b 0 20px,transparent 21px),linear-gradient(180deg,#a0e7ff,#2e7db8)}
+#stage[data-bg="aurora"],.setuppreview[data-bg="aurora"],.bgstrip[data-bg="aurora"],.shopswatch[data-bg="aurora"]{background:linear-gradient(160deg,transparent 30%,rgba(143,232,201,.75) 45%,rgba(160,231,255,.6) 55%,transparent 70%),radial-gradient(circle at 80% 16%,#fff 0 3px,transparent 4px),linear-gradient(180deg,#14213d,#3a4a7d)}
+#stage[data-bg="crystal"],.setuppreview[data-bg="crystal"],.bgstrip[data-bg="crystal"],.shopswatch[data-bg="crystal"]{background:radial-gradient(circle at 22% 76%,#c9b8f3 0 30px,transparent 31px),radial-gradient(circle at 78% 70%,#a0e7ff 0 24px,transparent 25px),linear-gradient(180deg,#2a1a4d,#5b4a8a)}
+#stage[data-bg="bubblegum"],.setuppreview[data-bg="bubblegum"],.bgstrip[data-bg="bubblegum"],.shopswatch[data-bg="bubblegum"]{background:radial-gradient(circle at 24% 30%,#fff 0 16px,transparent 17px),radial-gradient(circle at 76% 22%,#ffe3f1 0 12px,transparent 13px),linear-gradient(180deg,#ffb3e2,#ff8fc7)}
+#stage[data-bg="mintchip"],.setuppreview[data-bg="mintchip"],.bgstrip[data-bg="mintchip"],.shopswatch[data-bg="mintchip"]{background:radial-gradient(circle at 20% 26%,#5a4632 0 7px,transparent 8px),radial-gradient(circle at 70% 18%,#5a4632 0 6px,transparent 7px),radial-gradient(circle at 84% 60%,#5a4632 0 7px,transparent 8px),linear-gradient(180deg,#c9f3dd,#8fe3b0)}
+#stage[data-bg="lava"],.setuppreview[data-bg="lava"],.bgstrip[data-bg="lava"],.shopswatch[data-bg="lava"]{background:radial-gradient(circle at 30% 78%,#ffd166 0 34px,transparent 35px),radial-gradient(circle at 72% 62%,#ff8c42 0 26px,transparent 27px),linear-gradient(180deg,#4d1a1a,#a63d2e)}
+#stage[data-bg="royal"],.setuppreview[data-bg="royal"],.bgstrip[data-bg="royal"],.shopswatch[data-bg="royal"]{background:radial-gradient(circle at 50% 16%,#ffd93c 0 10px,transparent 11px),linear-gradient(180deg,#4a2a6e,#2a1545)}
+/* --- stage + preview: same frame, same accessory anchor/scale --- */
+#stage,.setuppreview{border:2px solid var(--line);border-radius:var(--radius-lg);container-type:inline-size}
+.setuppreview,.setuppage .setuppreview{width:min(300px,78vw);aspect-ratio:1;margin:6px auto 0}
+.setuppreview svg{width:100%;height:100%}
+#skinaccessory,#setupaccessory{top:5%;left:50%;transform:translateX(-50%);line-height:1;font-size:clamp(30px,13cqw,64px)}
+.setupname,.setupsummary{text-align:center}
+.setupname{margin:10px 0 0}
+.setupsummary{margin:2px 0 6px;min-height:1.55em}
+/* --- picker tiles: identical anatomy in all three grids --- */
+.picker,.bgpicker,.setupskins{grid-template-columns:repeat(auto-fill,minmax(112px,1fr));grid-auto-rows:1fr;gap:var(--gap);padding:2px;margin:0 0 4px}
+.bgwrap{margin:0}
+.pick,.bgpick,.setupskin{
+  height:100%;min-height:158px;padding:8px 6px;gap:3px;justify-content:flex-start;
+  background:#fff;color:var(--accent-dark);border:2px solid var(--accent);
+  border-radius:var(--radius);font-family:inherit;font-size:14px;font-weight:800;line-height:1.15;
+}
+.tileart{position:relative;flex:0 0 var(--tile-art);width:var(--tile-art);height:var(--tile-art);display:grid;place-items:center;container-type:inline-size}
+.tileart svg{width:100%;height:100%;display:block}
+.tileart.bgstrip{width:100%;border-radius:10px;border:1px solid var(--line-soft)}
+.tileacc{position:absolute;top:2%;left:50%;transform:translateX(-50%);line-height:1;font-size:clamp(14px,30cqw,20px);pointer-events:none}
+.tilename{display:flex;align-items:center;justify-content:center;min-height:2.3em;width:100%}
+.pick small,.bgpick small,.setupskin small{
+  display:flex;align-items:flex-start;justify-content:center;width:100%;
+  min-height:3.3em;font-size:11px;font-weight:700;line-height:1.1;opacity:.8;
+}
+.pick.active,.bgpick.active,.setupskin.active{background:var(--cream-2);color:var(--accent-dark);border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.pick.locked,.bgpick.locked,.setupskin.locked{background:var(--cream);border-style:dashed;border-color:var(--line);color:var(--muted);opacity:1;filter:none}
+.pick.locked .tileart,.bgpick.locked .tileart,.setupskin.locked .tileart{filter:grayscale(.75);opacity:.55}
+.pick:disabled,.bgpick:disabled{cursor:not-allowed}
+.pick:focus-visible,.bgpick:focus-visible,.setupskin:focus-visible,.actbtn:focus-visible,.shopbuy:focus-visible,.shoptab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* --- section headings + spacing: one rhythm --- */
+.setuph{margin:22px 0 8px;font-size:17px;color:var(--accent-dark);text-align:left}
+.setupsheet .setuph:first-of-type,.setuppage .setuph:first-of-type{margin-top:16px}
+.setuppage section p{margin:0 0 10px}
+.shopbalances{margin:6px 0 10px;text-align:center}
+/* --- act buttons: equal halves, reserved sub-line zone --- */
+.actbar{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);max-width:560px;margin:0 auto 4px}
+.actbtn{flex:none;width:100%;height:100%;min-height:74px;padding:10px;gap:3px;justify-content:flex-start;border-width:2px;border-radius:var(--radius);font-size:17px}
+.acttitle{display:block;line-height:1.15}
+.actbtn small{display:block;min-height:2.4em;font-size:12px;line-height:1.2}
+.actbtn.active{background:var(--cream-2);color:var(--accent-dark);box-shadow:inset 0 0 0 2px var(--accent)}
+.actbtn.locked{background:var(--cream);color:var(--muted);border-color:var(--line)}
+/* --- shop: uniform cards, art, name/deal/price/button zones --- */
+.shoptabs{gap:var(--gap);margin:10px 0 4px}
+.shoptab{border-radius:999px;padding:8px 16px}
+.shoprow{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:1fr;gap:10px;margin:10px 0}
+.shopcard{height:100%;padding:12px 10px;gap:3px;background:var(--cream);border:2px solid var(--line-soft);border-radius:var(--radius)}
+.shopart,.shopswatch{flex:0 0 var(--shop-art);width:var(--shop-art);height:var(--shop-art)}
+.shopart svg{width:100%;height:100%;display:block}
+.shopart{container-type:inline-size}
+.shopswatch{border-radius:var(--radius);border:2px solid var(--line)}
+.packart{display:grid;place-items:center;font-size:56px;line-height:1}
+.shopacc{top:2%;left:50%;transform:translateX(-50%);line-height:1;font-size:clamp(20px,30cqw,30px)}
+.shopname{display:flex;align-items:center;justify-content:center;min-height:2.3em;margin:4px 0 0;line-height:1.15;text-align:center}
+.shopdeal{display:flex;align-items:flex-start;justify-content:center;min-height:2.6em;margin:0;font-size:12px;line-height:1.3;text-align:center}
+.shopblurb{display:flex;align-items:flex-start;justify-content:center;min-height:5.2em;margin:0;text-align:center}
+.shopprice{display:flex;align-items:center;justify-content:center;min-height:1.5em;margin:0 0 8px;text-align:center}
+.shopbuy{width:100%;min-height:48px;margin-top:auto;padding:10px 12px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2;border-radius:999px}
+@media (max-width:640px){
+  :root{--tile-art:48px;--shop-art:76px}
+  .picker,.bgpicker,.setupskins{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:7px}
+  .pick,.bgpick,.setupskin{min-height:150px;font-size:13px;padding:7px 4px}
+  .setuppreview,.setuppage .setuppreview{width:min(260px,72vw)}
+  .actbtn{min-height:82px;font-size:15px;padding:8px 6px}
+  .actbtn small{min-height:3.6em}
+  .shoprow{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+  .shopart,.shopswatch{width:var(--shop-art);height:var(--shop-art)}
+  .packart{font-size:46px}
+  .setuph{margin-top:18px}
+}
