@@ -466,3 +466,17 @@ html.fs-lock,body.fs-lock{overflow:hidden!important;height:100%}
   #setupaccessory{font-size:36px}
 }
 @media (prefers-reduced-motion:reduce){.setupsheet{transition:none}}
+
+/* ===== v13.2: all customization visible — wrapping grids, no sideways roller (Coco 2026-12-13) ===== */
+.picker,.bgpicker,.setupskins{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px;overflow:visible;overflow-x:visible;flex-wrap:wrap;justify-content:stretch;width:100%;box-sizing:border-box;padding:6px 2px;margin:6px 0 4px}
+.pick,.bgpick,.setupskin{flex:none;width:100%;min-height:50px;box-sizing:border-box;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;white-space:normal;overflow-wrap:break-word;border-radius:16px;padding:8px 6px;line-height:1.15}
+.setupsheet .picker,.setupsheet .bgpicker,.setuppage .picker,.setuppage .bgpicker{justify-content:stretch}
+#gamewrap.fs-on.showpickers .picker{display:grid;overflow-x:hidden;overflow-y:auto}
+#gamewrap.fs-on.showpickers .bgwrap .bgpicker{display:grid;overflow-x:hidden}
+.shoprow{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+@media (max-width:640px){
+  .picker,.bgpicker,.setupskins{grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:7px}
+  .pick,.bgpick,.setupskin{font-size:13px;min-height:48px;padding:7px 4px}
+  .shoprow{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+  .shopart,.shopart svg,.shopswatch{width:72px;height:72px}
+}
